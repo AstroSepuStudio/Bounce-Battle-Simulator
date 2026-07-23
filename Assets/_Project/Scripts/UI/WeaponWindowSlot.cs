@@ -1,0 +1,64 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class WeaponWindowSlot : MonoBehaviour
+{
+    public WeaponWindowManager WWManager;
+
+    [Header("References")]
+    [SerializeField] TextMeshProUGUI weaponNameTxt;
+    [SerializeField] TextMeshProUGUI weaponLvlTxt;
+    [SerializeField] TextMeshProUGUI weaponTierTxt;
+    [SerializeField] Image weaponIconImg;
+    [SerializeField] Image borderImg;
+    [SerializeField] WeaponDataSO weapon;
+
+    [Header("Selection options")]
+    [SerializeField] float rotation = 3;
+    [SerializeField] Vector3 scale = new(1.1f, 1.1f, 1);
+
+    public WeaponDataSO Weapon => weapon;
+
+    public void DisplayWeapon(WeaponDataSO weapon)
+    {
+        this.weapon = weapon;
+        gameObject.SetActive(true);
+        weaponNameTxt.SetText(weapon.weaponName);
+        weaponTierTxt.SetText(weapon.weaponTier.ToString());
+        weaponTierTxt.color = TierUtility.GetTierColor(weapon.weaponTier);
+        // Level
+        weaponIconImg.sprite = weapon.weaponIcon;
+    }
+
+    public void HideSlot()
+    {
+        gameObject.SetActive(false);
+    }
+
+    public void TrySelectSlot()
+    {
+        WWManager.SelectSlot(this);
+    }
+
+    public void DisplayDetails()
+    {
+        WWManager.OpenWeaponDetails(weapon);
+    }
+
+    public void SelectSlot()
+    {
+        GameSession.SetSelectedWeapon(weapon);
+
+        borderImg.rectTransform.localRotation = Quaternion.Euler(0, 0, rotation);
+        borderImg.color = TierUtility.GetTierColor(weapon.weaponTier);
+        borderImg.rectTransform.localScale = scale;
+    }
+
+    public void DeselectSlot()
+    {
+        borderImg.rectTransform.localRotation = Quaternion.identity;
+        borderImg.color = Color.white;
+        borderImg.rectTransform.localScale = Vector3.one;
+    }
+}
