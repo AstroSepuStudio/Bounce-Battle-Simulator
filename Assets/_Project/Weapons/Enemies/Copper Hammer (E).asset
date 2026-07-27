@@ -10,9 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 753ba8ccbd2ba24498a3bc320f2669d6, type: 3}
-  m_Name: Cosmic Hammer
+  m_Name: Copper Hammer (E)
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
-  weaponName: Cosmic Hammer
+  weaponName: Copper Hammer
   weaponIcon: {fileID: 21300000, guid: 92d7f2bd5c32f0946a4a767ebdbd162e, type: 3}
-  weaponTier: 2
+  weaponTier: 0
   weaponPrefab: {fileID: 1949357663224931167, guid: cddd91b1ae810b041b18bc4496498fc1, type: 3}
+  baseStats:
+    MaxHP: 100
+    CruiseSpeed: 5
+    DamagePerSpeedUnit: 0.4
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
+    AttackDamage: 2
+    KnockbackForce: 6
+    AttackSpeed: 0.7
+    HealPercentOnMobClear: 0.1
+    HealPercentOnBossClear: 0.2
+  weaponCost: 5

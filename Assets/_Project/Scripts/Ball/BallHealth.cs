@@ -1,33 +1,60 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 public class BallHealth : MonoBehaviour
 {
-    [SerializeField] float maxHP = 100;
-    [SerializeField] float currentHP;
-    [SerializeField] float minDamageSpeed = 6f;
-    [SerializeField] float damagePerSpeedUnit = 2f;
+    [SerializeField] CharacterStats baseStats = new();
     [SerializeField] TextMeshPro healthTxt;
+    float currentHP;
 
+    public CharacterStats Stats { get; private set; }
     public bool IsDead => currentHP <= 0;
+
+    public event Action<HitInfo> OnDamageTaken;
+    public event Action<HitInfo> OnDeath;
+    public event Action<CharacterStats> OnStatsInitialized;
 
     void Awake()
     {
-        currentHP = maxHP;
+        Stats = baseStats.Clone();
+        currentHP = Stats.MaxHP;
+        UpdateHealthText();
+        OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage);
     }
 
-    public void ReceiveDamage(float amount)
+    public void ResetHealth()
     {
-        currentHP = Mathf.Clamp(currentHP - amount, 0, maxHP);
-        healthTxt.text = Mathf.Round(currentHP).ToString();
+        currentHP = Stats.MaxHP;
+        UpdateHealthText();
+    }
+
+    public void InitializeFromWeaponData(CharacterStats runtimeStats)
+    {
+        Stats = runtimeStats;
+        currentHP = Stats.MaxHP;
+        UpdateHealthText();
+        OnStatsInitialized?.Invoke(Stats);
+    }
+
+    public void ApplyDamage(HitInfo hit)
+    {
+        if (IsDead) return;
+        currentHP = Mathf.Clamp(currentHP - hit.Damage, 0, Stats.MaxHP);
+        UpdateHealthText();
+        OnDamageTaken?.Invoke(hit);
         if (IsDead)
-            Debug.Log($"Ball {gameObject.name} died", this);
+            OnDeath?.Invoke(hit);
     }
 
-    public void ReceiveBounce(float impactSpeed)
+    public void Heal(float amount)
     {
-        if (impactSpeed < minDamageSpeed)
+        if (IsDead || amount <= 0f)
             return;
-        ReceiveDamage((impactSpeed - minDamageSpeed) * damagePerSpeedUnit);
+
+        currentHP = Mathf.Clamp(currentHP + amount, 0, Stats.MaxHP);
+        UpdateHealthText();
     }
+
+    void UpdateHealthText() => healthTxt.text = Mathf.Round(currentHP).ToString();
 }

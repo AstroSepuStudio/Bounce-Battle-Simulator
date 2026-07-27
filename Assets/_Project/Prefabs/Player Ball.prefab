@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6578473728351709195}
   - component: {fileID: 7506631931833566068}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 1764078261671637837}
   - component: {fileID: 174910714237553614}
   - component: {fileID: 8011200331376341426}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45.8
+  m_fontSize: 70.8
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -285,8 +285,9 @@ GameObject:
   - component: {fileID: 4907442994039373206}
   - component: {fileID: 582972947203460008}
   - component: {fileID: 1646601901080950388}
-  m_Layer: 0
-  m_Name: Ball
+  - component: {fileID: 2303938702543193324}
+  m_Layer: 6
+  m_Name: Player Ball
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -385,12 +386,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b0803b7783086841802c7c0933fbd7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BounceBallComponent
-  rb: {fileID: 4907442994039373206}
-  initPush: 4
-  bounceSpeedLoss: 0.15
-  speedRecoveryRate: 0.5
   debugSpeed: 1
   speedTxt: {fileID: 3867012893780339436}
+  normalLayerName: Ball
+  knockedLayerName: BallKnocked
 --- !u!114 &1646601901080950388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,12 +402,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7b98ca65b89a2c498162146ea316557, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallHealth
-  rb: {fileID: 4907442994039373206}
-  maxHP: 100
-  currentHP: 0
-  minDamageSpeed: 6
-  damagePerSpeedUnit: 2
+  baseStats:
+    MaxHP: 100
+    CruiseSpeed: 5
+    DamagePerSpeedUnit: 1
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
+    AttackDamage: 0
+    KnockbackForce: 5
+    AttackSpeed: 1
+    HealPercentOnMobClear: 0.1
+    HealPercentOnBossClear: 0.2
   healthTxt: {fileID: 8011200331376341426}
+--- !u!114 &2303938702543193324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf72cae8969b66348a68e49b5e399077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLoadout
+  weaponAnchor: {fileID: 3139821779905174376}
+  ballHealth: {fileID: 1646601901080950388}
+  defaultWeapon: {fileID: 11400000, guid: b2708e0c7a4453248bfea7cbb765994a, type: 2}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,13 +444,13 @@ GameObject:
   - component: {fileID: 1147875538568446678}
   - component: {fileID: 6039978480583492498}
   - component: {fileID: 3867012893780339436}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Speed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1147875538568446678
 RectTransform:
   m_ObjectHideFlags: 0
@@ -542,7 +566,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45.8
+  m_fontSize: 61.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

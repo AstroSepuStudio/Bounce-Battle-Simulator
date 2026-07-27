@@ -16,3 +16,17 @@ MonoBehaviour:
   weaponIcon: {fileID: 21300000, guid: 92d7f2bd5c32f0946a4a767ebdbd162e, type: 3}
   weaponTier: 1
   weaponPrefab: {fileID: 1949357663224931167, guid: cddd91b1ae810b041b18bc4496498fc1, type: 3}
+  baseStats:
+    MaxHP: 200
+    CruiseSpeed: 5
+    DamagePerSpeedUnit: 0.4
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
+    AttackDamage: 6
+    KnockbackForce: 12
+    AttackSpeed: 1.2
+  weaponCost: 20
