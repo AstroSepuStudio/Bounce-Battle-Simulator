@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Copper Hammer
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   weaponName: Copper Hammer
+  description: Weapon description
   weaponIcon: {fileID: 21300000, guid: 92d7f2bd5c32f0946a4a767ebdbd162e, type: 3}
   weaponTier: 0
   weaponPrefab: {fileID: 1949357663224931167, guid: cddd91b1ae810b041b18bc4496498fc1, type: 3}
@@ -29,4 +30,10 @@ MonoBehaviour:
     AttackDamage: 4
     KnockbackForce: 8
     AttackSpeed: 1
+    HealPercentOnMobClear: 0.1
+    HealPercentOnBossClear: 0.2
   weaponCost: 5
+  maxLevel: 10
+  attackDamagePerLevel: 1
+  knockbackForcePerLevel: 1
+  attackSpeedPerLevel: 0

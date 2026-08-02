@@ -23,7 +23,7 @@ public class EnemyLoadout : MonoBehaviour
 
         currentWeaponInstance = Instantiate(weapon.weaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
         if (currentWeaponInstance.TryGetComponent(out IWeapon weaponInstance))
-            weaponInstance.Initialize(runtimeStats, gameObject);
+            weaponInstance.Initialize(weapon, runtimeStats, gameObject);
     }
 
     public void UnequipToBase(CharacterStats fallbackStats)

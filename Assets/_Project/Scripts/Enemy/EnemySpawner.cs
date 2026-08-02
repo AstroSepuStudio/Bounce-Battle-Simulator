@@ -9,12 +9,14 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("Budget")]
     [SerializeField] AnimationCurve budgetByCycle = AnimationCurve.Linear(0, 30, 10, 150);
+    [SerializeField] AnimationCurve passiveBudgetPerEnemyByCycle = AnimationCurve.Linear(0, 0, 10, 15);
     [SerializeField] CharacterStats fallbackStats = new();
 
     [Header("Pools")]
     [SerializeField] EnemyDefinitionSO[] enemyPool;
     [SerializeField] WeaponDataSO[] weaponPool;
     [SerializeField] GameObject[] bossPrefabsByCycle;
+    [SerializeField] PassiveDataSO[] passivePool;
 
     [SerializeField] bool debug = false;
 
@@ -60,9 +62,10 @@ public class EnemySpawner : MonoBehaviour
         int cycle = round / 5;
         int totalBudget = CalculateBudget(cycle);
         int remainingBudget = totalBudget;
+        int passiveBudgetPerEnemy = Mathf.RoundToInt(passiveBudgetPerEnemyByCycle.Evaluate(cycle));
 
         if (debug)
-            Debug.Log($"[EnemySpawner] Round {round} (cycle {cycle}) — budget: {totalBudget}", this);
+            Debug.Log($"[EnemySpawner] Round {round} (cycle {cycle}) — budget: {totalBudget}, passive budget/enemy: {passiveBudgetPerEnemy}", this);
 
         int safetyLimit = 200;
         while (remainingBudget > 0 && safetyLimit-- > 0)
@@ -76,7 +79,7 @@ public class EnemySpawner : MonoBehaviour
             if (totalCost > remainingBudget)
                 break;
 
-            SpawnEnemy(enemyDef, weapon);
+            SpawnEnemy(enemyDef, weapon, passiveBudgetPerEnemy);
             remainingBudget -= totalCost;
 
             if (debug)
@@ -140,7 +143,7 @@ public class EnemySpawner : MonoBehaviour
         return affordable[^1];
     }
 
-    void SpawnEnemy(EnemyDefinitionSO enemyDef, WeaponDataSO weapon)
+    void SpawnEnemy(EnemyDefinitionSO enemyDef, WeaponDataSO weapon, int passiveBudget)
     {
         GameObject instance = GetFromPool(enemyDef.enemyPrefab);
         if (instance == null)
@@ -152,6 +155,21 @@ public class EnemySpawner : MonoBehaviour
                 loadout.Equip(weapon);
             else
                 loadout.UnequipToBase(fallbackStats);
+        }
+
+        if (instance.TryGetComponent(out PassiveInventory passives))
+        {
+            passives.Initialize(roundSystem);
+            passives.UnequipAll();
+            int remaining = passiveBudget;
+            int passiveSafetyLimit = 20;
+            while (remaining > 0 && passiveSafetyLimit-- > 0)
+            {
+                PassiveDataSO picked = PickAffordable(passivePool, remaining);
+                if (picked == null || !passives.TryEquip(picked))
+                    break;
+                remaining -= picked.Cost;
+            }
         }
 
         TrackAliveEnemy(instance);
@@ -176,6 +194,9 @@ public class EnemySpawner : MonoBehaviour
         if (instance.TryGetComponent(out BallHealth health))
             health.ResetHealth();
 
+        if (instance.TryGetComponent(out PooledEnemyTag tag))
+            tag.SetSourcePrefab(prefab);
+
         return instance;
     }
 
@@ -185,24 +206,22 @@ public class EnemySpawner : MonoBehaviour
             return;
 
         aliveEnemies.Add(health);
-        GameObject capturedInstance = instance;
-        health.OnDeath += hit => HandleEnemyDeath(health, capturedInstance);
+
+        if (instance.TryGetComponent(out PooledEnemyTag tag))
+        {
+            tag.OnPooledDeath -= HandlePooledDeath;
+            tag.OnPooledDeath += HandlePooledDeath;
+        }
     }
 
-    void HandleEnemyDeath(BallHealth health, GameObject instance)
+    void HandlePooledDeath(PooledEnemyTag tag)
     {
-        aliveEnemies.Remove(health);
-        pools[GetOriginalPrefabKey(instance)]?.Release(instance);
+        aliveEnemies.Remove(tag.GetComponent<BallHealth>());
+
+        if (tag.SourcePrefab != null && pools.TryGetValue(tag.SourcePrefab, out var pool))
+            pool.Release(tag.gameObject);
 
         if (aliveEnemies.Count == 0 && roundSystem.IsRoundActive)
             roundSystem.EndCurrentRound(RoundOutcome.Cleared);
-    }
-
-    GameObject GetOriginalPrefabKey(GameObject instance)
-    {
-        foreach (var prefab in pools.Keys)
-            if (instance.name == prefab.name + "(Clone)")
-                return prefab;
-        return null;
     }
 }

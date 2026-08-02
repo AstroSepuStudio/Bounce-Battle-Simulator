@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3331129486811356363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6117358829823308349}
+  m_Layer: 6
+  m_Name: PassiveParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6117358829823308349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3331129486811356363}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3139821779905174376}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5321542706172189885
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,6 +317,8 @@ GameObject:
   - component: {fileID: 582972947203460008}
   - component: {fileID: 1646601901080950388}
   - component: {fileID: 2303938702543193324}
+  - component: {fileID: 3824551390593500500}
+  - component: {fileID: 639163864520993113}
   m_Layer: 6
   m_Name: Player Ball
   m_TagString: Player
@@ -309,6 +342,7 @@ Transform:
   - {fileID: 6578473728351709195}
   - {fileID: 1764078261671637837}
   - {fileID: 1147875538568446678}
+  - {fileID: 6117358829823308349}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &8809518527203434989
@@ -433,6 +467,33 @@ MonoBehaviour:
   weaponAnchor: {fileID: 3139821779905174376}
   ballHealth: {fileID: 1646601901080950388}
   defaultWeapon: {fileID: 11400000, guid: b2708e0c7a4453248bfea7cbb765994a, type: 2}
+--- !u!114 &3824551390593500500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e94292ff770484392b21c51179b02f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveInventory
+  passParent: {fileID: 6117358829823308349}
+  roundSystem: {fileID: 0}
+  maxSlots: 4
+--- !u!114 &639163864520993113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae61cb744a9ac224cbb68afc365f5e6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponEventHub
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

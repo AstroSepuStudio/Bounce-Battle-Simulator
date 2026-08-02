@@ -1,9 +1,8 @@
-using System;
 using UnityEngine;
 
 public enum SpearState { Seeking, Charging, Lunging, Cooldown }
 
-public class W_Spear : MonoBehaviour, IWeapon
+public class W_Spear : WeaponBase
 {
     [Header("Targeting")]
     [SerializeField] float detectionRange = 6f;
@@ -22,17 +21,13 @@ public class W_Spear : MonoBehaviour, IWeapon
     [SerializeField] float shakeFrequency = 25f;
 
     [Header("Charge & Lunge")]
-    [SerializeField] TriggerEventCaster triggerCaster;
     [SerializeField] Collider2D weaponCollider;
     [SerializeField] float chargeDuration = 0.6f;
     [SerializeField] float lungeForce = 14f;
     [SerializeField] float lungeDuration = 0.25f;
     [SerializeField] float cooldownDuration = 0.8f;
 
-    CharacterStats stats;
-    GameObject owner;
     Rigidbody2D ownerRb;
-
     SpearState state;
     float stateTimer;
     float stateDuration;
@@ -41,26 +36,15 @@ public class W_Spear : MonoBehaviour, IWeapon
     Vector3 pivotRestLocalPosition;
     Vector3 pivotRetractStartPosition;
 
-    public event Action<HitInfo> OnHitDealt;
-
-    void Awake()
+    protected override void OnAwake()
     {
-        triggerCaster.OnTriggerEnter += HandleTriggerEnter;
         weaponCollider.enabled = false;
         pivotRestLocalPosition = pivot.localPosition;
     }
 
-    void OnDestroy()
+    protected override void OnInitialize()
     {
-        triggerCaster.OnTriggerEnter -= HandleTriggerEnter;
-    }
-
-    public void Initialize(CharacterStats weaponStats, GameObject weaponOwner)
-    {
-        stats = weaponStats;
-        owner = weaponOwner;
         ownerRb = owner.GetComponent<Rigidbody2D>();
-        triggerCaster.SetIgnoreRoot(owner);
         ChangeState(SpearState.Seeking);
     }
 
@@ -70,18 +54,10 @@ public class W_Spear : MonoBehaviour, IWeapon
 
         switch (state)
         {
-            case SpearState.Seeking:
-                TickSeeking();
-                break;
-            case SpearState.Charging:
-                TickCharging();
-                break;
-            case SpearState.Lunging:
-                TickLunging();
-                break;
-            case SpearState.Cooldown:
-                TickCooldown();
-                break;
+            case SpearState.Seeking: TickSeeking(); break;
+            case SpearState.Charging: TickCharging(); break;
+            case SpearState.Lunging: TickLunging(); break;
+            case SpearState.Cooldown: TickCooldown(); break;
         }
     }
 
@@ -129,11 +105,8 @@ public class W_Spear : MonoBehaviour, IWeapon
     void TickCooldown()
     {
         float progress = 1f - Mathf.Clamp01(stateTimer / stateDuration);
-        if (progress <= 1f)
-        {
-            float retractT = Mathf.Clamp01(progress / (pivotRetractDuration / stateDuration));
-            pivot.localPosition = Vector3.Lerp(pivotRetractStartPosition, pivotRestLocalPosition, pivotRetractCurve.Evaluate(retractT));
-        }
+        float retractT = Mathf.Clamp01(progress / (pivotRetractDuration / stateDuration));
+        pivot.localPosition = Vector3.Lerp(pivotRetractStartPosition, pivotRestLocalPosition, pivotRetractCurve.Evaluate(retractT));
 
         if (stateTimer <= 0f)
             ChangeState(SpearState.Seeking);
@@ -174,7 +147,7 @@ public class W_Spear : MonoBehaviour, IWeapon
 
         foreach (var hit in hits)
         {
-            if (hit.gameObject == owner || hit.transform.IsChildOf(owner.transform))
+            if (hit.gameObject == owner || hit.transform.IsChildOf(owner.transform) || hit.CompareTag(owner.tag))
                 continue;
 
             float dist = Vector2.Distance(transform.position, hit.transform.position);
@@ -188,18 +161,11 @@ public class W_Spear : MonoBehaviour, IWeapon
         return nearest;
     }
 
-    void HandleTriggerEnter(Collider2D other)
+    protected override void HandleValidHit(Collider2D other, IHittable hittable)
     {
         if (state != SpearState.Lunging)
             return;
 
-        if (!other.TryGetComponent(out IHittable hittable))
-            return;
-
-        float knockback = stats.KnockbackForce * stats.AttackSpeed;
-        var hit = new HitInfo(owner, other.gameObject, stats.AttackDamage, lungeDirection * knockback, HitSourceType.Weapon);
-
-        hittable.ReceiveHit(hit);
-        OnHitDealt?.Invoke(hit);
+        ExecuteHit(other.gameObject, hittable, lungeDirection, HitSourceType.Weapon);
     }
 }

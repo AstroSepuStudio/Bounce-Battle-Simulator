@@ -3,6 +3,8 @@ using UnityEngine;
 
 public interface IWeapon
 {
-    void Initialize(CharacterStats stats, GameObject weaponOwner);
+    void Initialize(WeaponDataSO data, CharacterStats stats, GameObject owner, int level = 1);
+    void ApplyLevel(int level);
+    int CurrentLevel { get; }
     event Action<HitInfo> OnHitDealt;
 }
