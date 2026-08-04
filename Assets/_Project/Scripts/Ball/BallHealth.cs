@@ -56,5 +56,15 @@ public class BallHealth : MonoBehaviour
         UpdateHealthText();
     }
 
-    void UpdateHealthText() => healthTxt.text = Mathf.Round(currentHP).ToString();
+    void UpdateHealthText()
+    {
+        string hpDisplay;
+
+        if (currentHP < 1)
+            hpDisplay = $"{Mathf.Round(currentHP * 10) / 10}";
+        else
+            hpDisplay = $"{Mathf.Round(currentHP)}";
+
+        healthTxt.text = hpDisplay;
+    }
 }

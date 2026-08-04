@@ -16,4 +16,9 @@ public class PassiveSkillTest : PassiveSkill
     {
         Debug.Log($"[{gameObject.name}] Passive has been successfully removed", this);
     }
+
+    public override string BuildDescription(int fromLevel, int toLevel)
+    {
+        return "This is a test passive";
+    }
 }

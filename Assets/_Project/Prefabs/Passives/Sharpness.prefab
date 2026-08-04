@@ -46,4 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SharpnessSkill
   meleeDamagePercentPerLevel: 0.1
   newTargetBonusUnlockLevel: 10
-  newTargetBonusMultiplier: 1.5
+  newTargetBonusMultiplier: 0.5

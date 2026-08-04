@@ -32,8 +32,15 @@ MonoBehaviour:
     AttackSpeed: 1
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
+    MassMultiplier: 1
+    KnockbackImmune: 0
+    AttackDamageMultiplier: 1
+    AttackSpeedMultiplier: 1
+    KnockbackForceMultiplier: 1
+    MaxHPMultiplier: 1
+    CruiseSpeedMultiplier: 1
   weaponCost: 5
   maxLevel: 10
-  attackDamagePerLevel: 1
-  knockbackForcePerLevel: 1
+  attackDamagePerLevel: 0.1
+  knockbackForcePerLevel: 0.1
   attackSpeedPerLevel: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Copper Spear (E)
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   weaponName: Copper Spear
+  description: Weapon description
   weaponIcon: {fileID: 21300000, guid: 6d77ac9b33316cc4abedd500781adfa0, type: 3}
   weaponTier: 0
   weaponPrefab: {fileID: 1949357663224931167, guid: b891252b236f71b43a41b8e88aff9f9f, type: 3}
@@ -31,4 +32,15 @@ MonoBehaviour:
     AttackSpeed: 0.7
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
+    MassMultiplier: 1
+    KnockbackImmune: 0
+    AttackDamageMultiplier: 1
+    AttackSpeedMultiplier: 1
+    KnockbackForceMultiplier: 1
+    MaxHPMultiplier: 1
+    CruiseSpeedMultiplier: 1
   weaponCost: 5
+  maxLevel: 10
+  attackDamagePerLevel: 0.2
+  knockbackForcePerLevel: 0
+  attackSpeedPerLevel: 0.2

@@ -13,7 +13,8 @@ public class PassiveDraftOption : IDraftOption
 
     public Sprite Icon => data.icon;
     public string DisplayName => data.passiveName;
-    public string Description => data.description;
+    public string Description => data.passivePrefab.BuildDescription(CurrentLevel, NextLevel);
+
     public Tier Tier => data.tier;
     public int CurrentLevel => inventory.GetLevel(data);
     public int NextLevel => CurrentLevel + 1;

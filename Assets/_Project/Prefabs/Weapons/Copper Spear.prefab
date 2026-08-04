@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1869e7abd976ab542bd05a3e96c87353, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpearProt
+  triggerCaster: {fileID: 5457329682248726676}
   detectionRange: 6
   targetLayers:
     serializedVersion: 2
@@ -103,11 +104,11 @@ MonoBehaviour:
     m_RotationOrder: 4
   shakeMaxAmplitude: 0.12
   shakeFrequency: 25
-  triggerCaster: {fileID: 5457329682248726676}
   weaponCollider: {fileID: 5581433097919756465}
   chargeDuration: 2
-  lungeForce: 14
   lungeDuration: 0.25
+  minLungeSpeed: 4
+  maxLungeSpeed: 20
   cooldownDuration: 3
 --- !u!1 &2326369274491954782
 GameObject:
@@ -341,6 +342,7 @@ MonoBehaviour:
   includeLayers:
     serializedVersion: 2
     m_Bits: 192
+  perTargetCooldown: 0.2
 --- !u!61 &5581433097919756465
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -375,7 +377,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.077724755}
+  m_Offset: {x: -0.46903223, y: -0.077724755}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.28866667}
@@ -385,5 +387,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3798906, y: 1.578116}
+  m_Size: {x: 2.522891, y: 1.578116}
   m_EdgeRadius: 0

@@ -24,5 +24,22 @@ public class CharacterStats
     public float HealPercentOnMobClear = 0.10f;
     public float HealPercentOnBossClear = 0.20f;
 
+    [Header("Physical")]
+    public float MassMultiplier = 1f;
+    public bool KnockbackImmune = false;
+
+    [Header("Stat Up")]
+    public float AttackDamageMultiplier = 1f;
+    public float AttackSpeedMultiplier = 1f;
+    public float KnockbackForceMultiplier = 1f;
+    public float MaxHPMultiplier = 1f;
+    public float CruiseSpeedMultiplier = 1f;
+
+    public float EffectiveAttackDamage => AttackDamage * AttackDamageMultiplier;
+    public float EffectiveAttackSpeed => AttackSpeed * AttackSpeedMultiplier;
+    public float EffectiveKnockbackForce => KnockbackForce * KnockbackForceMultiplier;
+    public float EffectiveMaxHP => MaxHP * MaxHPMultiplier;
+    public float EffectiveCruiseSpeed => CruiseSpeed * CruiseSpeedMultiplier;
+
     public CharacterStats Clone() => (CharacterStats)MemberwiseClone();
 }

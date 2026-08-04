@@ -12,7 +12,7 @@ public class WeaponDataSO : ScriptableObject, ICostItem
     public int weaponCost = 5;
     public int maxLevel = 10;
 
-    [Header("Per Level Scaling")]
+    [Header("Per Level Scaling (multiplier)")]
     public float attackDamagePerLevel = 0f;
     public float knockbackForcePerLevel = 0f;
     public float attackSpeedPerLevel = 0f;

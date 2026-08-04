@@ -1403,6 +1403,13 @@ MonoBehaviour:
     AttackSpeed: 1
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
+    MassMultiplier: 1
+    KnockbackImmune: 0
+    AttackDamageMultiplier: 1
+    AttackSpeedMultiplier: 1
+    KnockbackForceMultiplier: 1
+    MaxHPMultiplier: 1
+    CruiseSpeedMultiplier: 1
   enemyPool:
   - {fileID: 11400000, guid: 3d59915b20f001d41bacf72ec406389c, type: 2}
   weaponPool:
@@ -2115,7 +2122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5867839489577387247, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_fontSize
-      value: 36.9
+      value: 35.05
       objectReference: {fileID: 0}
     - target: {fileID: 5985539975789295971, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3959,6 +3966,7 @@ MonoBehaviour:
   poolParent: {fileID: 928926931}
   defaultCapacity: 20
   maxSize: 60
+  randomOffsetRadius: 0.3
   spawnOffset: {x: 0, y: 0.5, z: 0}
 --- !u!1 &982988107
 GameObject:
@@ -5239,7 +5247,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5867839489577387247, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_fontSize
-      value: 36.9
+      value: 35.05
       objectReference: {fileID: 0}
     - target: {fileID: 5985539975789295971, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7237,8 +7245,11 @@ MonoBehaviour:
   - {fileID: 559884067}
   - {fileID: 1435949358}
   roundSystem: {fileID: 345522436}
+  playerHealth: {fileID: 6511099828337370604}
   passInventory: {fileID: 6511099828337370606}
   passiveDB: {fileID: 11400000, guid: 04b15e343d4f85e44a4a2da69129bbba, type: 2}
+  statUpDB: {fileID: 11400000, guid: 3cdfa209bcb81a84283288985ad7cd59, type: 2}
+  statUpChance: 0.05
   nextRoundDelay: 2
 --- !u!4 &2060684121
 Transform:
@@ -7516,6 +7527,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4531165442626343272, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
+      propertyPath: m_text
+      value: Description of the Upgrade 10<sprite name="PixelArrowE">20%
+      objectReference: {fileID: 0}
+    - target: {fileID: 4531165442626343272, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_fontSize
       value: 25
       objectReference: {fileID: 0}
@@ -7549,7 +7564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5867839489577387247, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_fontSize
-      value: 36.9
+      value: 35.05
       objectReference: {fileID: 0}
     - target: {fileID: 5985539975789295971, guid: ddb234132ee1e8141925b9ffcebc521b, type: 3}
       propertyPath: m_AnchorMax.y

@@ -10,10 +10,6 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
     protected WeaponEventHub eventHub;
     protected WeaponDataSO data;
 
-    float baselineAttackDamage;
-    float baselineKnockbackForce;
-    float baselineAttackSpeed;
-
     public int CurrentLevel { get; private set; } = 1;
     public event Action<HitInfo> OnHitDealt;
 
@@ -39,10 +35,6 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         eventHub = owner.GetComponent<WeaponEventHub>();
         triggerCaster.SetIgnoreRoot(owner);
 
-        baselineAttackDamage = stats.AttackDamage;
-        baselineKnockbackForce = stats.KnockbackForce;
-        baselineAttackSpeed = stats.AttackSpeed;
-
         OnInitialize();
         ApplyLevel(level);
     }
@@ -55,9 +47,9 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
 
         if (data != null)
         {
-            stats.AttackDamage = baselineAttackDamage + data.attackDamagePerLevel * levelsAboveBase;
-            stats.KnockbackForce = baselineKnockbackForce + data.knockbackForcePerLevel * levelsAboveBase;
-            stats.AttackSpeed = baselineAttackSpeed + data.attackSpeedPerLevel * levelsAboveBase;
+            stats.AttackDamageMultiplier = 1f + data.attackDamagePerLevel * levelsAboveBase;
+            stats.KnockbackForceMultiplier = 1f + data.knockbackForcePerLevel * levelsAboveBase;
+            stats.AttackSpeedMultiplier = 1f + data.attackSpeedPerLevel * levelsAboveBase;
         }
 
         OnLevelChanged(CurrentLevel);
@@ -65,15 +57,23 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
 
     protected void ExecuteHit(GameObject targetObject, IHittable hittable, Vector2 direction, HitSourceType sourceType)
     {
+        ExecuteHitInternal(targetObject, hittable, direction, sourceType, isExtraHit: false);
+    }
+
+    void ExecuteHitInternal(GameObject targetObject, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
+    {
         float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(targetObject, sourceType) : 1f;
-        float finalDamage = stats.AttackDamage * multiplier;
-        float knockback = stats.KnockbackForce * stats.AttackSpeed;
+        float finalDamage = stats.EffectiveAttackDamage * multiplier;
+        float knockback = stats.EffectiveKnockbackForce * stats.EffectiveAttackSpeed;
 
         var hit = new HitInfo(owner, targetObject, finalDamage, direction * knockback, sourceType);
 
         hittable.ReceiveHit(hit);
         OnHitDealt?.Invoke(hit);
-        eventHub?.ReportHitDealt(hit);
+        eventHub.ReportHitDealt(hit);
+
+        if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(targetObject, sourceType))
+            ExecuteHitInternal(targetObject, hittable, direction, sourceType, isExtraHit: true);
     }
 
     void HandleTriggerEnterInternal(Collider2D other)

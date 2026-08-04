@@ -4,7 +4,7 @@ public class W_Hammer : WeaponBase
 {
     [SerializeField] float rotationSpeed = 5f;
 
-    float EffectiveRotationSpeed => rotationSpeed * stats.AttackSpeed;
+    float EffectiveRotationSpeed => rotationSpeed * stats.EffectiveAttackSpeed;
 
     void Update()
     {

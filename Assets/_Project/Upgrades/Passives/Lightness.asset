@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac96e71de4b1a5d4fb80258ba20bb90a, type: 3}
-  m_Name: Passive
+  m_Name: Lightness
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
-  passiveName: Passive
-  description: Placeholder
+  passiveName: Lightness
+  description: Increases attack speed by 5% each level
   icon: {fileID: 3241754381429186777, guid: d89de949786fda94190376460f876fcb, type: 3}
   tier: 0
   passiveCost: 8
   maxLevel: 10
-  passivePrefab: {fileID: 6187857563549457311, guid: 136e7a53f2727fb4c9d91d8b61a93a2a, type: 3}
+  passivePrefab: {fileID: -1892879664671077581, guid: b4c7027056bf5554ab2e4b87b75cac12, type: 3}

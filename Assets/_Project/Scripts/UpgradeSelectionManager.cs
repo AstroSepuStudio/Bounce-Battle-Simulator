@@ -4,11 +4,19 @@ using UnityEngine;
 
 public class UpgradeSelectionManager : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] Canvas upgradeCanvas;
     [SerializeField] UpgradeSlot[] upgradeSlots;
     [SerializeField] RoundSystem roundSystem;
+    [SerializeField] BallHealth playerHealth;
+
+    [Header("Passive")]
     [SerializeField] PassiveInventory passInventory;
     [SerializeField] PassiveDB passiveDB;
+
+    [Header("Stat Up")]
+    [SerializeField] StatUpDB statUpDB;
+    [SerializeField] float statUpChance = 0.05f;
 
     [SerializeField] float nextRoundDelay = 2f;
 
@@ -73,20 +81,33 @@ public class UpgradeSelectionManager : MonoBehaviour
 
         for (int i = 0; i < upgradeSlots.Length; i++)
         {
-            if (pool.Count == 0)
+            IDraftOption chosen;
+
+            if (Random.value < statUpChance)
             {
-                //upgradeSlots[i].gameObject.SetActive(false);
-                currentDraft[i] = null;
-                continue;
+                chosen = CreateRandomStatUp();
+            }
+            else if (pool.Count > 0)
+            {
+                int pick = Random.Range(0, pool.Count);
+                chosen = pool[pick];
+                pool.RemoveAt(pick);
+            }
+            else
+            {
+                chosen = CreateRandomStatUp();
             }
 
-            //upgradeSlots[i].gameObject.SetActive(true);
-            int pick = Random.Range(0, pool.Count);
-            currentDraft[i] = pool[pick];
-            pool.RemoveAt(pick);
-
-            upgradeSlots[i].SetData(currentDraft[i]);
+            currentDraft[i] = chosen;
+            upgradeSlots[i].gameObject.SetActive(true);
+            upgradeSlots[i].SetData(chosen);
         }
+    }
+
+    IDraftOption CreateRandomStatUp()
+    {
+        StatUpDefinition definition = statUpDB.definitions[Random.Range(0, statUpDB.definitions.Length)];
+        return new StatUpDraftOption(definition, statUpDB.tier, playerHealth.Stats, playerHealth);
     }
 
     List<IDraftOption> BuildDraftPool()

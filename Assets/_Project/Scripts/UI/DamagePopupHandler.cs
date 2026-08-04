@@ -9,6 +9,7 @@ public class DamagePopupHandler : MonoBehaviour
     [SerializeField] Transform poolParent;
     [SerializeField] int defaultCapacity = 20;
     [SerializeField] int maxSize = 60;
+    [SerializeField] float randomOffsetRadius = 0.3f;
     [SerializeField] Vector3 spawnOffset = new(0f, 0.5f, 0f);
 
     ObjectPool<DamagePopup> pool;
@@ -42,7 +43,8 @@ public class DamagePopupHandler : MonoBehaviour
     public void ShowDamage(Vector3 worldPosition, float damage, bool isCrit = false)
     {
         DamagePopup popup = pool.Get();
-        popup.Play(worldPosition + spawnOffset, damage, isCrit, ReturnToPool);
+        Vector2 jitter = Random.insideUnitCircle * randomOffsetRadius;
+        popup.Play(worldPosition + spawnOffset + (Vector3)jitter, damage, isCrit, ReturnToPool);
     }
 
     void ReturnToPool(DamagePopup popup)

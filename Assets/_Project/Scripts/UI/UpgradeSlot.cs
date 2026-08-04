@@ -23,7 +23,7 @@ public class UpgradeSlot : MonoBehaviour
         iconImg.sprite = option.Icon;
         nameTxt.text = option.DisplayName;
         descriptionTxt.text = option.Description;
-        levelTxt.text = $"Lv. {option.NextLevel}";
+        levelTxt.text = DescriptionFormat.LevelRange(option.CurrentLevel, option.NextLevel);
 
         Color tierColor = ColorUtility.GetColor(option.Tier);
         nameTxt.color = tierColor;

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fcef12a3e87a8f544a97142e49a714e7, type: 3}
-  m_Name: _PassiveDB
+  m_Name: PassiveDB
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDB
   AvailablePassives:
-  - {fileID: 11400000, guid: f66744bf13593144abf9ec74212fb1f0, type: 2}
+  - {fileID: 11400000, guid: db3cb8d9270a553468924d12758097d8, type: 2}
   - {fileID: 11400000, guid: 326f325eae0c915489f32df32f6d34b0, type: 2}
   - {fileID: 11400000, guid: aca84dea8a4888046bed3b847f4642ad, type: 2}

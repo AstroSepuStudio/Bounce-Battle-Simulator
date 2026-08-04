@@ -23,8 +23,9 @@ public class W_Spear : WeaponBase
     [Header("Charge & Lunge")]
     [SerializeField] Collider2D weaponCollider;
     [SerializeField] float chargeDuration = 0.6f;
-    [SerializeField] float lungeForce = 14f;
     [SerializeField] float lungeDuration = 0.25f;
+    [SerializeField] float minLungeSpeed = 4f;
+    [SerializeField] float maxLungeSpeed = 20f;
     [SerializeField] float cooldownDuration = 0.8f;
 
     Rigidbody2D ownerRb;
@@ -33,8 +34,10 @@ public class W_Spear : WeaponBase
     float stateDuration;
     Transform target;
     Vector2 lungeDirection;
+    Vector2 lungeTargetPosition;
     Vector3 pivotRestLocalPosition;
     Vector3 pivotRetractStartPosition;
+    BounceBallComponent ownerBounce;
 
     protected override void OnAwake()
     {
@@ -45,6 +48,7 @@ public class W_Spear : WeaponBase
     protected override void OnInitialize()
     {
         ownerRb = owner.GetComponent<Rigidbody2D>();
+        ownerBounce = owner.GetComponent<BounceBallComponent>();
         ChangeState(SpearState.Seeking);
     }
 
@@ -88,6 +92,7 @@ public class W_Spear : WeaponBase
         if (stateTimer <= 0f)
         {
             lungeDirection = transform.up;
+            lungeTargetPosition = target.position;
             ChangeState(SpearState.Lunging);
         }
     }
@@ -118,7 +123,7 @@ public class W_Spear : WeaponBase
         switch (next)
         {
             case SpearState.Charging:
-                stateDuration = chargeDuration / stats.AttackSpeed;
+                stateDuration = chargeDuration / stats.EffectiveAttackSpeed;
                 stateTimer = stateDuration;
                 break;
 
@@ -126,14 +131,18 @@ public class W_Spear : WeaponBase
                 stateDuration = lungeDuration;
                 stateTimer = stateDuration;
                 weaponCollider.enabled = true;
-                ownerRb.linearVelocity = Vector2.zero;
-                ownerRb.AddForce(lungeDirection * lungeForce * stats.AttackSpeed, ForceMode2D.Impulse);
+                ownerBounce.SetTemporaryIgnoreCollisions(true);
+
+                float distance = Vector2.Distance(transform.position, lungeTargetPosition);
+                float requiredSpeed = Mathf.Clamp(distance / lungeDuration, minLungeSpeed, maxLungeSpeed);
+                ownerRb.linearVelocity = lungeDirection * requiredSpeed;
                 break;
 
             case SpearState.Cooldown:
                 weaponCollider.enabled = false;
+                ownerBounce.SetTemporaryIgnoreCollisions(false);
                 pivotRetractStartPosition = pivot.localPosition;
-                stateDuration = cooldownDuration / stats.AttackSpeed;
+                stateDuration = cooldownDuration / stats.EffectiveAttackSpeed;
                 stateTimer = stateDuration;
                 break;
         }

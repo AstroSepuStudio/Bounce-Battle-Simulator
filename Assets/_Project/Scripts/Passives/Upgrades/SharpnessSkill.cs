@@ -30,6 +30,20 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
 
     }
 
+    public override string BuildDescription(int fromLevel, int toLevel)
+    {
+        float atkFrom = meleeDamagePercentPerLevel * fromLevel * 100f;
+        float atkTo = meleeDamagePercentPerLevel * toLevel * 100f;
+
+        string text = $"Increases Attack by {DescriptionFormat.PercentRange(atkFrom, atkTo)}";
+
+        if (toLevel >= newTargetBonusUnlockLevel)
+            text += $"\n\n<b>- Precise Strike -</b>\n" +
+                $"Deals {100 * newTargetBonusMultiplier}% extra damage to every new target.";
+
+        return text;
+    }
+
     public override void OnRemove()
     {
         if (eventHub != null)
@@ -50,7 +64,6 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
 
         if (CurrentLevel >= newTargetBonusUnlockLevel && !hitTargetsThisRound.Contains(target))
         {
-            Debug.Log("New target");
             multiplier += newTargetBonusMultiplier;
         }
 

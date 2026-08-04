@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2828faa4f2569b441b676924a4c2c3b8
+guid: 069ccfe2c75740948afcdebed40434d4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9183622466326161944
-    second: LoadingScreen_HololiveIcon_0
+      213: 6208176927266180224
+    second: Play_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LoadingScreen_HololiveIcon_0
+      name: Play_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 0
-        width: 139
-        height: 173
+        x: 7
+        y: 6
+        width: 50
+        height: 52
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e5155716083d8080800000000000000
-      internalID: -9183622466326161944
+      spriteID: 08c0a74e500e72650800000000000000
+      internalID: 6208176927266180224
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LoadingScreen_HololiveIcon_0: -9183622466326161944
+      Play_0: 6208176927266180224
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

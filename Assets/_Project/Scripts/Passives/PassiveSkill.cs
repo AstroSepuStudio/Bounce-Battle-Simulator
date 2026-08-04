@@ -21,6 +21,8 @@ public abstract class PassiveSkill : MonoBehaviour
         OnLevelUp(previousLevel, newLevel);
     }
 
+    public abstract string BuildDescription(int fromLevel, int toLevel);
+
     protected abstract void OnEquip(int level);
     protected abstract void OnLevelUp(int previousLevel, int newLevel);
     public abstract void OnRemove();
