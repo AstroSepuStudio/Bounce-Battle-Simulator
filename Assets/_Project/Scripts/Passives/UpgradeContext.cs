@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PassiveContext
+public class UpgradeContext
 {
     public GameObject Owner;
     public BallHealth Health;

@@ -99,7 +99,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
             vulnerableTimer -= Time.fixedDeltaTime;
 
         float currentSpeed = rb.linearVelocity.magnitude;
-        if (currentSpeed > 0.01f && currentSpeed < stats.CruiseSpeed)
+        if (currentSpeed > 0.01f && currentSpeed < stats.EffectiveCruiseSpeed)
         {
             float recoveredSpeed = Mathf.MoveTowards(currentSpeed, stats.EffectiveCruiseSpeed, stats.SpeedRecoveryRate * Time.fixedDeltaTime);
             rb.linearVelocity = rb.linearVelocity.normalized * recoveredSpeed;
@@ -152,5 +152,13 @@ public class BounceBallComponent : MonoBehaviour, IHittable
     {
         isKnockedLayer = knocked;
         gameObject.layer = knocked ? knockedLayer : normalLayer;
+    }
+
+    public void ApplyPullForce(Vector2 direction, float force)
+    {
+        if (stats.KnockbackImmune)
+            return;
+
+        rb.AddForce(direction * force, ForceMode2D.Force);
     }
 }

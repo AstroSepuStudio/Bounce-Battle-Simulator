@@ -3,13 +3,13 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BBS/Passive Data", fileName = "Passive")]
 public class PassiveDataSO : ScriptableObject, ICostItem
 {
-    public string passiveName = "Passive";
-    [TextArea] public string description;
-    public Sprite icon;
-    public Tier tier = Tier.Copper;
-    public int passiveCost = 8;
-    public int maxLevel = 10;
-    public PassiveSkill passivePrefab;
+    public string PassiveName = "Passive";
+    [TextArea] public string Description;
+    public Sprite Icon;
+    public Tier Tier = Tier.Copper;
+    public int PassiveCost = 8;
+    public int MaxLevel = 10;
+    public PassiveSkill PassivePrefab;
 
-    public int Cost => passiveCost;
+    public int Cost => PassiveCost;
 }

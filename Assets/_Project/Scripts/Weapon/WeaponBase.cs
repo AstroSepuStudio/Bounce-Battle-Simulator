@@ -41,15 +41,15 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
 
     public void ApplyLevel(int level)
     {
-        int maxLevel = data != null ? data.maxLevel : 10;
+        int maxLevel = data != null ? data.MaxLevel : 10;
         CurrentLevel = Mathf.Clamp(level, 1, maxLevel);
         int levelsAboveBase = CurrentLevel - 1;
 
         if (data != null)
         {
-            stats.AttackDamageMultiplier = 1f + data.attackDamagePerLevel * levelsAboveBase;
-            stats.KnockbackForceMultiplier = 1f + data.knockbackForcePerLevel * levelsAboveBase;
-            stats.AttackSpeedMultiplier = 1f + data.attackSpeedPerLevel * levelsAboveBase;
+            stats.AttackDamageMultiplier = 1f + data.AttackDamagePerLevel * levelsAboveBase;
+            stats.KnockbackForceMultiplier = 1f + data.KnockbackForcePerLevel * levelsAboveBase;
+            stats.AttackSpeedMultiplier = 1f + data.AttackSpeedPerLevel * levelsAboveBase;
         }
 
         OnLevelChanged(CurrentLevel);

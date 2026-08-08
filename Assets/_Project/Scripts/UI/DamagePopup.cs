@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using System;
 using TMPro;
 using UnityEngine;
@@ -17,6 +18,14 @@ public class DamagePopup : MonoBehaviour
     Action<DamagePopup> releaseCallback;
 
     public void Play(Vector3 worldPosition, float damage, bool isCrit, Action<DamagePopup> onComplete)
+        => Play(worldPosition, 
+            Mathf.RoundToInt(damage).ToString(), 
+            isCrit? critColor : normalColor, onComplete);
+
+    public void Play(Vector3 worldPosition, string message, Action<DamagePopup> onComplete)
+        => Play(worldPosition, message, Color.white, onComplete);
+
+    public void Play(Vector3 worldPosition, string message, Color color, Action<DamagePopup> onComplete)
     {
         releaseCallback = onComplete;
         timer = 0f;
@@ -24,8 +33,8 @@ public class DamagePopup : MonoBehaviour
         transform.position = worldPosition;
         transform.localScale = Vector3.one * scaleCurve.Evaluate(0f);
 
-        baseColor = isCrit ? critColor : normalColor;
-        label.text = Mathf.RoundToInt(damage).ToString();
+        baseColor = color;
+        label.text = message;
         label.color = baseColor;
     }
 

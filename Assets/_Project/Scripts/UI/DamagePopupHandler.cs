@@ -47,6 +47,13 @@ public class DamagePopupHandler : MonoBehaviour
         popup.Play(worldPosition + spawnOffset + (Vector3)jitter, damage, isCrit, ReturnToPool);
     }
 
+    public void ShowCustomMessage(Vector3 worldPosition, string message)
+    {
+        DamagePopup popup = pool.Get();
+        Vector2 jitter = Random.insideUnitCircle * randomOffsetRadius;
+        popup.Play(worldPosition + spawnOffset + (Vector3)jitter, message, ReturnToPool);
+    }
+
     void ReturnToPool(DamagePopup popup)
     {
         pool.Release(popup);

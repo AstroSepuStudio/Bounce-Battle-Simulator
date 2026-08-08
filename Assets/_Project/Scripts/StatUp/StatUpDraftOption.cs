@@ -23,6 +23,8 @@ public class StatUpDraftOption : IDraftOption
     public int CurrentLevel => 0;
     public int NextLevel => 0;
 
+    public bool ConsumesRound => true;
+
     public void Select()
     {
         switch (definition.type)

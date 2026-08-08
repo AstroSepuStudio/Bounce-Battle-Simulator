@@ -38,9 +38,8 @@ public class LightnessSkill : PassiveSkill, IOnHitTrigger
 
     void ApplyBonusForLevel(int level)
     {
-        CharacterStats stats = Context.Health.Stats;
         appliedBonus = attackSpeedPercentPerLevel * level;
-        stats.AttackSpeed += appliedBonus;
+        Context.Health.Stats.AttackSpeedMultiplier += appliedBonus;
     }
 
     void RemoveAppliedBonus()

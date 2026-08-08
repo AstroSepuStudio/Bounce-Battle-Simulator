@@ -8,5 +8,6 @@ public interface IDraftOption
     Tier Tier { get; }
     int CurrentLevel { get; }
     int NextLevel { get; }
+    bool ConsumesRound { get; }
     void Select();
 }

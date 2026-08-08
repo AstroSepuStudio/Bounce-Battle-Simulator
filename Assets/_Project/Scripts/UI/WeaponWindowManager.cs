@@ -43,7 +43,7 @@ public class WeaponWindowManager : MonoBehaviour
 
     public void OpenWeaponDetails(WeaponDataSO weapon)
     {
-        Debug.Log($"*Displays {weapon.weaponName} details*");
+        Debug.Log($"*Displays {weapon.WeaponName} details*");
         menuWS.OpenWindow(weaponDetailWindow);
     }
 

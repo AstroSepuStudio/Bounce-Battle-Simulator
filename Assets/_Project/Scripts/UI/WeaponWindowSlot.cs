@@ -24,11 +24,11 @@ public class WeaponWindowSlot : MonoBehaviour
     {
         this.weapon = weapon;
         gameObject.SetActive(true);
-        weaponNameTxt.SetText(weapon.weaponName);
-        weaponTierTxt.SetText(weapon.weaponTier.ToString());
-        weaponTierTxt.color = TierUtility.GetTierColor(weapon.weaponTier);
+        weaponNameTxt.SetText(weapon.WeaponName);
+        weaponTierTxt.SetText(weapon.WeaponTier.ToString());
+        weaponTierTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
         // Level
-        weaponIconImg.sprite = weapon.weaponIcon;
+        weaponIconImg.sprite = weapon.WeaponIcon;
     }
 
     public void HideSlot()
@@ -51,7 +51,7 @@ public class WeaponWindowSlot : MonoBehaviour
         GameSession.SetSelectedWeapon(weapon);
 
         borderImg.rectTransform.localRotation = Quaternion.Euler(0, 0, rotation);
-        borderImg.color = TierUtility.GetTierColor(weapon.weaponTier);
+        borderImg.color = TierUtility.GetTierColor(weapon.WeaponTier);
         borderImg.rectTransform.localScale = scale;
     }
 

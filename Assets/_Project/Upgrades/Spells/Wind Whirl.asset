@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4dd687df20ee81438570c5c17f7a0f4, type: 3}
+  m_Name: Wind Whirl
+  m_EditorClassIdentifier: Assembly-CSharp::SpellDataSO
+  SpellName: Wind Whirl
+  Description: 
+  Icon: {fileID: 21300000, guid: b149f4ef04e9d5f4a9c17ada5ad62a42, type: 3}
+  Tier: 0
+  MaxLevel: 3
+  BaseCooldown: 20
+  SpellPrefab: {fileID: -6371113430589675651, guid: 8e5ca7926e346e14895f4fd1d445f6c2, type: 3}

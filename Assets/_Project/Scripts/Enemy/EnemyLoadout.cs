@@ -13,26 +13,56 @@ public class EnemyLoadout : MonoBehaviour
             ballHealth = GetComponent<BallHealth>();
     }
 
-    public void Equip(WeaponDataSO weapon)
+    public void Equip(WeaponDataSO weapon, int level, float hpMultiplier)
     {
-        if (currentWeaponInstance != null)
-            Destroy(currentWeaponInstance);
+        if (weapon == null)
+        {
+            Debug.LogWarning("[EnemyLoadout] Equip called with null WeaponDataSO.", this);
+            return;
+        }
 
-        CharacterStats runtimeStats = weapon.baseStats.Clone();
+        if (currentWeaponInstance != null)
+        {
+            Destroy(currentWeaponInstance);
+            currentWeaponInstance = null;
+        }
+
+        CharacterStats runtimeStats = weapon.BaseStats.Clone();
+        runtimeStats.MaxHPMultiplier *= hpMultiplier;
         ballHealth.InitializeFromWeaponData(runtimeStats);
 
-        currentWeaponInstance = Instantiate(weapon.weaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
-        if (currentWeaponInstance.TryGetComponent(out IWeapon weaponInstance))
-            weaponInstance.Initialize(weapon, runtimeStats, gameObject);
+        Debug.Log($"[EnemyLoadout] {gameObject.name} equipping {weapon.WeaponName} at Lv.{level}, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
+
+        if (weapon.WeaponPrefab == null)
+        {
+            Debug.LogError($"[EnemyLoadout] {weapon.WeaponName} has no weaponPrefab assigned.", this);
+            return;
+        }
+
+        currentWeaponInstance = Instantiate(weapon.WeaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
+
+        if (!currentWeaponInstance.TryGetComponent(out IWeapon weaponInstance))
+        {
+            Debug.LogError($"[EnemyLoadout] Instantiated prefab '{weapon.WeaponPrefab.name}' has no IWeapon component.", currentWeaponInstance);
+            return;
+        }
+
+        weaponInstance.Initialize(weapon, runtimeStats, gameObject, level);
+        Debug.Log($"[EnemyLoadout] {gameObject.name} weapon initialized — actual CurrentLevel={weaponInstance.CurrentLevel}", this);
     }
 
-    public void UnequipToBase(CharacterStats fallbackStats)
+    public void UnequipToBase(CharacterStats fallbackStats, float hpMultiplier)
     {
         if (currentWeaponInstance != null)
         {
             Destroy(currentWeaponInstance);
             currentWeaponInstance = null;
         }
-        ballHealth.InitializeFromWeaponData(fallbackStats.Clone());
+
+        CharacterStats runtimeStats = fallbackStats.Clone();
+        runtimeStats.MaxHPMultiplier *= hpMultiplier;
+        ballHealth.InitializeFromWeaponData(runtimeStats);
+
+        Debug.Log($"[EnemyLoadout] {gameObject.name} unequipped to base, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
     }
 }

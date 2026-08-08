@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,9 +6,11 @@ public class UpgradeSelectionManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] Canvas upgradeCanvas;
+    [SerializeField] GameObject upgradePanel;
     [SerializeField] UpgradeSlot[] upgradeSlots;
     [SerializeField] RoundSystem roundSystem;
     [SerializeField] BallHealth playerHealth;
+    [SerializeField] Sprite spellIcon, swapIcon, sacrificeIcon, upgradeIcon;
 
     [Header("Passive")]
     [SerializeField] PassiveInventory passInventory;
@@ -18,11 +20,40 @@ public class UpgradeSelectionManager : MonoBehaviour
     [SerializeField] StatUpDB statUpDB;
     [SerializeField] float statUpChance = 0.05f;
 
+    [Header("Spell")]
+    [SerializeField] SpellInventory spellInventory;
+    [SerializeField] SpellDB spellDB;
+
+    [Header("Sacrifice Results")]
+    [SerializeField] SacrificeResultsPanel sacrificeResultsPanel;
+
+    [Header("Config")]
     [SerializeField] float nextRoundDelay = 2f;
+    [SerializeField] int passiveDraftQuantity = 3;
 
     IDraftOption[] currentDraft;
     IWeapon equippedWeapon;
     WeaponDataSO equippedWeaponData;
+
+    readonly struct LevelUpTarget
+    {
+        public readonly Action Apply;
+        public readonly Sprite Icon;
+        public readonly string Name;
+        public readonly string Description;
+        public readonly Tier Tier;
+        public readonly int FromLevel;
+
+        public LevelUpTarget(Action apply, Sprite icon, string name, string description, Tier tier, int fromLevel)
+        {
+            Apply = apply;
+            Icon = icon;
+            Name = name;
+            Description = description;
+            Tier = tier;
+            FromLevel = fromLevel;
+        }
+    }
 
     void OnEnable() => roundSystem.OnRoundEnded += HandleRoundEnded;
     void OnDisable() => roundSystem.OnRoundEnded -= HandleRoundEnded;
@@ -46,8 +77,6 @@ public class UpgradeSelectionManager : MonoBehaviour
 
     void HandleRoundEnded(int round, RoundType type, RoundOutcome outcome)
     {
-        Debug.Log($"[UpgradeSim] Round {round} ended ({type}) — {outcome}");
-
         if (outcome != RoundOutcome.Cleared)
         {
             Debug.Log($"[UpgradeSim] Round {round} failed — stopping progression here.");
@@ -55,6 +84,7 @@ public class UpgradeSelectionManager : MonoBehaviour
         }
 
         upgradeCanvas.enabled = true;
+        upgradePanel.SetActive(true);
 
         if (type == RoundType.MobWave)
             SimulateDraft();
@@ -64,49 +94,67 @@ public class UpgradeSelectionManager : MonoBehaviour
 
     public void SelectUpgrade(int index)
     {
-        currentDraft[index]?.Select();
-        roundSystem.StartNextRound();
-        upgradeCanvas.enabled = false;
+        IDraftOption chosen = currentDraft[index];
+        if (chosen == null)
+            return;
+
+        chosen.Select();
+
+        if (chosen.ConsumesRound)
+        {
+            roundSystem.StartNextRound();
+            upgradeCanvas.enabled = false;
+        }
     }
 
-    IEnumerator AdvanceAfterDelay()
+    void PopulateSlots(List<IDraftOption> options)
     {
-        yield return new WaitForSeconds(nextRoundDelay);
-        roundSystem.StartNextRound();
+        for (int i = 0; i < upgradeSlots.Length; i++)
+        {
+            if (i >= options.Count)
+            {
+                upgradeSlots[i].gameObject.SetActive(false);
+                currentDraft[i] = null;
+                continue;
+            }
+
+            upgradeSlots[i].gameObject.SetActive(true);
+            currentDraft[i] = options[i];
+            upgradeSlots[i].SetData(options[i]);
+        }
     }
+
+    // --- Normal draft ---
 
     void SimulateDraft()
     {
         List<IDraftOption> pool = BuildDraftPool();
+        List<IDraftOption> chosenOptions = new();
 
-        for (int i = 0; i < upgradeSlots.Length; i++)
+        for (int i = 0; i < passiveDraftQuantity && i < upgradeSlots.Length; i++)
         {
             IDraftOption chosen;
 
-            if (Random.value < statUpChance)
-            {
+            if (UnityEngine.Random.value < statUpChance)
                 chosen = CreateRandomStatUp();
-            }
             else if (pool.Count > 0)
             {
-                int pick = Random.Range(0, pool.Count);
+                int pick = UnityEngine.Random.Range(0, pool.Count);
                 chosen = pool[pick];
                 pool.RemoveAt(pick);
             }
             else
-            {
                 chosen = CreateRandomStatUp();
-            }
 
-            currentDraft[i] = chosen;
-            upgradeSlots[i].gameObject.SetActive(true);
-            upgradeSlots[i].SetData(chosen);
+            chosenOptions.Add(chosen);
         }
+
+        PopulateSlots(chosenOptions);
     }
 
     IDraftOption CreateRandomStatUp()
     {
-        StatUpDefinition definition = statUpDB.definitions[Random.Range(0, statUpDB.definitions.Length)];
+        StatUpDefinition definition = statUpDB.definitions[UnityEngine.Random.Range(0, statUpDB.definitions.Length)];
         return new StatUpDraftOption(definition, statUpDB.tier, playerHealth.Stats, playerHealth);
     }
 
@@ -115,35 +163,167 @@ public class UpgradeSelectionManager : MonoBehaviour
         List<IDraftOption> pool = new();
 
         foreach (var passive in passiveDB.AvailablePassives)
-            if (passInventory.GetLevel(passive) < passive.maxLevel)
+            if (passInventory.GetLevel(passive) < passive.MaxLevel)
                 pool.Add(new PassiveDraftOption(passive, passInventory));
 
-        if (equippedWeapon != null && equippedWeaponData != null && equippedWeapon.CurrentLevel < equippedWeaponData.maxLevel)
+        foreach (var spell in spellDB.AvailableSpells)
+            if (spellInventory.IsEquipped(spell) && spellInventory.GetLevel(spell) < spell.MaxLevel)
+                pool.Add(new SpellDraftOption(spell, spellInventory));
+
+        if (equippedWeapon != null && equippedWeaponData != null && equippedWeapon.CurrentLevel < equippedWeaponData.MaxLevel)
             pool.Add(new WeaponDraftOption(equippedWeaponData, equippedWeapon));
 
         return pool;
     }
 
+    // --- Tactical Triangle ---
+
     void SimulateTacticalTriangle()
     {
-        bool canGainSpell = true;
-        bool canSacrifice = passInventory.Equipped.Count > 0;
+        List<IDraftOption> options = new();
 
-        List<string> options = new() { "Swap" };
-        if (canGainSpell) options.Add("GainSpell");
-        if (canSacrifice) options.Add("Sacrifice");
+        bool canGainSpell = spellInventory.HasFreeSlot && HasUnownedSpell();
 
-        string choice = options[Random.Range(0, options.Count)];
+        if (canGainSpell)
+            options.Add(new TriangleOptionDraftOption("Gain Spell", "Learn a brand new spell.", SimulateGainSpell, spellIcon));
 
-        switch (choice)
+        if (!canGainSpell)
+            options.Add(new TriangleOptionDraftOption("Upgrade", "Level up one of your existing upgrades.", SimulateDraft, upgradeIcon));
+
+        if (passInventory.Equipped.Count > 0)
         {
-            case "GainSpell": SimulateGainSpell(); break;
-            case "Sacrifice": SimulateSacrifice(); break;
-            case "Swap": SimulateSwap(); break;
+            options.Add(new TriangleOptionDraftOption("Swap", "Replace one of your passives with a new upgrade.", ShowSwapDraft, swapIcon));
+            options.Add(new TriangleOptionDraftOption("Sacrifice", "Destroy a passive to grant 2 level-ups elsewhere.", ShowSacrificeDraft, sacrificeIcon));
         }
+
+        if (options.Count == 0)
+        {
+            roundSystem.StartNextRound();
+            upgradeCanvas.enabled = false;
+            return;
+        }
+
+        PopulateSlots(options);
     }
 
-    void SimulateGainSpell() => Debug.Log("[UpgradeSim] Chose GAIN SPELL");
-    void SimulateSacrifice() => Debug.Log("[UpgradeSim] Chose SACRIFICE");
-    void SimulateSwap() => Debug.Log("[UpgradeSim] Chose SWAP");
+    bool HasUnownedSpell()
+    {
+        foreach (var spell in spellDB.AvailableSpells)
+            if (!spellInventory.IsEquipped(spell))
+                return true;
+        return false;
+    }
+
+    void ShowSwapDraft()
+    {
+        List<IDraftOption> options = new();
+        foreach (var skill in passInventory.Equipped)
+            if (skill != null)
+                options.Add(new SwapPassiveDraftOption(skill, passInventory, SimulateDraft));
+
+        PopulateSlots(options);
+    }
+
+    void ShowSacrificeDraft()
+    {
+        List<IDraftOption> options = new();
+        foreach (var skill in passInventory.Equipped)
+            if (skill != null)
+                options.Add(new SacrificePassiveDraftOption(skill, passInventory, this));
+
+        PopulateSlots(options);
+    }
+
+    void SimulateGainSpell()
+    {
+        List<SpellDataSO> unowned = new();
+        foreach (var spell in spellDB.AvailableSpells)
+            if (!spellInventory.IsEquipped(spell))
+                unowned.Add(spell);
+
+        List<IDraftOption> options = new();
+        for (int i = 0; i < upgradeSlots.Length && unowned.Count > 0; i++)
+        {
+            int pick = UnityEngine.Random.Range(0, unowned.Count);
+            options.Add(new NewSpellDraftOption(unowned[pick], spellInventory));
+            unowned.RemoveAt(pick);
+        }
+
+        PopulateSlots(options);
+    }
+
+    // --- Sacrifice ---
+
+    public void ShowSacrificeResults(List<LevelUpResult> results)
+    {
+        upgradePanel.SetActive(false);
+        sacrificeResultsPanel.Show(results);
+    }
+
+    public void CloseSacrificeResults()
+    {
+        sacrificeResultsPanel.Close();
+        roundSystem.StartNextRound();
+        upgradeCanvas.enabled = false;
+    }
+
+    public List<LevelUpResult> GrantRandomLevelUps(int count, PassiveDataSO excludePassive)
+    {
+        List<LevelUpResult> results = new();
+
+        for (int i = 0; i < count; i++)
+        {
+            var targets = BuildLevelUpTargets(excludePassive);
+            if (targets.Count == 0)
+                break;
+
+            var chosen = targets[UnityEngine.Random.Range(0, targets.Count)];
+            chosen.Apply.Invoke();
+            results.Add(new LevelUpResult(chosen.Icon, chosen.Name, chosen.Description, chosen.Tier, chosen.FromLevel, chosen.FromLevel + 1));
+        }
+
+        return results;
+    }
+
+    List<LevelUpTarget> BuildLevelUpTargets(PassiveDataSO excludePassive)
+    {
+        List<LevelUpTarget> targets = new();
+
+        foreach (var skill in passInventory.Equipped)
+        {
+            if (skill == null || skill.Data == excludePassive) continue;
+            if (skill.CurrentLevel >= skill.Data.MaxLevel) continue;
+
+            var data = skill.Data;
+            int fromLevel = skill.CurrentLevel;
+            int nextLevel = fromLevel + 1;
+            targets.Add(new LevelUpTarget(
+                () => passInventory.EquipAtLevel(data, nextLevel),
+                data.Icon, data.PassiveName, skill.BuildDescription(fromLevel, nextLevel), data.Tier, fromLevel));
+        }
+
+        if (equippedWeapon != null && equippedWeaponData != null && equippedWeapon.CurrentLevel < equippedWeaponData.MaxLevel)
+        {
+            int fromLevel = equippedWeapon.CurrentLevel;
+            int nextLevel = fromLevel + 1;
+            targets.Add(new LevelUpTarget(
+                () => equippedWeapon.ApplyLevel(nextLevel),
+                equippedWeaponData.WeaponIcon, equippedWeaponData.WeaponName, new WeaponDraftOption(equippedWeaponData, equippedWeapon).Description, equippedWeaponData.WeaponTier, fromLevel));
+        }
+
+        foreach (var spell in spellInventory.Equipped)
+        {
+            if (spell == null) continue;
+            if (spell.CurrentLevel >= spell.Data.MaxLevel) continue;
+
+            var data = spell.Data;
+            int fromLevel = spell.CurrentLevel;
+            int nextLevel = fromLevel + 1;
+            targets.Add(new LevelUpTarget(
+                () => spellInventory.LevelUp(data, nextLevel),
+                data.Icon, data.SpellName, spell.BuildDescription(fromLevel, nextLevel), data.Tier, fromLevel));
+        }
+
+        return targets;
+    }
 }

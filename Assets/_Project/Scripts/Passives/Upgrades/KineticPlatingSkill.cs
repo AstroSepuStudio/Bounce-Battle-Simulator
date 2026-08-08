@@ -43,11 +43,12 @@ public class KineticPlatingSkill : PassiveSkill
     {
         CharacterStats stats = Context.Health.Stats;
 
-        appliedHpBonus = stats.MaxHP * maxHpPercentPerLevel * level;
-        stats.MaxHP += appliedHpBonus;
-        Context.Health.Heal(appliedHpBonus);
+        float previousEffectiveMaxHP = stats.EffectiveMaxHP;
+        appliedHpBonus = maxHpPercentPerLevel * level;
+        stats.MaxHPMultiplier += appliedHpBonus;
+        Context.Health.Heal(stats.EffectiveMaxHP - previousEffectiveMaxHP);
 
-        appliedMassBonus = stats.MassMultiplier * massPercentPerLevel * level;
+        appliedMassBonus = massPercentPerLevel * level;
         stats.MassMultiplier += appliedMassBonus;
         bounce.RefreshMass();
 
@@ -58,7 +59,7 @@ public class KineticPlatingSkill : PassiveSkill
     {
         CharacterStats stats = Context.Health.Stats;
 
-        stats.MaxHP -= appliedHpBonus;
+        stats.MaxHPMultiplier -= appliedHpBonus;
         appliedHpBonus = 0f;
 
         stats.MassMultiplier -= appliedMassBonus;

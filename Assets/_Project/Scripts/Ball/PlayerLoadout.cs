@@ -13,7 +13,7 @@ public class PlayerLoadout : MonoBehaviour
         WeaponDataSO weapon = GameSession.SelectedWeapon != null ?
             GameSession.SelectedWeapon : defaultWeapon;
 
-        if (weapon == null || weapon.weaponPrefab == null)
+        if (weapon == null || weapon.WeaponPrefab == null)
         {
             Debug.LogWarning("No weapon selected or weapon prefab missing.", this);
             return;
@@ -21,13 +21,13 @@ public class PlayerLoadout : MonoBehaviour
 
         int startLevel = Mathf.Max(1, WeaponOwnershipService.GetLevel(weapon));
 
-        CharacterStats runtimeStats = weapon.baseStats.Clone();
+        CharacterStats runtimeStats = weapon.BaseStats.Clone();
         ballHealth.InitializeFromWeaponData(runtimeStats);
 
-        GameObject instance = Instantiate(weapon.weaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
+        GameObject instance = Instantiate(weapon.WeaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
         if (!instance.TryGetComponent(out IWeapon weaponInstance))
         {
-            Debug.LogError($"Weapon prefab '{weapon.weaponPrefab.name}' has no IWeapon component.", instance);
+            Debug.LogError($"Weapon prefab '{weapon.WeaponPrefab.name}' has no IWeapon component.", instance);
             return;
         }
 

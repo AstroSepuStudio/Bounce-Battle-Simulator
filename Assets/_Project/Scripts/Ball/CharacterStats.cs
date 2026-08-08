@@ -6,6 +6,10 @@ public class CharacterStats
 {
     [Header("Survivability")]
     public float MaxHP = 100f;
+    public float Armor = 0f;
+    public float BlockChance = 0f;
+
+    [Header("Movement")]
     public float CruiseSpeed = 5f;
     public float DamagePerSpeedUnit = 2f;
     public float BounceSpeedLoss = 0.15f;
@@ -40,6 +44,11 @@ public class CharacterStats
     public float EffectiveKnockbackForce => KnockbackForce * KnockbackForceMultiplier;
     public float EffectiveMaxHP => MaxHP * MaxHPMultiplier;
     public float EffectiveCruiseSpeed => CruiseSpeed * CruiseSpeedMultiplier;
+
+    public float MitigateDamage(float rawDamage)
+    {
+        return rawDamage * (100f / (100f + Armor));
+    }
 
     public CharacterStats Clone() => (CharacterStats)MemberwiseClone();
 }

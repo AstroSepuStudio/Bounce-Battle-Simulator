@@ -11,9 +11,9 @@ public class WeaponDraftOption : IDraftOption
         this.weapon = weapon;
     }
 
-    public Sprite Icon => data.weaponIcon;
-    public string DisplayName => data.weaponName;
-    public Tier Tier => data.weaponTier;
+    public Sprite Icon => data.WeaponIcon;
+    public string DisplayName => data.WeaponName;
+    public Tier Tier => data.WeaponTier;
     public int CurrentLevel => weapon.CurrentLevel;
     public int NextLevel => CurrentLevel + 1;
 
@@ -25,25 +25,25 @@ public class WeaponDraftOption : IDraftOption
         {
             string description = "";
 
-            if (data.attackDamagePerLevel > 0)
+            if (data.AttackDamagePerLevel > 0)
             {
-                float dmgFrom = data.attackDamagePerLevel * (CurrentLevel - 1) * 100f;
-                float dmgTo = data.attackDamagePerLevel * (NextLevel - 1) * 100f;
+                float dmgFrom = data.AttackDamagePerLevel * (CurrentLevel - 1) * 100f;
+                float dmgTo = data.AttackDamagePerLevel * (NextLevel - 1) * 100f;
                 description += $"+{DescriptionFormat.PercentRange(dmgFrom, dmgTo)} Damage";
             }
 
-            if (data.attackSpeedPerLevel > 0)
+            if (data.AttackSpeedPerLevel > 0)
             {
-                float spdFrom = data.attackSpeedPerLevel * (CurrentLevel - 1) * 100f;
-                float spdTo = data.attackSpeedPerLevel * (NextLevel - 1) * 100f;
+                float spdFrom = data.AttackSpeedPerLevel * (CurrentLevel - 1) * 100f;
+                float spdTo = data.AttackSpeedPerLevel * (NextLevel - 1) * 100f;
                 if (description.Length > 0) description += "\n";
                 description += $"+{DescriptionFormat.PercentRange(spdFrom, spdTo)} Attack Speed";
             }
 
-            if (data.knockbackForcePerLevel > 0)
+            if (data.KnockbackForcePerLevel > 0)
             {
-                float knockFrom = data.knockbackForcePerLevel * (CurrentLevel - 1) * 100f;
-                float knockTo = data.knockbackForcePerLevel * (NextLevel - 1) * 100f;
+                float knockFrom = data.KnockbackForcePerLevel * (CurrentLevel - 1) * 100f;
+                float knockTo = data.KnockbackForcePerLevel * (NextLevel - 1) * 100f;
                 if (description.Length > 0) description += "\n";
                 description += $"+{DescriptionFormat.PercentRange(knockFrom, knockTo)} Knockback";
             }
@@ -51,4 +51,6 @@ public class WeaponDraftOption : IDraftOption
             return description;
         }
     }
+
+    public bool ConsumesRound => true;
 }

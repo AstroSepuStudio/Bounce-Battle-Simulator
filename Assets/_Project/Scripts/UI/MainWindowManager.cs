@@ -11,10 +11,10 @@ public class MainWindowManager : MonoBehaviour
 
     public void OnWeaponChanged(WeaponDataSO weapon)
     {
-        weaponNameTxt.SetText(weapon.weaponName);
-        weaponRarityTxt.SetText(weapon.weaponTier.ToString());
-        weaponRarityTxt.color = TierUtility.GetTierColor(weapon.weaponTier);
+        weaponNameTxt.SetText(weapon.WeaponName);
+        weaponRarityTxt.SetText(weapon.WeaponTier.ToString());
+        weaponRarityTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
         // Level
-        weaponIconImg.sprite = weapon.weaponIcon;
+        weaponIconImg.sprite = weapon.WeaponIcon;
     }
 }

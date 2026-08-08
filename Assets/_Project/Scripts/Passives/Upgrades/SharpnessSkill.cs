@@ -7,6 +7,7 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
     [SerializeField] int newTargetBonusUnlockLevel = 10;
     [SerializeField] float newTargetBonusMultiplier = 1.5f;
 
+    float appliedBonus;
     WeaponEventHub eventHub;
     RoundSystem roundSystem;
     readonly HashSet<GameObject> hitTargetsThisRound = new();
@@ -23,11 +24,26 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
         roundSystem = Context.RoundSystem;
         if (roundSystem != null)
             roundSystem.OnRoundStarted += HandleRoundStarted;
+
+        ApplyBonusForLevel(level);
     }
 
     protected override void OnLevelUp(int previousLevel, int newLevel)
     {
+        RemoveAppliedBonus();
+        ApplyBonusForLevel(newLevel);
+    }
 
+    void ApplyBonusForLevel(int level)
+    {
+        appliedBonus = meleeDamagePercentPerLevel * level;
+        Context.Health.Stats.AttackDamageMultiplier += appliedBonus;
+    }
+
+    void RemoveAppliedBonus()
+    {
+        Context.Health.Stats.AttackDamageMultiplier -= appliedBonus;
+        appliedBonus = 0f;
     }
 
     public override string BuildDescription(int fromLevel, int toLevel)
@@ -53,6 +69,8 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
         }
         if (roundSystem != null)
             roundSystem.OnRoundStarted -= HandleRoundStarted;
+
+        RemoveAppliedBonus();
     }
 
     public float GetDamageMultiplier(GameObject target, HitSourceType sourceType)
@@ -60,14 +78,10 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
         if (sourceType != HitSourceType.Weapon)
             return 1f;
 
-        float multiplier = 1f + meleeDamagePercentPerLevel * CurrentLevel;
-
         if (CurrentLevel >= newTargetBonusUnlockLevel && !hitTargetsThisRound.Contains(target))
-        {
-            multiplier += newTargetBonusMultiplier;
-        }
+            return newTargetBonusMultiplier;
 
-        return multiplier;
+        return 1f;
     }
 
     void HandleOwnerHitDealt(HitInfo hit)

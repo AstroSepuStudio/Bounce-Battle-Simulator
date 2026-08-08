@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac96e71de4b1a5d4fb80258ba20bb90a, type: 3}
   m_Name: Kinetic Plating
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
-  passiveName: Kinetic Plating
-  description: Increases Max HP by 5% each level.
-  icon: {fileID: 3241754381429186777, guid: d89de949786fda94190376460f876fcb, type: 3}
-  tier: 0
-  passiveCost: 8
-  maxLevel: 10
-  passivePrefab: {fileID: 4087696906528936953, guid: 0c8ceb6ebb6bc3c46a8ce533f6858719, type: 3}
+  PassiveName: Kinetic Plating
+  Description: 
+  Icon: {fileID: 21300000, guid: feee329351545164aa8c4f194150b5f1, type: 3}
+  Tier: 0
+  PassiveCost: 2
+  MaxLevel: 10
+  PassivePrefab: {fileID: 4087696906528936953, guid: 0c8ceb6ebb6bc3c46a8ce533f6858719, type: 3}

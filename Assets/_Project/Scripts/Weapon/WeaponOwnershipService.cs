@@ -27,7 +27,7 @@ public static class WeaponOwnershipService
         }
 
         int current = ownedLevels[weapon];
-        int maxLevel = weapon.maxLevel;
+        int maxLevel = weapon.MaxLevel;
         ownedLevels[weapon] = Mathf.Min(current + 1, maxLevel);
     }
 }

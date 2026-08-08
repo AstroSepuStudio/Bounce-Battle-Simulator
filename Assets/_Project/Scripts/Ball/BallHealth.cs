@@ -14,25 +14,29 @@ public class BallHealth : MonoBehaviour
     public event Action<HitInfo> OnDamageTaken;
     public event Action<HitInfo> OnDeath;
     public event Action<CharacterStats> OnStatsInitialized;
+    public event Action<HitInfo> OnBlocked;
+
+    public bool IsBoss = false;
 
     void Awake()
     {
         Stats = baseStats.Clone();
-        currentHP = Stats.MaxHP;
+        currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
         OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage);
+        OnBlocked += hit => DamagePopupHandler.Instance.ShowCustomMessage(transform.position, "Blocked");
     }
 
     public void ResetHealth()
     {
-        currentHP = Stats.MaxHP;
+        currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
     }
 
     public void InitializeFromWeaponData(CharacterStats runtimeStats)
     {
         Stats = runtimeStats;
-        currentHP = Stats.MaxHP;
+        currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
         OnStatsInitialized?.Invoke(Stats);
     }
@@ -40,19 +44,32 @@ public class BallHealth : MonoBehaviour
     public void ApplyDamage(HitInfo hit)
     {
         if (IsDead) return;
-        currentHP = Mathf.Clamp(currentHP - hit.Damage, 0, Stats.MaxHP);
+
+        float mitigatedDamage = Stats.MitigateDamage(hit.Damage);
+
+        if (Stats.BlockChance > 0f && UnityEngine.Random.value < Stats.BlockChance)
+        {
+            OnBlocked?.Invoke(hit);
+            return;
+        }
+
+        currentHP = Mathf.Clamp(currentHP - mitigatedDamage, 0, Stats.EffectiveMaxHP);
         UpdateHealthText();
-        OnDamageTaken?.Invoke(hit);
+
+        var mitigatedHit = new HitInfo(hit.Attacker, hit.Target, mitigatedDamage, hit.KnockbackImpulse, hit.SourceType);
+        OnDamageTaken?.Invoke(mitigatedHit);
+
         if (IsDead)
-            OnDeath?.Invoke(hit);
+            OnDeath?.Invoke(mitigatedHit);
     }
+
 
     public void Heal(float amount)
     {
         if (IsDead || amount <= 0f)
             return;
 
-        currentHP = Mathf.Clamp(currentHP + amount, 0, Stats.MaxHP);
+        currentHP = Mathf.Clamp(currentHP + amount, 0, Stats.EffectiveMaxHP);
         UpdateHealthText();
     }
 

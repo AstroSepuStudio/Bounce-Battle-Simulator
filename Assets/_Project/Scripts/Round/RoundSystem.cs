@@ -1,11 +1,14 @@
 using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum RoundType { MobWave, Boss }
 public enum RoundOutcome { Cleared, Failed }
 
 public class RoundSystem : MonoBehaviour
 {
+    [SerializeField] TextMeshProUGUI roundTxt;
     [SerializeField] int bossInterval = 5;
     [SerializeField] float runTimeUpdateInterval = 1f;
     [SerializeField] bool playOnStart = true;
@@ -62,6 +65,8 @@ public class RoundSystem : MonoBehaviour
 
         if (type == RoundType.Boss)
             OnBossRoundStarted?.Invoke(CurrentRound);
+
+        roundTxt.SetText($"Round {CurrentRound}");
     }
 
     public void EndCurrentRound(RoundOutcome outcome)
@@ -80,5 +85,10 @@ public class RoundSystem : MonoBehaviour
     RoundType GetRoundType(int round)
     {
         return round > 0 && round % bossInterval == 0 ? RoundType.Boss : RoundType.MobWave;
+    }
+
+    public void ReturnToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }

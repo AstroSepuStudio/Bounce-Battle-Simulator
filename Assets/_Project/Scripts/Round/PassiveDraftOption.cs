@@ -11,13 +11,15 @@ public class PassiveDraftOption : IDraftOption
         this.inventory = inventory;
     }
 
-    public Sprite Icon => data.icon;
-    public string DisplayName => data.passiveName;
-    public string Description => data.passivePrefab.BuildDescription(CurrentLevel, NextLevel);
+    public Sprite Icon => data.Icon;
+    public string DisplayName => data.PassiveName;
+    public string Description => data.PassivePrefab.BuildDescription(CurrentLevel, NextLevel);
 
-    public Tier Tier => data.tier;
+    public Tier Tier => data.Tier;
     public int CurrentLevel => inventory.GetLevel(data);
     public int NextLevel => CurrentLevel + 1;
+
+    public bool ConsumesRound => true;
 
     public void Select() => inventory.TryEquip(data);
 }

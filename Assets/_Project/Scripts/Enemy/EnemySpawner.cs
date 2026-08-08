@@ -7,10 +7,15 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] RoundSystem roundSystem;
     [SerializeField] Transform[] spawnPoints;
 
-    [Header("Budget")]
+    [Header("Budget (count)")]
     [SerializeField] AnimationCurve budgetByCycle = AnimationCurve.Linear(0, 30, 10, 150);
     [SerializeField] AnimationCurve passiveBudgetPerEnemyByCycle = AnimationCurve.Linear(0, 0, 10, 15);
     [SerializeField] CharacterStats fallbackStats = new();
+
+    [Header("Scaling (toughness)")]
+    [SerializeField] AnimationCurve hpMultiplierByCycle = AnimationCurve.Linear(0, 1f, 50, 3f);
+    [SerializeField] AnimationCurve weaponLevelByCycle = AnimationCurve.Linear(0, 1, 50, 6);
+    [SerializeField] AnimationCurve passiveLevelByCycle = AnimationCurve.Linear(0, 1, 50, 4);
 
     [Header("Pools")]
     [SerializeField] EnemyDefinitionSO[] enemyPool;
@@ -64,8 +69,13 @@ public class EnemySpawner : MonoBehaviour
         int remainingBudget = totalBudget;
         int passiveBudgetPerEnemy = Mathf.RoundToInt(passiveBudgetPerEnemyByCycle.Evaluate(cycle));
 
+        float hpMultiplier = hpMultiplierByCycle.Evaluate(round);
+        int weaponLevel = Mathf.RoundToInt(weaponLevelByCycle.Evaluate(round));
+        int passiveLevel = Mathf.RoundToInt(passiveLevelByCycle.Evaluate(round));
+
         if (debug)
-            Debug.Log($"[EnemySpawner] Round {round} (cycle {cycle}) — budget: {totalBudget}, passive budget/enemy: {passiveBudgetPerEnemy}", this);
+            Debug.Log($"[EnemySpawner] === Round {round}, cycle {cycle} === budget={totalBudget}, " +
+                $"HP x{hpMultiplier:0.00}, weaponLv={weaponLevel}, passiveLv={passiveLevel}", this);
 
         int safetyLimit = 200;
         while (remainingBudget > 0 && safetyLimit-- > 0)
@@ -79,11 +89,12 @@ public class EnemySpawner : MonoBehaviour
             if (totalCost > remainingBudget)
                 break;
 
-            SpawnEnemy(enemyDef, weapon, passiveBudgetPerEnemy);
+            SpawnEnemy(enemyDef, weapon, passiveBudgetPerEnemy, hpMultiplier, weaponLevel, passiveLevel);
             remainingBudget -= totalCost;
 
             if (debug)
-                Debug.Log($"[EnemySpawner] Spawned {enemyDef.name} + {(weapon != null ? weapon.weaponName : "no weapon")} (cost {totalCost}) — {remainingBudget}/{totalBudget} remaining", this);
+                Debug.Log($"[EnemySpawner] Spawned {enemyDef.name} + {(weapon != null ? weapon.WeaponName : "no weapon")} " +
+                    $"(cost {totalCost}) — {remainingBudget}/{totalBudget} remaining", this);
         }
 
         if (debug)
@@ -122,7 +133,7 @@ public class EnemySpawner : MonoBehaviour
         {
             if (weapon.Cost > budget)
                 continue;
-            float weight = TierUtility.GetTierWeight(weapon.weaponTier);
+            float weight = TierUtility.GetTierWeight(weapon.WeaponTier);
             affordable.Add(weapon);
             weights.Add(weight);
             totalWeight += weight;
@@ -143,33 +154,55 @@ public class EnemySpawner : MonoBehaviour
         return affordable[^1];
     }
 
-    void SpawnEnemy(EnemyDefinitionSO enemyDef, WeaponDataSO weapon, int passiveBudget)
+    void SpawnEnemy(EnemyDefinitionSO enemyDef, WeaponDataSO weapon, int passiveBudget, float hpMultiplier, int weaponLevel, int passiveLevel)
     {
         GameObject instance = GetFromPool(enemyDef.enemyPrefab);
         if (instance == null)
+        {
+            Debug.LogWarning($"[EnemySpawner] GetFromPool returned null for {enemyDef.name}.", this);
             return;
+        }
 
         if (instance.TryGetComponent(out EnemyLoadout loadout))
         {
             if (weapon != null)
-                loadout.Equip(weapon);
+                loadout.Equip(weapon, Mathf.Clamp(weaponLevel, 1, weapon.MaxLevel), hpMultiplier);
             else
-                loadout.UnequipToBase(fallbackStats);
+                loadout.UnequipToBase(fallbackStats, hpMultiplier);
+        }
+        else
+        {
+            Debug.LogWarning($"[EnemySpawner] {enemyDef.enemyPrefab.name} has no EnemyLoadout component — weapon/HP scaling skipped.", this);
         }
 
         if (instance.TryGetComponent(out PassiveInventory passives))
         {
             passives.Initialize(roundSystem);
             passives.UnequipAll();
+
             int remaining = passiveBudget;
             int passiveSafetyLimit = 20;
+            int equippedCount = 0;
             while (remaining > 0 && passiveSafetyLimit-- > 0)
             {
                 PassiveDataSO picked = PickAffordable(passivePool, remaining);
-                if (picked == null || !passives.TryEquip(picked))
+                if (picked == null)
                     break;
+
+                int targetLevel = Mathf.Clamp(passiveLevel, 1, picked.MaxLevel);
+                if (!passives.EquipAtLevel(picked, targetLevel))
+                    break;
+
+                equippedCount++;
                 remaining -= picked.Cost;
             }
+
+            if (debug)
+                Debug.Log($"[EnemySpawner] {enemyDef.name}: equipped {equippedCount} passives from budget {passiveBudget} (target Lv.{passiveLevel})", this);
+        }
+        else
+        {
+            Debug.LogWarning($"[EnemySpawner] {enemyDef.enemyPrefab.name} has no PassiveInventory component — passives skipped.", this);
         }
 
         TrackAliveEnemy(instance);
