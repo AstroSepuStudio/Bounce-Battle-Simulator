@@ -17,7 +17,7 @@ public class NewSpellDraftOption : IDraftOption
         this.inventory = inventory;
     }
 
-    public string Description => data.SpellPrefab.GetComponent<SpellSkill>().BuildDescription(0, 1);
+    public string Description => data.SpellPrefab.BuildDescription(0, 1);
 
     public bool ConsumesRound => true;
 

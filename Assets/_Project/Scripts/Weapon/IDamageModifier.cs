@@ -2,10 +2,10 @@ using UnityEngine;
 
 public interface IDamageModifier
 {
-    float GetDamageMultiplier(GameObject target, HitSourceType sourceType);
+    float GetDamageMultiplier(BallHealth target, HitSourceType sourceType);
 }
 
 public interface IOnHitTrigger
 {
-    bool TryTriggerExtraHit(GameObject target, HitSourceType sourceType);
+    bool TryTriggerExtraHit(BallHealth target, HitSourceType sourceType);
 }

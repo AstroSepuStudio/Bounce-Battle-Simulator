@@ -6,6 +6,7 @@ public class SpellInventory : MonoBehaviour
 {
     [SerializeField] RoundSystem roundSystem;
     [SerializeField] Transform spellParent;
+    [SerializeField] BounceBallComponent ballComponent;
     [SerializeField] int maxSlots = 4;
 
     BallHealth health;
@@ -31,7 +32,7 @@ public class SpellInventory : MonoBehaviour
         if (data == null || data.SpellPrefab == null || !HasFreeSlot || IsEquipped(data))
             return false;
 
-        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem };
+        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem, OwnerBall = ballComponent };
         SpellSkill instance = Instantiate(data.SpellPrefab, spellParent);
         instance.Initialize(context, data, 1);
         equipped.Add(instance);

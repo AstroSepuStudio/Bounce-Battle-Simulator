@@ -1,10 +1,8 @@
 using System.Collections;
 using UnityEngine;
-using static UnityEngine.ParticleSystem;
 
 public class WindwhirlSkill : SpellSkill
 {
-    [SerializeField] int bossPullLevel = 10;
     [SerializeField] float baseRadius = 4f;
     [SerializeField] float radiusPercentPerLevel = 0.05f;
     [SerializeField] float pullForce = 6f;
@@ -70,7 +68,7 @@ public class WindwhirlSkill : SpellSkill
 
     protected override void OnActivate()
     {
-        particles.transform.position = castIndicator.position;
+        particles.transform.position = CastPosition;
         particles.transform.localScale = new Vector3(EffectiveRadius, EffectiveRadius, EffectiveRadius);
         particles.Play();
 
@@ -92,14 +90,15 @@ public class WindwhirlSkill : SpellSkill
             {
                 if (hit.gameObject == Context.Owner || hit.transform.IsChildOf(Context.Owner.transform))
                     continue;
+
                 if (hit.CompareTag(Context.Owner.tag))
                     continue;
 
-                BallHealth targetHealth = hit.GetComponentInParent<BallHealth>();
-                if (!CanPullBosses && targetHealth != null && targetHealth.IsBoss)
+                if (!hit.TryGetComponent(out BounceBallComponent bounce))
                     continue;
 
-                if (!hit.TryGetComponent(out BounceBallComponent bounce))
+                BallHealth targetHealth = bounce.Health;
+                if (!CanPullBosses && targetHealth != null && targetHealth.IsBoss)
                     continue;
 
                 Vector2 pullDirection = (center - (Vector2)hit.transform.position).normalized;
@@ -122,7 +121,7 @@ public class WindwhirlSkill : SpellSkill
         string text = $"Pulls nearby enemies inward for {pullDuration} seconds." +
             $"\nRadius: {DescriptionFormat.ValueRange(fromLevel <= 0 ? 0 : radiusFrom, radiusTo, "m")}";
 
-        if (toLevel >= bossPullLevel)
+        if (toLevel >= Data.MaxLevel)
             text += "\n\n<b>- Max Level -</b>\nCan now pull Bosses.";
 
         return text;

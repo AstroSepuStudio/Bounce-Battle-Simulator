@@ -6,6 +6,7 @@ public class PassiveInventory : MonoBehaviour
 {
     [SerializeField] Transform passParent;
     [SerializeField] RoundSystem roundSystem;
+    [SerializeField] BounceBallComponent ballComponent;
     [SerializeField] int maxSlots = 4;
     BallHealth health;
     
@@ -46,7 +47,7 @@ public class PassiveInventory : MonoBehaviour
         if (!HasFreeSlot)
             return false;
 
-        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem };
+        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem, OwnerBall = ballComponent };
         PassiveSkill instance = Instantiate(data.PassivePrefab, passParent);
         instance.Initialize(context, data, 1);
         equipped.Add(instance);
@@ -84,7 +85,7 @@ public class PassiveInventory : MonoBehaviour
             return false;
         }
 
-        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem };
+        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem, OwnerBall = ballComponent };
         PassiveSkill instance = Instantiate(data.PassivePrefab, passParent);
         instance.Initialize(context, data, level);
         equipped.Add(instance);

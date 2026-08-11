@@ -320,6 +320,7 @@ GameObject:
   - component: {fileID: 4249783696320721713}
   - component: {fileID: -7631300694962034638}
   - component: {fileID: -2521171458840329205}
+  - component: {fileID: 5755011413318459192}
   m_Layer: 6
   m_Name: Enemy Ball
   m_TagString: Enemy
@@ -421,6 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b0803b7783086841802c7c0933fbd7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BounceBallComponent
+  statusEffects: {fileID: 5755011413318459192}
   debugSpeed: 1
   speedTxt: {fileID: 3867012893780339436}
   normalLayerName: Ball
@@ -437,8 +439,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7b98ca65b89a2c498162146ea316557, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallHealth
+  statusEffects: {fileID: 5755011413318459192}
   baseStats:
     MaxHP: 100
+    Armor: 0
+    BlockChance: 0
+    AttackDamage: 0
+    KnockbackForce: 5
+    AttackSpeed: 1
+    HealPercentOnMobClear: 0.1
+    HealPercentOnBossClear: 0.2
+    MassMultiplier: 1
+    KnockbackImmune: 0
+    AttackDamageMultiplier: 1
+    AttackSpeedMultiplier: 1
+    KnockbackForceMultiplier: 1
+    MaxHPMultiplier: 1
+    CruiseSpeedMultiplier: 1
     CruiseSpeed: 5
     DamagePerSpeedUnit: 1
     BounceSpeedLoss: 0.15
@@ -447,12 +464,8 @@ MonoBehaviour:
     MaxVulnerabilityDuration: 1
     VulnerabilityReferenceSpeed: 15
     RelaxSpeedTolerance: 1.05
-    AttackDamage: 0
-    KnockbackForce: 5
-    AttackSpeed: 1
-    HealPercentOnMobClear: 0.1
-    HealPercentOnBossClear: 0.2
   healthTxt: {fileID: 8011200331376341426}
+  IsBoss: 0
 --- !u!114 &564946990290214499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,6 +480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLoadout
   weaponAnchor: {fileID: 3139821779905174376}
   ballHealth: {fileID: 1646601901080950388}
+  defaultWeapon: {fileID: 0}
 --- !u!114 &4249783696320721713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,6 +507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveInventory
   passParent: {fileID: 6607135018446927223}
   roundSystem: {fileID: 0}
+  ballComponent: {fileID: 582972947203460008}
   maxSlots: 4
 --- !u!114 &-2521171458840329205
 MonoBehaviour:
@@ -506,6 +521,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c26022c2c5224fd41a79e20a27c8b93d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PooledEnemyTag
+--- !u!114 &5755011413318459192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3daae672ece95d14eb26edc2a0807917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
+  health: {fileID: 1646601901080950388}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

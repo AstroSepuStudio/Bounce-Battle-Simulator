@@ -64,10 +64,10 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnMobWave(int round)
     {
-        int cycle = round / 5;
-        int totalBudget = CalculateBudget(cycle);
+        int cycle = round / roundSystem.BossInterval;
+        int totalBudget = CalculateBudget(round);
         int remainingBudget = totalBudget;
-        int passiveBudgetPerEnemy = Mathf.RoundToInt(passiveBudgetPerEnemyByCycle.Evaluate(cycle));
+        int passiveBudgetPerEnemy = Mathf.RoundToInt(passiveBudgetPerEnemyByCycle.Evaluate(round));
 
         float hpMultiplier = hpMultiplierByCycle.Evaluate(round);
         int weaponLevel = Mathf.RoundToInt(weaponLevelByCycle.Evaluate(round));
@@ -105,12 +105,17 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnBoss(int round)
     {
+        int cycle = round / roundSystem.BossInterval;
+
+        float hpMultiplier = hpMultiplierByCycle.Evaluate(cycle);
+        int weaponLevel = Mathf.RoundToInt(weaponLevelByCycle.Evaluate(cycle));
+
         int cycleIndex = round / 5 - 1;
         if (bossPrefabsByCycle.Length == 0)
             return;
 
         GameObject bossPrefab = bossPrefabsByCycle[Mathf.Clamp(cycleIndex, 0, bossPrefabsByCycle.Length - 1)];
-        SpawnRawEnemy(bossPrefab);
+        SpawnBoss(bossPrefab, hpMultiplier, weaponLevel);
     }
 
     T PickAffordable<T>(T[] pool, int budget) where T : ScriptableObject, ICostItem
@@ -208,11 +213,14 @@ public class EnemySpawner : MonoBehaviour
         TrackAliveEnemy(instance);
     }
 
-    void SpawnRawEnemy(GameObject prefab)
+    void SpawnBoss(GameObject prefab, float hpMultiplier, int weaponLevel)
     {
         GameObject instance = GetFromPool(prefab);
         if (instance != null)
             TrackAliveEnemy(instance);
+
+        if (instance.TryGetComponent(out EnemyLoadout loadout))
+            loadout.InitializeBoss(weaponLevel, hpMultiplier);
     }
 
     GameObject GetFromPool(GameObject prefab)

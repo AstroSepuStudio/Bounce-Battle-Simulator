@@ -19,14 +19,8 @@ MonoBehaviour:
   WeaponPrefab: {fileID: 1949357663224931167, guid: cddd91b1ae810b041b18bc4496498fc1, type: 3}
   BaseStats:
     MaxHP: 50
-    CruiseSpeed: 5
-    DamagePerSpeedUnit: 0.5
-    BounceSpeedLoss: 0.15
-    SpeedRecoveryRate: 2
-    MinVulnerabilityDuration: 0.15
-    MaxVulnerabilityDuration: 1
-    VulnerabilityReferenceSpeed: 15
-    RelaxSpeedTolerance: 1.05
+    Armor: 0
+    BlockChance: 0
     AttackDamage: 2
     KnockbackForce: 3
     AttackSpeed: 0.6
@@ -39,6 +33,14 @@ MonoBehaviour:
     KnockbackForceMultiplier: 1
     MaxHPMultiplier: 1
     CruiseSpeedMultiplier: 1
+    CruiseSpeed: 3
+    DamagePerSpeedUnit: 0.5
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
   WeaponCost: 5
   MaxLevel: 9999
   AttackDamagePerLevel: 0.1

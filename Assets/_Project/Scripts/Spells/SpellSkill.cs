@@ -2,8 +2,8 @@ using UnityEngine;
 
 public abstract class SpellSkill : MonoBehaviour
 {
+    public SpellDataSO Data;
     protected UpgradeContext Context { get; private set; }
-    public SpellDataSO Data { get; private set; }
     public int CurrentLevel { get; private set; }
     protected Vector2 CastPosition { get; private set; }
 

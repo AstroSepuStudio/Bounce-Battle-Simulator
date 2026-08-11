@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellDB
   AvailableSpells:
   - {fileID: 11400000, guid: eae08baff8b529b4e9ee5d1314cd576f, type: 2}
+  - {fileID: 11400000, guid: aabc9b43ddd0ec6478c7cc663d75693b, type: 2}
+  - {fileID: 11400000, guid: 576d2c0028db48d49bc0f56f23a3f901, type: 2}

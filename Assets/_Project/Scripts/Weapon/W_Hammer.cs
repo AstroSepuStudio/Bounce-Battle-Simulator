@@ -11,9 +11,9 @@ public class W_Hammer : WeaponBase
         transform.Rotate(new Vector3(0, 0, EffectiveRotationSpeed * Time.deltaTime));
     }
 
-    protected override void HandleValidHit(Collider2D other, IHittable hittable)
+    protected override void HandleValidHit(IHittable hittable)
     {
-        Vector2 dir = (other.transform.position - transform.position).normalized;
-        ExecuteHit(other.gameObject, hittable, dir, HitSourceType.Weapon);
+        Vector2 dir = (hittable.GetHealth().transform.position - transform.position).normalized;
+        ExecuteHit(hittable.GetHealth(), hittable, dir, HitSourceType.Weapon);
     }
 }

@@ -13,9 +13,9 @@ public class TriggerEventCaster : MonoBehaviour
     public event Action<Collider2D> OnTriggerEnter;
     public event Action<Collider2D> OnTriggerExit;
 
-    public void SetIgnoreRoot(GameObject root)
+    public void SetIgnoreRoot(BallHealth root)
     {
-        ignoreRoot = root;
+        ignoreRoot = root.gameObject;
     }
 
     void OnTriggerEnter2D(Collider2D other)

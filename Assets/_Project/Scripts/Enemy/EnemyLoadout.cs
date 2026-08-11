@@ -5,12 +5,19 @@ public class EnemyLoadout : MonoBehaviour
 {
     [SerializeField] Transform weaponAnchor;
     [SerializeField] BallHealth ballHealth;
+    [SerializeField] WeaponDataSO defaultWeapon;
+
     GameObject currentWeaponInstance;
 
     void Awake()
     {
         if (ballHealth == null)
             ballHealth = GetComponent<BallHealth>();
+    }
+
+    public void InitializeBoss(int level, float hpMultiplier)
+    {
+        Equip(defaultWeapon, level, hpMultiplier);
     }
 
     public void Equip(WeaponDataSO weapon, int level, float hpMultiplier)
@@ -47,7 +54,7 @@ public class EnemyLoadout : MonoBehaviour
             return;
         }
 
-        weaponInstance.Initialize(weapon, runtimeStats, gameObject, level);
+        weaponInstance.Initialize(weapon, runtimeStats, ballHealth, level);
         Debug.Log($"[EnemyLoadout] {gameObject.name} weapon initialized — actual CurrentLevel={weaponInstance.CurrentLevel}", this);
     }
 

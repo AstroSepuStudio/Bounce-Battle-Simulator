@@ -82,7 +82,7 @@ public class W_Spear : WeaponBase
 
         Vector2 dir = (target.position - transform.position).normalized;
         Quaternion desiredRotation = Quaternion.FromToRotation(Vector3.up, dir);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRotation, rotationSpeedDegrees * Time.deltaTime);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRotation, rotationSpeedDegrees * Time.deltaTime * stats.EffectiveAttackSpeed);
 
         float progress = 1f - Mathf.Clamp01(stateTimer / stateDuration);
         float amplitude = shakeMaxAmplitude * progress;
@@ -128,6 +128,8 @@ public class W_Spear : WeaponBase
                 break;
 
             case SpearState.Lunging:
+                Vector2 dir = (target.position - transform.position).normalized;
+                transform.up = dir;
                 stateDuration = lungeDuration;
                 stateTimer = stateDuration;
                 weaponCollider.enabled = true;
@@ -170,11 +172,11 @@ public class W_Spear : WeaponBase
         return nearest;
     }
 
-    protected override void HandleValidHit(Collider2D other, IHittable hittable)
+    protected override void HandleValidHit(IHittable hittable)
     {
         if (state != SpearState.Lunging)
             return;
 
-        ExecuteHit(other.gameObject, hittable, lungeDirection, HitSourceType.Weapon);
+        ExecuteHit(hittable.GetHealth(), hittable, lungeDirection, HitSourceType.Weapon);
     }
 }

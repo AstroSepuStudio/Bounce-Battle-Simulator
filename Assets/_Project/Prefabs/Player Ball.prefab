@@ -320,6 +320,7 @@ GameObject:
   - component: {fileID: 3824551390593500500}
   - component: {fileID: 639163864520993113}
   - component: {fileID: 3216896801557034374}
+  - component: {fileID: 2970478334675884452}
   m_Layer: 6
   m_Name: Player Ball
   m_TagString: Player
@@ -422,6 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b0803b7783086841802c7c0933fbd7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BounceBallComponent
+  statusEffects: {fileID: 2970478334675884452}
   debugSpeed: 1
   speedTxt: {fileID: 3867012893780339436}
   normalLayerName: Ball
@@ -438,16 +440,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7b98ca65b89a2c498162146ea316557, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallHealth
+  statusEffects: {fileID: 2970478334675884452}
   baseStats:
     MaxHP: 100
-    CruiseSpeed: 5
-    DamagePerSpeedUnit: 1
-    BounceSpeedLoss: 0.15
-    SpeedRecoveryRate: 2
-    MinVulnerabilityDuration: 0.15
-    MaxVulnerabilityDuration: 1
-    VulnerabilityReferenceSpeed: 15
-    RelaxSpeedTolerance: 1.05
+    Armor: 0
+    BlockChance: 0
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
@@ -460,7 +457,16 @@ MonoBehaviour:
     KnockbackForceMultiplier: 1
     MaxHPMultiplier: 1
     CruiseSpeedMultiplier: 1
+    CruiseSpeed: 5
+    DamagePerSpeedUnit: 1
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
   healthTxt: {fileID: 8011200331376341426}
+  IsBoss: 0
 --- !u!114 &2303938702543193324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -491,6 +497,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveInventory
   passParent: {fileID: 6117358829823308349}
   roundSystem: {fileID: 0}
+  ballComponent: {fileID: 582972947203460008}
   maxSlots: 4
 --- !u!114 &639163864520993113
 MonoBehaviour:
@@ -518,7 +525,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellInventory
   roundSystem: {fileID: 0}
   spellParent: {fileID: 2136030879655904403}
+  ballComponent: {fileID: 582972947203460008}
   maxSlots: 4
+--- !u!114 &2970478334675884452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3daae672ece95d14eb26edc2a0807917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
+  health: {fileID: 1646601901080950388}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

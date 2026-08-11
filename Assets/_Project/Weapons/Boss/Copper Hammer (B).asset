@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 753ba8ccbd2ba24498a3bc320f2669d6, type: 3}
+  m_Name: Copper Hammer (B)
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  WeaponName: Copper Hammer
+  Description: Spins around dealing damage to anything that crosses its path.
+  WeaponIcon: {fileID: 4533981255395488592, guid: 69fa489e4f0b69e40ba08b76fc0db178, type: 3}
+  WeaponTier: 0
+  WeaponPrefab: {fileID: 1949357663224931167, guid: cddd91b1ae810b041b18bc4496498fc1, type: 3}
+  BaseStats:
+    MaxHP: 75
+    Armor: 0
+    BlockChance: 0
+    AttackDamage: 3
+    KnockbackForce: 5
+    AttackSpeed: 0.8
+    HealPercentOnMobClear: 0.1
+    HealPercentOnBossClear: 0.2
+    MassMultiplier: 2
+    KnockbackImmune: 0
+    AttackDamageMultiplier: 1
+    AttackSpeedMultiplier: 1
+    KnockbackForceMultiplier: 1
+    MaxHPMultiplier: 1
+    CruiseSpeedMultiplier: 1
+    CruiseSpeed: 3
+    DamagePerSpeedUnit: 0.5
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
+  WeaponCost: 5
+  MaxLevel: 9999
+  AttackDamagePerLevel: 0.1
+  KnockbackForcePerLevel: 0.1
+  AttackSpeedPerLevel: 0

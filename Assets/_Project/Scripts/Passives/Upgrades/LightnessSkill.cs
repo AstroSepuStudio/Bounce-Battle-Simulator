@@ -48,7 +48,7 @@ public class LightnessSkill : PassiveSkill, IOnHitTrigger
         appliedBonus = 0f;
     }
 
-    public bool TryTriggerExtraHit(GameObject target, HitSourceType sourceType)
+    public bool TryTriggerExtraHit(BallHealth target, HitSourceType sourceType)
     {
         if (CurrentLevel < doubleHitUnlockLevel)
             return false;

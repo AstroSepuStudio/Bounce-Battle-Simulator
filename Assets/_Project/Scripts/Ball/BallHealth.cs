@@ -4,12 +4,16 @@ using UnityEngine;
 
 public class BallHealth : MonoBehaviour
 {
+    [SerializeField] StatusEffectManager statusEffects;
     [SerializeField] CharacterStats baseStats = new();
     [SerializeField] TextMeshPro healthTxt;
+
     float currentHP;
 
     public CharacterStats Stats { get; private set; }
     public bool IsDead => currentHP <= 0;
+    public float CurrentHP => currentHP;
+    public StatusEffectManager StatusEffects => statusEffects;
 
     public event Action<HitInfo> OnDamageTaken;
     public event Action<HitInfo> OnDeath;
@@ -62,7 +66,6 @@ public class BallHealth : MonoBehaviour
         if (IsDead)
             OnDeath?.Invoke(mitigatedHit);
     }
-
 
     public void Heal(float amount)
     {

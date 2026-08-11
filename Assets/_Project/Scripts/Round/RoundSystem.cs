@@ -12,6 +12,7 @@ public class RoundSystem : MonoBehaviour
     [SerializeField] int bossInterval = 5;
     [SerializeField] float runTimeUpdateInterval = 1f;
     [SerializeField] bool playOnStart = true;
+    public int BossInterval => bossInterval;
 
     public int CurrentRound { get; private set; }
     public float RunTime { get; private set; }

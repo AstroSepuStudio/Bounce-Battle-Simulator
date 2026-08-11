@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95a1100f24cf9f84cb569ed38bd11f5c, type: 3}
+  m_Name: Burn SE
+  m_EditorClassIdentifier: Assembly-CSharp::BurnStatusEffectSO
+  EffectName: Burn
+  Description: Deal 10% of Attack Damage per second. Collision with allies has a
+    50% chance of lighting them on fire.
+  Icon: {fileID: 3241754381429186777, guid: d89de949786fda94190376460f876fcb, type: 3}
+  Category: 2
+  Stackable: 0
+  MaxStacks: 1
+  RefreshDurationOnApply: 1
+  Duration: 5
+  TicksPerSecond: 2
+  DamagePercentOfAttackPerSecond: 0.1
+  IgniteChanceOnCollision: 0.5

@@ -2712,19 +2712,19 @@ MonoBehaviour:
       time: 0
       value: 30
       inSlope: 0
-      outSlope: 12
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 10
-      value: 150
-      inSlope: 12
-      outSlope: 0
+      value: 50
+      inSlope: 5.2242465
+      outSlope: 5.2242465
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.12866402
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
@@ -2736,7 +2736,7 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 1.5
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -2745,7 +2745,7 @@ MonoBehaviour:
       time: 10
       value: 15
       inSlope: 1.5
-      outSlope: 0
+      outSlope: 1.5
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -2757,14 +2757,6 @@ MonoBehaviour:
     MaxHP: 67
     Armor: 0
     BlockChance: 0
-    CruiseSpeed: 5
-    DamagePerSpeedUnit: 0.5
-    BounceSpeedLoss: 0.15
-    SpeedRecoveryRate: 2
-    MinVulnerabilityDuration: 0.15
-    MaxVulnerabilityDuration: 1
-    VulnerabilityReferenceSpeed: 15
-    RelaxSpeedTolerance: 1.05
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
@@ -2777,6 +2769,14 @@ MonoBehaviour:
     KnockbackForceMultiplier: 1
     MaxHPMultiplier: 1
     CruiseSpeedMultiplier: 1
+    CruiseSpeed: 5
+    DamagePerSpeedUnit: 0.5
+    BounceSpeedLoss: 0.15
+    SpeedRecoveryRate: 2
+    MinVulnerabilityDuration: 0.15
+    MaxVulnerabilityDuration: 1
+    VulnerabilityReferenceSpeed: 15
+    RelaxSpeedTolerance: 1.05
   hpMultiplierByCycle:
     serializedVersion: 2
     m_Curve:
@@ -2855,7 +2855,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3840350fd5f01214a967836a1506cec2, type: 2}
   - {fileID: 11400000, guid: 9c1647abd2be0264a8ca7bc77b1efef5, type: 2}
   bossPrefabsByCycle:
-  - {fileID: 6966071164923961832, guid: ab44813019dddd145800dffb7d1de4cd, type: 3}
+  - {fileID: 6966071164923961832, guid: 5ea07696666d66e40989caf65f5e2744, type: 3}
   passivePool:
   - {fileID: 11400000, guid: 326f325eae0c915489f32df32f6d34b0, type: 2}
   - {fileID: 11400000, guid: db3cb8d9270a553468924d12758097d8, type: 2}
@@ -17237,7 +17237,7 @@ PrefabInstance:
     - target: {fileID: 2303938702543193324, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: defaultWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 634e8f50907f6c74da9f479b10bd3322, type: 2}
+      objectReference: {fileID: 11400000, guid: 732b55227306b4f4d8a1dc7f1c73d252, type: 2}
     - target: {fileID: 2303938702543193324, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: upgradeManager
       value: 

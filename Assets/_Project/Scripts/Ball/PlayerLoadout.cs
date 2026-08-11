@@ -31,7 +31,7 @@ public class PlayerLoadout : MonoBehaviour
             return;
         }
 
-        weaponInstance.Initialize(weapon, runtimeStats, gameObject, startLevel);
+        weaponInstance.Initialize(weapon, runtimeStats, ballHealth, startLevel);
         upgradeManager.SetWeapon(weaponInstance, weapon);
     }
 }
