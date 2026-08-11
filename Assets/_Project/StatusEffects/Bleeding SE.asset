@@ -21,7 +21,9 @@ MonoBehaviour:
     Upon activation deals 20% of the
     target Max HP and resets its bleeding stacks to 1.'
   Icon: {fileID: 3241754381429186777, guid: d89de949786fda94190376460f876fcb, type: 3}
+  IconColor: {r: 0.5882353, g: 0, b: 0, a: 1}
   Category: 2
+  VisualEffectPrefab: {fileID: 0}
   Stackable: 1
   MaxStacks: 10
   RefreshDurationOnApply: 1

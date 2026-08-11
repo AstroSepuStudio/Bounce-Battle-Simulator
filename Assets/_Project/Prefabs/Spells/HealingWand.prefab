@@ -143,13 +143,37 @@ MonoBehaviour:
   zoneDuration: 5
   baseRadius: 1
   radiusPercentPerLevel: 0.15
-  pullForce: 4
+  pullForce: 8
   zoneIndicator: {fileID: 3554303775557892067}
   areaParent: {fileID: 5375638262063704577}
   areaCircle: {fileID: 6406943277967326010}
   particles:
   - {fileID: 6817322689064446839}
   - {fileID: 5160354140557566540}
+  pullForceByDistance:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.25
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3052015405890627111
 GameObject:
   m_ObjectHideFlags: 0

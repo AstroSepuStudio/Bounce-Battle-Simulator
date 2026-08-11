@@ -10,6 +10,7 @@ public class WindwhirlSkill : SpellSkill
     [SerializeField] LayerMask targetLayers;
     [SerializeField] Transform castIndicator;
     [SerializeField] ParticleSystem particles;
+    [SerializeField] AnimationCurve pullForceByDistance = AnimationCurve.EaseInOut(0f, 0.25f, 1f, 1f);
 
     Coroutine pullRoutine;
 
@@ -52,9 +53,8 @@ public class WindwhirlSkill : SpellSkill
         if (castIndicator == null)
             return;
 
-        float diameter = EffectiveRadius * 2f;
         castIndicator.position = worldPosition;
-        castIndicator.localScale = new Vector3(diameter, diameter, 1f);
+        castIndicator.localScale = new Vector3(EffectiveRadius, EffectiveRadius, 1f);
     }
 
     public override void OnRemove()
@@ -102,7 +102,11 @@ public class WindwhirlSkill : SpellSkill
                     continue;
 
                 Vector2 pullDirection = (center - (Vector2)hit.transform.position).normalized;
-                bounce.ApplyPullForce(pullDirection, pullForce);
+                float distance = Vector2.Distance(hit.transform.position, center);
+                float normalizedDistance = Mathf.Clamp01(distance / Mathf.Max(radius, 0.0001f));
+                float forceMultiplier = pullForceByDistance.Evaluate(normalizedDistance);
+
+                bounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
             }
 
             yield return null;
@@ -111,8 +115,6 @@ public class WindwhirlSkill : SpellSkill
         pullRoutine = null;
         particles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
-
-    protected override float GetCooldownForLevel(int level) => Data.BaseCooldown;
 
     public override string BuildDescription(int fromLevel, int toLevel)
     {

@@ -6,7 +6,10 @@ public abstract class StatusEffectSO : ScriptableObject
     public string EffectName = "Status Effect";
     [TextArea(5, 10)] public string Description = "";
     public Sprite Icon;
+    public Color IconColor = Color.white;
     public StatusEffectCategory Category = StatusEffectCategory.Debuff;
+
+    public GameObject VisualEffectPrefab;
 
     [Header("Stacking")]
     public bool Stackable = false;

@@ -32,6 +32,9 @@ public class StatusEffectManager : MonoBehaviour
 
     void BuildStatModifiers()
     {
+        if (health == null)
+            health = GetComponent<BallHealth>();
+
         statModifiers[ModifiableStat.AttackDamage] = new PercentModifierStat(Stats.AttackDamageMultiplier);
         statModifiers[ModifiableStat.AttackSpeed] = new PercentModifierStat(Stats.AttackSpeedMultiplier);
         statModifiers[ModifiableStat.CruiseSpeed] = new PercentModifierStat(Stats.CruiseSpeedMultiplier);
@@ -127,6 +130,17 @@ public class StatusEffectManager : MonoBehaviour
         OnStackRemoved?.Invoke(instance);
 
         if (instance.Stacks <= 0)
+            RemoveEffect(data);
+    }
+
+    public void ClearAllEffects()
+    {
+        if (activeEffects.Count == 0) return;
+
+        keysBuffer.Clear();
+        keysBuffer.AddRange(activeEffects.Keys);
+
+        foreach (var data in keysBuffer)
             RemoveEffect(data);
     }
 

@@ -321,6 +321,7 @@ GameObject:
   - component: {fileID: 639163864520993113}
   - component: {fileID: 3216896801557034374}
   - component: {fileID: 2970478334675884452}
+  - component: {fileID: 3520859262344753722}
   m_Layer: 6
   m_Name: Player Ball
   m_TagString: Player
@@ -448,6 +449,7 @@ MonoBehaviour:
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
+    Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
     MassMultiplier: 1
@@ -540,6 +542,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
   health: {fileID: 1646601901080950388}
+--- !u!114 &3520859262344753722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 399d2dfaca05a3a488f66d063d4e444f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectVisualController
+  statusEffects: {fileID: 2970478334675884452}
+  iconPrefab: {fileID: 2798083078635964212, guid: 46de39655e90a344490f682b56499595, type: 3}
+  iconContainer: {fileID: 0}
+  particleAnchor: {fileID: 3139821779905174376}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

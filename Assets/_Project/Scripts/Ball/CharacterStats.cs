@@ -14,6 +14,9 @@ public class CharacterStats
     public float KnockbackForce = 5f;
     public float AttackSpeed = 1f;
 
+    [Header("Utility")]
+    public float Haste = 0f;
+
     [Header("Recovery")]
     public float HealPercentOnMobClear = 0.10f;
     public float HealPercentOnBossClear = 0.20f;
@@ -44,6 +47,7 @@ public class CharacterStats
     public float EffectiveKnockbackForce => KnockbackForce * KnockbackForceMultiplier;
     public float EffectiveMaxHP => MaxHP * MaxHPMultiplier;
     public float EffectiveCruiseSpeed => CruiseSpeed * CruiseSpeedMultiplier;
+    public float CooldownReductionPercent => Haste / (100f + Haste);
 
     public float MitigateDamage(float rawDamage)
     {

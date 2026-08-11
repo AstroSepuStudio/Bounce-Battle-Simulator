@@ -14,6 +14,7 @@ public class HealingWardSkill : SpellSkill
 
     [SerializeField] SpriteRenderer areaCircle;
     [SerializeField] ParticleSystem[] particles;
+    [SerializeField] AnimationCurve pullForceByDistance = AnimationCurve.EaseInOut(0f, 0.25f, 1f, 1f);
 
     Coroutine zoneRoutine;
 
@@ -101,7 +102,10 @@ public class HealingWardSkill : SpellSkill
             if (PullsPlayer && ownerBounce != null)
             {
                 Vector2 pullDirection = (center - (Vector2)Context.Owner.transform.position).normalized;
-                ownerBounce.ApplyPullForce(pullDirection, pullForce);
+                float normalizedDistance = Mathf.Clamp01(distance / Mathf.Max(EffectiveRadius, 0.0001f));
+                float forceMultiplier = pullForceByDistance.Evaluate(normalizedDistance);
+
+                ownerBounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
             }
 
             yield return null;
@@ -125,8 +129,6 @@ public class HealingWardSkill : SpellSkill
         if (zoneIndicator != null)
             Destroy(zoneIndicator.gameObject);
     }
-
-    protected override float GetCooldownForLevel(int level) => Data.BaseCooldown;
 
     public override string BuildDescription(int fromLevel, int toLevel)
     {

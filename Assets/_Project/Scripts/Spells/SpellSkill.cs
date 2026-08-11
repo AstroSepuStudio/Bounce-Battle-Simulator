@@ -8,9 +8,11 @@ public abstract class SpellSkill : MonoBehaviour
     protected Vector2 CastPosition { get; private set; }
 
     float cooldownRemaining;
+    float EffectiveCooldownReduction => Context?.Health != null ? Context.Health.Stats.CooldownReductionPercent : 0f;
+
     public bool IsReady => cooldownRemaining <= 0f;
+    public float CooldownDuration => GetCooldownForLevel(CurrentLevel) * (1f - EffectiveCooldownReduction);
     public float CooldownRemaining => cooldownRemaining;
-    public float CooldownDuration => GetCooldownForLevel(CurrentLevel);
 
     public void Initialize(UpgradeContext context, SpellDataSO data, int level)
     {
@@ -42,7 +44,7 @@ public abstract class SpellSkill : MonoBehaviour
 
         CastPosition = castPosition;
         OnActivate();
-        cooldownRemaining = GetCooldownForLevel(CurrentLevel);
+        cooldownRemaining = CooldownDuration;
     }
 
     public void OnThresholdChanged(bool isPastThreshold, Vector2 worldPosition)

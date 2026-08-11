@@ -35,6 +35,7 @@ public class BallHealth : MonoBehaviour
     {
         currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
+        statusEffects.ClearAllEffects();
     }
 
     public void InitializeFromWeaponData(CharacterStats runtimeStats)
