@@ -4,11 +4,9 @@ using UnityEngine;
 
 public class PassiveInventory : MonoBehaviour
 {
+    [SerializeField] BallRig ball;
     [SerializeField] Transform passParent;
-    [SerializeField] RoundSystem roundSystem;
-    [SerializeField] BounceBallComponent ballComponent;
     [SerializeField] int maxSlots = 4;
-    BallHealth health;
     
     readonly List<PassiveSkill> equipped = new();
 
@@ -17,11 +15,9 @@ public class PassiveInventory : MonoBehaviour
     public IReadOnlyList<PassiveSkill> Equipped => equipped;
     public bool HasFreeSlot => equipped.Count < maxSlots;
 
-    void Awake() => health = GetComponent<BallHealth>();
-
     public void Initialize(RoundSystem roundSystem)
     {
-        this.roundSystem = roundSystem;
+        ball.SetRoundSystem(roundSystem);
     }
 
     public int GetLevel(PassiveDataSO data)
@@ -47,9 +43,8 @@ public class PassiveInventory : MonoBehaviour
         if (!HasFreeSlot)
             return false;
 
-        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem, OwnerBall = ballComponent };
         PassiveSkill instance = Instantiate(data.PassivePrefab, passParent);
-        instance.Initialize(context, data, 1);
+        instance.Initialize(ball, data, 1);
         equipped.Add(instance);
         OnEquippedChanged?.Invoke();
 
@@ -85,12 +80,11 @@ public class PassiveInventory : MonoBehaviour
             return false;
         }
 
-        var context = new UpgradeContext { Owner = gameObject, Health = health, RoundSystem = roundSystem, OwnerBall = ballComponent };
         PassiveSkill instance = Instantiate(data.PassivePrefab, passParent);
-        instance.Initialize(context, data, level);
+        instance.Initialize(ball, data, level);
         equipped.Add(instance);
 
-        Debug.Log($"[PassiveInventory] {gameObject.name} equipped {data.PassiveName} at Lv.{level} ({equipped.Count}/{maxSlots}), RoundSystem={(roundSystem != null ? "OK" : "NULL")}", this);
+        Debug.Log($"[PassiveInventory] {gameObject.name} equipped {data.PassiveName} at Lv.{level} ({equipped.Count}/{maxSlots}), RoundSystem={(ball.RoundSystem != null ? "OK" : "NULL")}", this);
         OnEquippedChanged?.Invoke();
         return true;
     }

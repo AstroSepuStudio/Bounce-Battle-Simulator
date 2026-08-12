@@ -4,15 +4,15 @@ using UnityEngine;
 public class EnemyLoadout : MonoBehaviour
 {
     [SerializeField] Transform weaponAnchor;
-    [SerializeField] BallHealth ballHealth;
+    [SerializeField] BallRig ball;
     [SerializeField] WeaponDataSO defaultWeapon;
 
     GameObject currentWeaponInstance;
 
     void Awake()
     {
-        if (ballHealth == null)
-            ballHealth = GetComponent<BallHealth>();
+        if (ball == null)
+            ball = GetComponent<BallRig>();
     }
 
     public void InitializeBoss(int level, float hpMultiplier)
@@ -36,7 +36,7 @@ public class EnemyLoadout : MonoBehaviour
 
         CharacterStats runtimeStats = weapon.BaseStats.Clone();
         runtimeStats.MaxHPMultiplier *= hpMultiplier;
-        ballHealth.InitializeFromWeaponData(runtimeStats);
+        ball.Health.InitializeFromWeaponData(runtimeStats);
 
         Debug.Log($"[EnemyLoadout] {gameObject.name} equipping {weapon.WeaponName} at Lv.{level}, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
 
@@ -54,7 +54,7 @@ public class EnemyLoadout : MonoBehaviour
             return;
         }
 
-        weaponInstance.Initialize(weapon, runtimeStats, ballHealth, level);
+        weaponInstance.Initialize(weapon, runtimeStats, ball, level);
         Debug.Log($"[EnemyLoadout] {gameObject.name} weapon initialized — actual CurrentLevel={weaponInstance.CurrentLevel}", this);
     }
 
@@ -68,7 +68,7 @@ public class EnemyLoadout : MonoBehaviour
 
         CharacterStats runtimeStats = fallbackStats.Clone();
         runtimeStats.MaxHPMultiplier *= hpMultiplier;
-        ballHealth.InitializeFromWeaponData(runtimeStats);
+        ball.Health.InitializeFromWeaponData(runtimeStats);
 
         Debug.Log($"[EnemyLoadout] {gameObject.name} unequipped to base, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
     }

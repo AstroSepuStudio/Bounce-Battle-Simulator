@@ -81,7 +81,7 @@ public class HealingWardSkill : SpellSkill
 
         float elapsed = 0f;
         BallHealth ownerHealth = Context.Health;
-        BounceBallComponent ownerBounce = Context.OwnerBall;
+        BounceBallComponent ownerBounce = Context.Bounce;
 
         while (elapsed < zoneDuration)
         {

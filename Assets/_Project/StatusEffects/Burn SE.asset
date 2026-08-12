@@ -18,7 +18,7 @@ MonoBehaviour:
   Icon: {fileID: -6847123348642159669, guid: 146e3495ebe836e4ebb8a15c02446174, type: 3}
   IconColor: {r: 1, g: 0.39215687, b: 0.39215687, a: 1}
   Category: 2
-  VisualEffectPrefab: {fileID: 8340247738861686298, guid: 5104c48764e4271499d9f36cbd0a0b79, type: 3}
+  VisualEffectPrefab: {fileID: 1307879383698318822, guid: 58d59306fc871e7489a200452786b86e, type: 3}
   Stackable: 0
   MaxStacks: 1
   RefreshDurationOnApply: 1

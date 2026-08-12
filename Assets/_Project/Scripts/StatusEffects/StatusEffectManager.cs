@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(BallHealth))]
 public class StatusEffectManager : MonoBehaviour
 {
-    [SerializeField] BallHealth health;
+    [SerializeField] BallRig ball;
 
     readonly Dictionary<StatusEffectSO, ActiveStatusEffect> activeEffects = new();
     readonly List<StatusEffectSO> keysBuffer = new();
@@ -13,9 +13,10 @@ public class StatusEffectManager : MonoBehaviour
     readonly Dictionary<ModifiableStat, PercentModifierStat> statModifiers = new();
 
     public GameObject Owner => gameObject;
-    public BallHealth Health => health;
-    public CharacterStats Stats => health.Stats;
+    public BallRig Ball => ball;
+    public CharacterStats Stats => ball.Health.Stats;
 
+    public event Action<StatusEffectSO> OnStatusEffectModified;
     public event Action<ActiveStatusEffect> OnEffectApplied;
     public event Action<ActiveStatusEffect> OnStackAdded;
     public event Action<ActiveStatusEffect> OnMaxStacksReached;
@@ -24,16 +25,19 @@ public class StatusEffectManager : MonoBehaviour
 
     void Awake()
     {
-        if (health == null)
-            health = GetComponent<BallHealth>();
+        if (ball == null)
+            ball = GetComponent<BallRig>();
+    }
 
+    private void Start()
+    {
         BuildStatModifiers();
     }
 
     void BuildStatModifiers()
     {
-        if (health == null)
-            health = GetComponent<BallHealth>();
+        if (ball == null)
+            ball = GetComponent<BallRig>();
 
         statModifiers[ModifiableStat.AttackDamage] = new PercentModifierStat(Stats.AttackDamageMultiplier);
         statModifiers[ModifiableStat.AttackSpeed] = new PercentModifierStat(Stats.AttackSpeedMultiplier);
@@ -53,6 +57,7 @@ public class StatusEffectManager : MonoBehaviour
  
         foreach (var data in keysBuffer)
         {
+            if (ball.Health.IsDead) break;
             if (!activeEffects.TryGetValue(data, out var instance)) continue;
  
             if (data.TicksPerSecond > 0)
@@ -77,7 +82,7 @@ public class StatusEffectManager : MonoBehaviour
             ExpireEffect(data);
     }
 
-    public ActiveStatusEffect ApplyEffect(StatusEffectSO data, BallHealth source, int stacksToAdd = 1)
+    public ActiveStatusEffect ApplyEffect(StatusEffectSO data, BallRig source, int stacksToAdd = 1)
     {
         if (data == null || stacksToAdd <= 0) return null;
 
@@ -95,6 +100,7 @@ public class StatusEffectManager : MonoBehaviour
 
                 data.OnStackAdded(this, existing);
                 OnStackAdded?.Invoke(existing);
+                OnStatusEffectModified?.Invoke(data);
 
                 if (previousStacks < data.MaxStacks && existing.Stacks >= data.MaxStacks)
                 {
@@ -111,6 +117,7 @@ public class StatusEffectManager : MonoBehaviour
 
         data.OnApplied(this, instance);
         OnEffectApplied?.Invoke(instance);
+        OnStatusEffectModified?.Invoke(data);
 
         if (data.Stackable && data.MaxStacks <= 1)
         {
@@ -128,6 +135,7 @@ public class StatusEffectManager : MonoBehaviour
         instance.Stacks -= stacksToRemove;
         data.OnStackRemoved(this, instance);
         OnStackRemoved?.Invoke(instance);
+        OnStatusEffectModified?.Invoke(data);
 
         if (instance.Stacks <= 0)
             RemoveEffect(data);
@@ -137,10 +145,9 @@ public class StatusEffectManager : MonoBehaviour
     {
         if (activeEffects.Count == 0) return;
 
-        keysBuffer.Clear();
-        keysBuffer.AddRange(activeEffects.Keys);
+        List<StatusEffectSO> toRemove = new(activeEffects.Keys);
 
-        foreach (var data in keysBuffer)
+        foreach (var data in toRemove)
             RemoveEffect(data);
     }
 
@@ -151,6 +158,7 @@ public class StatusEffectManager : MonoBehaviour
         activeEffects.Remove(data);
         data.OnRemoved(this, instance);
         OnEffectRemoved?.Invoke(data);
+        OnStatusEffectModified?.Invoke(data);
     }
 
     void ExpireEffect(StatusEffectSO data)
@@ -161,6 +169,7 @@ public class StatusEffectManager : MonoBehaviour
         data.OnExpired(this, instance);
         data.OnRemoved(this, instance);
         OnEffectRemoved?.Invoke(data);
+        OnStatusEffectModified?.Invoke(data);
     }
 
     public void SetStatModifier(ModifiableStat stat, object source, float percent)

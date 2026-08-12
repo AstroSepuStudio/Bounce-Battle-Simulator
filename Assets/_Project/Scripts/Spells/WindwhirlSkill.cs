@@ -94,11 +94,10 @@ public class WindwhirlSkill : SpellSkill
                 if (hit.CompareTag(Context.Owner.tag))
                     continue;
 
-                if (!hit.TryGetComponent(out BounceBallComponent bounce))
+                if (!hit.TryGetComponent(out BallRig ball))
                     continue;
 
-                BallHealth targetHealth = bounce.Health;
-                if (!CanPullBosses && targetHealth != null && targetHealth.IsBoss)
+                if (!CanPullBosses && ball.Health.IsBoss)
                     continue;
 
                 Vector2 pullDirection = (center - (Vector2)hit.transform.position).normalized;
@@ -106,7 +105,7 @@ public class WindwhirlSkill : SpellSkill
                 float normalizedDistance = Mathf.Clamp01(distance / Mathf.Max(radius, 0.0001f));
                 float forceMultiplier = pullForceByDistance.Evaluate(normalizedDistance);
 
-                bounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
+                ball.Bounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
             }
 
             yield return null;

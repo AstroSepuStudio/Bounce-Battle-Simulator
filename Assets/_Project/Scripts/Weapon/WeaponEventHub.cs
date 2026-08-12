@@ -15,7 +15,7 @@ public class WeaponEventHub : MonoBehaviour
     public void RegisterOnHitTrigger(IOnHitTrigger trigger) => onHitTriggers.Add(trigger);
     public void UnregisterOnHitTrigger(IOnHitTrigger trigger) => onHitTriggers.Remove(trigger);
 
-    public float GetDamageMultiplier(BallHealth target, HitSourceType sourceType)
+    public float GetDamageMultiplier(BallRig target, HitSourceType sourceType)
     {
         float multiplier = 1f;
         foreach (var modifier in damageModifiers)
@@ -23,7 +23,7 @@ public class WeaponEventHub : MonoBehaviour
         return multiplier;
     }
 
-    public bool AnyExtraHitTriggered(BallHealth target, HitSourceType sourceType)
+    public bool AnyExtraHitTriggered(BallRig target, HitSourceType sourceType)
     {
         bool triggered = false;
         foreach (var trigger in onHitTriggers)

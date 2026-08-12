@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BallHealth : MonoBehaviour
 {
-    [SerializeField] StatusEffectManager statusEffects;
+    [SerializeField] BallRig ball;
     [SerializeField] CharacterStats baseStats = new();
     [SerializeField] TextMeshPro healthTxt;
 
@@ -13,7 +13,6 @@ public class BallHealth : MonoBehaviour
     public CharacterStats Stats { get; private set; }
     public bool IsDead => currentHP <= 0;
     public float CurrentHP => currentHP;
-    public StatusEffectManager StatusEffects => statusEffects;
 
     public event Action<HitInfo> OnDamageTaken;
     public event Action<HitInfo> OnDeath;
@@ -35,7 +34,7 @@ public class BallHealth : MonoBehaviour
     {
         currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
-        statusEffects.ClearAllEffects();
+        ball.StatusEffects.ClearAllEffects();
     }
 
     public void InitializeFromWeaponData(CharacterStats runtimeStats)

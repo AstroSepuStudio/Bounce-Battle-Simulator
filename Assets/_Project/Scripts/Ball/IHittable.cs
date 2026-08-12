@@ -3,20 +3,20 @@ using UnityEngine;
 public interface IHittable
 {
     void ReceiveHit(HitInfo hit);
-    BallHealth GetHealth();
+    BallRig GetBall();
 }
 
 public enum HitSourceType { Weapon, WallImpact, BallCollision, Bleed, Poison, Burn }
 
 public readonly struct HitInfo
 {
-    public readonly BallHealth Attacker;
-    public readonly BallHealth Target;
+    public readonly BallRig Attacker;
+    public readonly BallRig Target;
     public readonly float Damage;
     public readonly Vector2 KnockbackImpulse;
     public readonly HitSourceType SourceType;
 
-    public HitInfo(BallHealth attacker, BallHealth target, float damage, Vector2 knockbackImpulse, HitSourceType sourceType)
+    public HitInfo(BallRig attacker, BallRig target, float damage, Vector2 knockbackImpulse, HitSourceType sourceType)
     {
         Attacker = attacker;
         Target = target;

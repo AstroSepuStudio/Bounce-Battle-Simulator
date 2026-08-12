@@ -6,7 +6,7 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
     [SerializeField] protected TriggerEventCaster triggerCaster;
 
     protected CharacterStats stats;
-    protected BallHealth owner;
+    protected BallRig owner;
     protected WeaponEventHub eventHub;
     protected WeaponDataSO data;
 
@@ -27,7 +27,7 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         OnWeaponDestroy();
     }
 
-    public void Initialize(WeaponDataSO weaponData, CharacterStats runtimeStats, BallHealth weaponOwner, int level = 1)
+    public void Initialize(WeaponDataSO weaponData, CharacterStats runtimeStats, BallRig weaponOwner, int level = 1)
     {
         data = weaponData;
         stats = runtimeStats;
@@ -55,25 +55,25 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         OnLevelChanged(CurrentLevel);
     }
 
-    protected void ExecuteHit(BallHealth targetObject, IHittable hittable, Vector2 direction, HitSourceType sourceType)
+    protected void ExecuteHit(BallRig ball, IHittable hittable, Vector2 direction, HitSourceType sourceType)
     {
-        ExecuteHitInternal(targetObject, hittable, direction, sourceType, isExtraHit: false);
+        ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: false);
     }
 
-    void ExecuteHitInternal(BallHealth targetObject, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
+    void ExecuteHitInternal(BallRig ball, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
     {
-        float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(targetObject, sourceType) : 1f;
+        float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(ball, sourceType) : 1f;
         float finalDamage = stats.EffectiveAttackDamage * multiplier;
         float knockback = stats.EffectiveKnockbackForce * stats.EffectiveAttackSpeed;
 
-        var hit = new HitInfo(owner, targetObject, finalDamage, direction * knockback, sourceType);
+        var hit = new HitInfo(owner, ball, finalDamage, direction * knockback, sourceType);
 
         hittable.ReceiveHit(hit);
         OnHitDealt?.Invoke(hit);
         eventHub.ReportHitDealt(hit);
 
-        if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(targetObject, sourceType))
-            ExecuteHitInternal(targetObject, hittable, direction, sourceType, isExtraHit: true);
+        if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(ball, sourceType))
+            ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: true);
     }
 
     void HandleTriggerEnterInternal(Collider2D other)

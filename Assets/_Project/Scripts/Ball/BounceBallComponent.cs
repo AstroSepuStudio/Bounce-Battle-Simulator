@@ -7,14 +7,12 @@ using UnityEngine;
 [RequireComponent(typeof(BallHealth))]
 public class BounceBallComponent : MonoBehaviour, IHittable
 {
-    [SerializeField] StatusEffectManager statusEffects;
+    [SerializeField] BallRig ball;
 
     [SerializeField] bool debugSpeed = false;
     [SerializeField] TextMeshPro speedTxt;
     [SerializeField] string normalLayerName = "Ball";
     [SerializeField] string knockedLayerName = "BallKnocked";
-
-    public BallHealth Health { get; private set; }
 
     Rigidbody2D rb;
     CharacterStats stats;
@@ -31,7 +29,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     public bool IsVulnerable => vulnerableTimer > 0f;
 
-    public BallHealth GetHealth() => Health;
+    public BallRig GetBall() => ball;
 
     void Awake() => InitializeBall();
 
@@ -41,13 +39,12 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         initialized = true;
 
         rb = GetComponent<Rigidbody2D>();
-        Health = GetComponent<BallHealth>();
-        stats = Health.Stats;
+        stats = ball.Health.Stats;
         baseMass = rb.mass;
 
         normalLayer = LayerMask.NameToLayer(normalLayerName);
         knockedLayer = LayerMask.NameToLayer(knockedLayerName);
-        Health.OnStatsInitialized += HandleStatsInitialized;
+        ball.Health.OnStatsInitialized += HandleStatsInitialized;
     }
 
     public void SetTemporaryIgnoreCollisions(bool ignore)
@@ -57,7 +54,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     void OnDestroy()
     {
-        Health.OnStatsInitialized -= HandleStatsInitialized;
+        ball.Health.OnStatsInitialized -= HandleStatsInitialized;
     }
 
     void Start()
@@ -125,15 +122,15 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        statusEffects.HandleCollision(collision);
+        ball.StatusEffects.HandleCollision(collision);
 
         float impactSpeed = preCollisionVelocity.magnitude;
 
         if (collision.gameObject.CompareTag("Wall") && IsVulnerable)
         {
             float damage = impactSpeed * stats.DamagePerSpeedUnit;
-            var hit = new HitInfo(Health, Health, damage, Vector2.zero, HitSourceType.WallImpact);
-            Health.ApplyDamage(hit);
+            var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact);
+            ball.Health.ApplyDamage(hit);
         }
 
         if (rb.linearVelocity.magnitude >= stats.EffectiveCruiseSpeed * (1 + stats.BounceSpeedLoss))
@@ -146,7 +143,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         {
             OnHitReceived?.Invoke(hit);
             if (hit.Damage > 0)
-                Health.ApplyDamage(hit);
+                ball.Health.ApplyDamage(hit);
             return;
         }
 
@@ -161,7 +158,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         OnHitReceived?.Invoke(hit);
 
         if (hit.Damage > 0)
-            Health.ApplyDamage(hit);
+            ball.Health.ApplyDamage(hit);
     }
 
     void SetKnockedLayer(bool knocked)

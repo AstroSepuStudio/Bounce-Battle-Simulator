@@ -10,7 +10,7 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
     float appliedBonus;
     WeaponEventHub eventHub;
     RoundSystem roundSystem;
-    readonly HashSet<BallHealth> hitTargetsThisRound = new();
+    readonly HashSet<BallRig> hitTargetsThisRound = new();
 
     protected override void OnEquip(int level)
     {
@@ -73,7 +73,7 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
         RemoveAppliedBonus();
     }
 
-    public float GetDamageMultiplier(BallHealth target, HitSourceType sourceType)
+    public float GetDamageMultiplier(BallRig target, HitSourceType sourceType)
     {
         if (sourceType != HitSourceType.Weapon)
             return 1f;

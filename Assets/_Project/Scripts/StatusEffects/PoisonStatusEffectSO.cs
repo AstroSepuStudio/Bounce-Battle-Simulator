@@ -10,9 +10,9 @@ public class PoisonStatusEffectSO : StatusEffectSO
     public override void OnTick(StatusEffectManager manager, ActiveStatusEffect instance)
     {
         float damagePercent = DamagePercentPerStackPerSecond * instance.Stacks;
-        float damage = instance.Source.Stats.EffectiveAttackDamage * damagePercent * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Health, damage, Vector2.zero, HitSourceType.Poison);
-        manager.Health.ApplyDamage(hit);
+        float damage = instance.Source.Health.Stats.EffectiveAttackDamage * damagePercent * TickDeltaTime;
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Poison);
+        manager.Ball.Health.ApplyDamage(hit);
     }
 
     public override void OnApplied(StatusEffectManager manager, ActiveStatusEffect instance) => ApplySlow(manager, instance);

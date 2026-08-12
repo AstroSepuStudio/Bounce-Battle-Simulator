@@ -2,11 +2,11 @@ using UnityEngine;
 
 public abstract class PassiveSkill : MonoBehaviour
 {
-    protected UpgradeContext Context { get; private set; }
+    protected BallRig Context { get; private set; }
     public PassiveDataSO Data { get; private set; }
     public int CurrentLevel { get; private set; }
 
-    public void Initialize(UpgradeContext context, PassiveDataSO data, int level)
+    public void Initialize(BallRig context, PassiveDataSO data, int level)
     {
         Context = context;
         Data = data;

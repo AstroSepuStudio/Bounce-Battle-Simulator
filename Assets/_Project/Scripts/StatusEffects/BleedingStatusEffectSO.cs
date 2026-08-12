@@ -11,16 +11,16 @@ public class BleedingStatusEffectSO : StatusEffectSO
 
     public override void OnTick(StatusEffectManager manager, ActiveStatusEffect instance)
     {
-        float damage = manager.Health.CurrentHP * DamagePercentOfCurrentHPPerSecond * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Health, damage, Vector2.zero, HitSourceType.Bleed);
-        manager.Health.ApplyDamage(hit);
+        float damage = manager.Ball.Health.CurrentHP * DamagePercentOfCurrentHPPerSecond * TickDeltaTime;
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Bleed);
+        manager.Ball.Health.ApplyDamage(hit);
     }
 
     public override void OnMaxStacksReached(StatusEffectManager manager, ActiveStatusEffect instance)
     {
         float damage = manager.Stats.EffectiveMaxHP * DamagePercentOfMaxHP;
-        var hit = new HitInfo(instance.Source, manager.Health, damage, Vector2.zero, HitSourceType.Bleed);
-        manager.Health.ApplyDamage(hit);
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Bleed);
+        manager.Ball.Health.ApplyDamage(hit);
 
         instance.Stacks = 1;
     }

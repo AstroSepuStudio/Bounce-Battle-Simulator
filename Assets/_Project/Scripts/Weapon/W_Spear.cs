@@ -177,6 +177,6 @@ public class W_Spear : WeaponBase
         if (state != SpearState.Lunging)
             return;
 
-        ExecuteHit(hittable.GetHealth(), hittable, lungeDirection, HitSourceType.Weapon);
+        ExecuteHit(hittable.GetBall(), hittable, lungeDirection, HitSourceType.Weapon);
     }
 }

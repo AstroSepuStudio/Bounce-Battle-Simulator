@@ -6,12 +6,16 @@ public class PooledEnemyTag : MonoBehaviour
     public GameObject SourcePrefab { get; private set; }
     public event Action<PooledEnemyTag> OnPooledDeath;
 
-    BallHealth health;
+    [SerializeField] BallRig ball;
+
+    public BallRig Ball => ball;
 
     void Awake()
     {
-        health = GetComponent<BallHealth>();
-        health.OnDeath += HandleDeath;
+        if (ball == null)
+            ball = GetComponent<BallRig>();
+
+        ball.Health.OnDeath += HandleDeath;
     }
 
     public void SetSourcePrefab(GameObject prefab)

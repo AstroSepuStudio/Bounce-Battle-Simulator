@@ -12,9 +12,9 @@ public class BurnStatusEffectSO : StatusEffectSO, ICollisionReactiveEffect
         if (instance.Source == null)
             return;
 
-        float damage = instance.Source.Stats.EffectiveAttackDamage * DamagePercentOfAttackPerSecond * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Health, damage, Vector2.zero, HitSourceType.Burn);
-        manager.Health.ApplyDamage(hit);
+        float damage = instance.Source.Health.Stats.EffectiveAttackDamage * DamagePercentOfAttackPerSecond * TickDeltaTime;
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Burn);
+        manager.Ball.Health.ApplyDamage(hit);
     }
 
     public void OnOwnerCollision(StatusEffectManager manager, ActiveStatusEffect instance, Collision2D collision)

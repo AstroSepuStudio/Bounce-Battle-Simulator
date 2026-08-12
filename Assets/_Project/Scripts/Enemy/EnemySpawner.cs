@@ -4,6 +4,8 @@ using UnityEngine.Pool;
 
 public class EnemySpawner : MonoBehaviour
 {
+    public static EnemySpawner Instance;
+
     [SerializeField] RoundSystem roundSystem;
     [SerializeField] Transform[] spawnPoints;
 
@@ -25,11 +27,16 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] bool debug = false;
 
-    readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new();
-    readonly HashSet<BallHealth> aliveEnemies = new();
+    public System.Action<StatusEffectSO> OnAnyEnemyStatusEffectModified;
+
+    readonly Dictionary<GameObject, ObjectPool<BallRig>> pools = new();
+    public readonly HashSet<BallRig> aliveEnemies = new();
 
     void Awake()
     {
+        if (Instance != null) Destroy(Instance);
+        Instance = this;
+
         foreach (var enemy in enemyPool)
             RegisterPool(enemy.enemyPrefab);
         foreach (var boss in bossPrefabsByCycle)
@@ -44,14 +51,24 @@ public class EnemySpawner : MonoBehaviour
         if (prefab == null || pools.ContainsKey(prefab))
             return;
 
-        pools[prefab] = new ObjectPool<GameObject>(
-            createFunc: () => Instantiate(prefab),
-            actionOnGet: go => go.SetActive(true),
-            actionOnRelease: go => go.SetActive(false),
+        pools[prefab] = new ObjectPool<BallRig>(
+            createFunc: () => CreatePoolElement(prefab),
+            actionOnGet: go => go.gameObject.SetActive(true),
+            actionOnRelease: go => go.gameObject.SetActive(false),
             actionOnDestroy: go => Destroy(go),
             collectionCheck: false,
             defaultCapacity: 10,
             maxSize: 40);
+    }
+
+    BallRig CreatePoolElement(GameObject prefab)
+    {
+        GameObject e = Instantiate(prefab);
+        BallRig ball = e.GetComponent<BallRig>();
+        ball.StatusEffects.OnStatusEffectModified -= OnAnyEnemyStatusEffectModified;
+        ball.StatusEffects.OnStatusEffectModified += OnAnyEnemyStatusEffectModified;
+
+        return ball;
     }
 
     void HandleRoundStarted(int round, RoundType type)
@@ -161,29 +178,29 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnEnemy(EnemyDefinitionSO enemyDef, WeaponDataSO weapon, int passiveBudget, float hpMultiplier, int weaponLevel, int passiveLevel)
     {
-        GameObject instance = GetFromPool(enemyDef.enemyPrefab);
+        BallRig instance = GetFromPool(enemyDef.enemyPrefab);
         if (instance == null)
         {
             Debug.LogWarning($"[EnemySpawner] GetFromPool returned null for {enemyDef.name}.", this);
             return;
         }
 
-        if (instance.TryGetComponent(out EnemyLoadout loadout))
+        if (instance.EnemyLoadout)
         {
             if (weapon != null)
-                loadout.Equip(weapon, Mathf.Clamp(weaponLevel, 1, weapon.MaxLevel), hpMultiplier);
+                instance.EnemyLoadout.Equip(weapon, Mathf.Clamp(weaponLevel, 1, weapon.MaxLevel), hpMultiplier);
             else
-                loadout.UnequipToBase(fallbackStats, hpMultiplier);
+                instance.EnemyLoadout.UnequipToBase(fallbackStats, hpMultiplier);
         }
         else
         {
             Debug.LogWarning($"[EnemySpawner] {enemyDef.enemyPrefab.name} has no EnemyLoadout component — weapon/HP scaling skipped.", this);
         }
 
-        if (instance.TryGetComponent(out PassiveInventory passives))
+        if (instance.Passives)
         {
-            passives.Initialize(roundSystem);
-            passives.UnequipAll();
+            instance.Passives.Initialize(roundSystem);
+            instance.Passives.UnequipAll();
 
             int remaining = passiveBudget;
             int passiveSafetyLimit = 20;
@@ -195,7 +212,7 @@ public class EnemySpawner : MonoBehaviour
                     break;
 
                 int targetLevel = Mathf.Clamp(passiveLevel, 1, picked.MaxLevel);
-                if (!passives.EquipAtLevel(picked, targetLevel))
+                if (!instance.Passives.EquipAtLevel(picked, targetLevel))
                     break;
 
                 equippedCount++;
@@ -215,54 +232,62 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnBoss(GameObject prefab, float hpMultiplier, int weaponLevel)
     {
-        GameObject instance = GetFromPool(prefab);
+        BallRig instance = GetFromPool(prefab);
         if (instance != null)
             TrackAliveEnemy(instance);
 
-        if (instance.TryGetComponent(out EnemyLoadout loadout))
-            loadout.InitializeBoss(weaponLevel, hpMultiplier);
+        if (instance.EnemyLoadout)
+            instance.EnemyLoadout.InitializeBoss(weaponLevel, hpMultiplier);
     }
 
-    GameObject GetFromPool(GameObject prefab)
+    BallRig GetFromPool(GameObject prefab)
     {
         if (prefab == null || !pools.TryGetValue(prefab, out var pool))
             return null;
 
         Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        GameObject instance = pool.Get();
+        BallRig instance = pool.Get();
         instance.transform.SetPositionAndRotation(point.position, point.rotation);
 
-        if (instance.TryGetComponent(out BallHealth health))
-            health.ResetHealth();
+        instance.Health.ResetHealth();
 
-        if (instance.TryGetComponent(out PooledEnemyTag tag))
-            tag.SetSourcePrefab(prefab);
+        if (instance.PooledEnemyTag)
+            instance.PooledEnemyTag.SetSourcePrefab(prefab);
 
         return instance;
     }
 
-    void TrackAliveEnemy(GameObject instance)
+    void TrackAliveEnemy(BallRig instance)
     {
-        if (!instance.TryGetComponent(out BallHealth health))
-            return;
+        aliveEnemies.Add(instance);
 
-        aliveEnemies.Add(health);
-
-        if (instance.TryGetComponent(out PooledEnemyTag tag))
+        if (instance.PooledEnemyTag)
         {
-            tag.OnPooledDeath -= HandlePooledDeath;
-            tag.OnPooledDeath += HandlePooledDeath;
+            instance.PooledEnemyTag.OnPooledDeath -= HandlePooledDeath;
+            instance.PooledEnemyTag.OnPooledDeath += HandlePooledDeath;
         }
     }
 
     void HandlePooledDeath(PooledEnemyTag tag)
     {
-        aliveEnemies.Remove(tag.GetComponent<BallHealth>());
+        aliveEnemies.Remove(tag.Ball);
+
+        tag.Ball.StatusEffects.ClearAllEffects();
 
         if (tag.SourcePrefab != null && pools.TryGetValue(tag.SourcePrefab, out var pool))
-            pool.Release(tag.gameObject);
+            pool.Release(tag.Ball);
 
         if (aliveEnemies.Count == 0 && roundSystem.IsRoundActive)
             roundSystem.EndCurrentRound(RoundOutcome.Cleared);
+    }
+
+    public int GetStatusEffectInstances(StatusEffectSO statusEffect)
+    {
+        int q = 0;
+        foreach (var e in aliveEnemies)
+            if (e.StatusEffects.HasEffect(statusEffect))
+                q++;
+
+        return q;
     }
 }

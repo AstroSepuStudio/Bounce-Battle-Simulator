@@ -13,7 +13,7 @@ public class W_Hammer : WeaponBase
 
     protected override void HandleValidHit(IHittable hittable)
     {
-        Vector2 dir = (hittable.GetHealth().transform.position - transform.position).normalized;
-        ExecuteHit(hittable.GetHealth(), hittable, dir, HitSourceType.Weapon);
+        Vector2 dir = (hittable.GetBall().transform.position - transform.position).normalized;
+        ExecuteHit(hittable.GetBall(), hittable, dir, HitSourceType.Weapon);
     }
 }

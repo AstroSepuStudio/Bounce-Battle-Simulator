@@ -3,18 +3,18 @@ using UnityEngine;
 public abstract class SpellSkill : MonoBehaviour
 {
     public SpellDataSO Data;
-    protected UpgradeContext Context { get; private set; }
+    protected BallRig Context { get; private set; }
     public int CurrentLevel { get; private set; }
     protected Vector2 CastPosition { get; private set; }
 
     float cooldownRemaining;
-    float EffectiveCooldownReduction => Context?.Health != null ? Context.Health.Stats.CooldownReductionPercent : 0f;
+    float EffectiveCooldownReduction => Context.Health != null ? Context.Health.Stats.CooldownReductionPercent : 0f;
 
     public bool IsReady => cooldownRemaining <= 0f;
     public float CooldownDuration => GetCooldownForLevel(CurrentLevel) * (1f - EffectiveCooldownReduction);
     public float CooldownRemaining => cooldownRemaining;
 
-    public void Initialize(UpgradeContext context, SpellDataSO data, int level)
+    public void Initialize(BallRig context, SpellDataSO data, int level)
     {
         Context = context;
         Data = data;

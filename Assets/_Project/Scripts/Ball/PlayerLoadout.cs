@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerLoadout : MonoBehaviour
 {
     [SerializeField] Transform weaponAnchor;
-    [SerializeField] BallHealth ballHealth;
+    [SerializeField] BallRig ball;
     [SerializeField] UpgradeSelectionManager upgradeManager;
 
     [SerializeField] WeaponDataSO defaultWeapon;
@@ -22,7 +22,7 @@ public class PlayerLoadout : MonoBehaviour
         int startLevel = Mathf.Max(1, WeaponOwnershipService.GetLevel(weapon));
 
         CharacterStats runtimeStats = weapon.BaseStats.Clone();
-        ballHealth.InitializeFromWeaponData(runtimeStats);
+        ball.Health.InitializeFromWeaponData(runtimeStats);
 
         GameObject instance = Instantiate(weapon.WeaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
         if (!instance.TryGetComponent(out IWeapon weaponInstance))
@@ -31,7 +31,7 @@ public class PlayerLoadout : MonoBehaviour
             return;
         }
 
-        weaponInstance.Initialize(weapon, runtimeStats, ballHealth, startLevel);
+        weaponInstance.Initialize(weapon, runtimeStats, ball, startLevel);
         upgradeManager.SetWeapon(weaponInstance, weapon);
     }
 }

@@ -322,6 +322,7 @@ GameObject:
   - component: {fileID: 3216896801557034374}
   - component: {fileID: 2970478334675884452}
   - component: {fileID: 3520859262344753722}
+  - component: {fileID: 7435794758460818924}
   m_Layer: 6
   m_Name: Player Ball
   m_TagString: Player
@@ -424,7 +425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b0803b7783086841802c7c0933fbd7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BounceBallComponent
-  statusEffects: {fileID: 2970478334675884452}
+  ball: {fileID: 7435794758460818924}
   debugSpeed: 1
   speedTxt: {fileID: 3867012893780339436}
   normalLayerName: Ball
@@ -441,7 +442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7b98ca65b89a2c498162146ea316557, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallHealth
-  statusEffects: {fileID: 2970478334675884452}
+  ball: {fileID: 7435794758460818924}
   baseStats:
     MaxHP: 100
     Armor: 0
@@ -482,7 +483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLoadout
   weaponAnchor: {fileID: 3139821779905174376}
-  ballHealth: {fileID: 1646601901080950388}
+  ball: {fileID: 7435794758460818924}
   upgradeManager: {fileID: 0}
   defaultWeapon: {fileID: 11400000, guid: b2708e0c7a4453248bfea7cbb765994a, type: 2}
 --- !u!114 &3824551390593500500
@@ -497,9 +498,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7e94292ff770484392b21c51179b02f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveInventory
+  ball: {fileID: 7435794758460818924}
   passParent: {fileID: 6117358829823308349}
-  roundSystem: {fileID: 0}
-  ballComponent: {fileID: 582972947203460008}
   maxSlots: 4
 --- !u!114 &639163864520993113
 MonoBehaviour:
@@ -525,9 +525,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440e72cff4d79c0489b96f489158d6fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellInventory
-  roundSystem: {fileID: 0}
+  ball: {fileID: 7435794758460818924}
   spellParent: {fileID: 2136030879655904403}
-  ballComponent: {fileID: 582972947203460008}
   maxSlots: 4
 --- !u!114 &2970478334675884452
 MonoBehaviour:
@@ -541,7 +540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3daae672ece95d14eb26edc2a0807917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
-  health: {fileID: 1646601901080950388}
+  ball: {fileID: 7435794758460818924}
 --- !u!114 &3520859262344753722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -554,10 +553,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 399d2dfaca05a3a488f66d063d4e444f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectVisualController
-  statusEffects: {fileID: 2970478334675884452}
+  ball: {fileID: 7435794758460818924}
   iconPrefab: {fileID: 2798083078635964212, guid: 46de39655e90a344490f682b56499595, type: 3}
   iconContainer: {fileID: 0}
   particleAnchor: {fileID: 3139821779905174376}
+--- !u!114 &7435794758460818924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dafcb13a9360f84da6d267edb4c6ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallRig
+  health: {fileID: 1646601901080950388}
+  bounce: {fileID: 582972947203460008}
+  statusEffects: {fileID: 2970478334675884452}
+  weaponEvents: {fileID: 639163864520993113}
+  passives: {fileID: 3824551390593500500}
+  spells: {fileID: 3216896801557034374}
+  roundSystem: {fileID: 0}
+  enemyLoadout: {fileID: 0}
+  pooledEnemyTag: {fileID: 0}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

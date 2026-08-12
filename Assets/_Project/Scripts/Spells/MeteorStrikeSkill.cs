@@ -1,6 +1,7 @@
 using CartoonFX;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class MeteorStrikeSkill : SpellSkill
@@ -136,10 +137,10 @@ public class MeteorStrikeSkill : SpellSkill
                 continue;
 
             Vector2 pushDirection = ((Vector2)hit.transform.position - center).normalized;
-            var hitInfo = new HitInfo(Context.Health, hittable.GetHealth(), damage, pushDirection * impactKnockback, HitSourceType.Weapon);
+            var hitInfo = new HitInfo(Context, hittable.GetBall(), damage, pushDirection * impactKnockback, HitSourceType.Weapon);
             hittable.ReceiveHit(hitInfo);
 
-            IgniteTarget(hittable.GetHealth(), Context.Health);
+            IgniteTarget(hittable.GetBall(), Context);
         }
     }
 
@@ -151,7 +152,7 @@ public class MeteorStrikeSkill : SpellSkill
         float tickInterval = 1f / zoneTicksPerSecond;
         float damagePerTick = zoneDamagePerSecond * tickInterval;
         float elapsed = 0f;
-        HashSet<BallHealth> tickedThisFrame = new();
+        HashSet<BallRig> tickedThisFrame = new();
 
         while (elapsed < zoneDuration)
         {
@@ -167,15 +168,15 @@ public class MeteorStrikeSkill : SpellSkill
                 if (hit.CompareTag(Context.Owner.tag))
                     continue;
 
-                BallHealth targetHealth = hit.GetComponentInParent<BallHealth>();
-                if (targetHealth == null || tickedThisFrame.Contains(targetHealth))
+                BallRig target = hit.GetComponentInParent<BallRig>();
+                if (target == null || tickedThisFrame.Contains(target))
                     continue;
 
-                tickedThisFrame.Add(targetHealth);
-                var hitInfo = new HitInfo(Context.Health, targetHealth, damagePerTick, Vector2.zero, HitSourceType.Weapon);
-                targetHealth.ApplyDamage(hitInfo);
+                tickedThisFrame.Add(target);
+                var hitInfo = new HitInfo(Context, target, damagePerTick, Vector2.zero, HitSourceType.Weapon);
+                target.Health.ApplyDamage(hitInfo);
 
-                IgniteTarget(targetHealth, Context.Health);
+                IgniteTarget(target, Context);
             }
         }
 
@@ -183,7 +184,7 @@ public class MeteorStrikeSkill : SpellSkill
         aoeParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 
-    void IgniteTarget(BallHealth targetObject, BallHealth source)
+    void IgniteTarget(BallRig targetObject, BallRig source)
     {
         if (burnSO == null)
             return;

@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(StatusEffectManager))]
 public class StatusEffectVisualController : MonoBehaviour
 {
-    [SerializeField] StatusEffectManager statusEffects;
+    [SerializeField] BallRig ball;
 
     [Header("Icons")]
     [SerializeField] StatusEffectIconUI iconPrefab;
@@ -18,27 +18,24 @@ public class StatusEffectVisualController : MonoBehaviour
 
     void Awake()
     {
-        if (statusEffects == null)
-            statusEffects = GetComponent<StatusEffectManager>();
-
         if (particleAnchor == null)
             particleAnchor = transform;
     }
 
     void OnEnable()
     {
-        statusEffects.OnEffectApplied += HandleEffectApplied;
-        statusEffects.OnStackAdded += HandleStackChanged;
-        statusEffects.OnStackRemoved += HandleStackChanged;
-        statusEffects.OnEffectRemoved += HandleEffectRemoved;
+        ball.StatusEffects.OnEffectApplied += HandleEffectApplied;
+        ball.StatusEffects.OnStackAdded += HandleStackChanged;
+        ball.StatusEffects.OnStackRemoved += HandleStackChanged;
+        ball.StatusEffects.OnEffectRemoved += HandleEffectRemoved;
     }
 
     void OnDisable()
     {
-        statusEffects.OnEffectApplied -= HandleEffectApplied;
-        statusEffects.OnStackAdded -= HandleStackChanged;
-        statusEffects.OnStackRemoved -= HandleStackChanged;
-        statusEffects.OnEffectRemoved -= HandleEffectRemoved;
+        ball.StatusEffects.OnEffectApplied -= HandleEffectApplied;
+        ball.StatusEffects.OnStackAdded -= HandleStackChanged;
+        ball.StatusEffects.OnStackRemoved -= HandleStackChanged;
+        ball.StatusEffects.OnEffectRemoved -= HandleEffectRemoved;
     }
 
     void HandleEffectApplied(ActiveStatusEffect instance)
@@ -99,7 +96,7 @@ public class StatusEffectVisualController : MonoBehaviour
     {
         if (!particlePool.TryGetValue(data, out var pooled) || pooled == null)
             return;
-
+        
         pooled.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 }
