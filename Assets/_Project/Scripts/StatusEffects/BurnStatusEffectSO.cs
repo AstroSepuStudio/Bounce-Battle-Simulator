@@ -13,7 +13,7 @@ public class BurnStatusEffectSO : StatusEffectSO, ICollisionReactiveEffect
             return;
 
         float damage = instance.Source.Health.Stats.EffectiveAttackDamage * DamagePercentOfAttackPerSecond * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Burn);
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.DOT, DamageElement.Fire);
         manager.Ball.Health.ApplyDamage(hit);
     }
 

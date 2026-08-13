@@ -19,3 +19,4 @@ MonoBehaviour:
   PassiveCost: 2
   MaxLevel: 10
   PassivePrefab: {fileID: 4087696906528936953, guid: 0c8ceb6ebb6bc3c46a8ce533f6858719, type: 3}
+  Tags: 513

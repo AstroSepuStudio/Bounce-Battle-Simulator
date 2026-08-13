@@ -17,10 +17,10 @@ public class DamagePopup : MonoBehaviour
     float timer;
     Action<DamagePopup> releaseCallback;
 
-    public void Play(Vector3 worldPosition, float damage, bool isCrit, Action<DamagePopup> onComplete)
+    public void Play(Vector3 worldPosition, float damage, Color color, bool isCrit, Action<DamagePopup> onComplete)
         => Play(worldPosition, 
-            Mathf.RoundToInt(damage).ToString(), 
-            isCrit? critColor : normalColor, onComplete);
+            Mathf.RoundToInt(damage).ToString(),
+            color, onComplete);
 
     public void Play(Vector3 worldPosition, string message, Action<DamagePopup> onComplete)
         => Play(worldPosition, message, Color.white, onComplete);

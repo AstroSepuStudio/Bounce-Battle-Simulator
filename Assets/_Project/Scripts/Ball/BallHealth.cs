@@ -26,7 +26,7 @@ public class BallHealth : MonoBehaviour
         Stats = baseStats.Clone();
         currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
-        OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage);
+        OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage, hit.Element);
         OnBlocked += hit => DamagePopupHandler.Instance.ShowCustomMessage(transform.position, "Blocked");
     }
 
@@ -49,18 +49,22 @@ public class BallHealth : MonoBehaviour
     {
         if (IsDead) return;
 
-        float mitigatedDamage = Stats.MitigateDamage(hit.Damage);
-
-        if (Stats.BlockChance > 0f && UnityEngine.Random.value < Stats.BlockChance)
+        if (hit.Element == DamageElement.Physical && Stats.BlockChance > 0f && UnityEngine.Random.value < Stats.BlockChance)
         {
             OnBlocked?.Invoke(hit);
             return;
         }
 
-        currentHP = Mathf.Clamp(currentHP - mitigatedDamage, 0, Stats.EffectiveMaxHP);
+        float effectiveDmg = hit.Attacker != null
+            ? hit.Attacker.Health.Stats.GetEffectiveDamage(hit.SourceType, hit.Damage)
+            : hit.Damage;
+
+        float mitigatedDmg = Stats.MitigateDamage(hit.Element, effectiveDmg);
+
+        currentHP = Mathf.Clamp(currentHP - mitigatedDmg, 0, Stats.EffectiveMaxHP);
         UpdateHealthText();
 
-        var mitigatedHit = new HitInfo(hit.Attacker, hit.Target, mitigatedDamage, hit.KnockbackImpulse, hit.SourceType);
+        var mitigatedHit = new HitInfo(hit.Attacker, hit.Target, mitigatedDmg, hit.KnockbackImpulse, hit.SourceType, hit.Element);
         OnDamageTaken?.Invoke(mitigatedHit);
 
         if (IsDead)

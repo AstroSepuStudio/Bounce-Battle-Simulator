@@ -19,3 +19,4 @@ MonoBehaviour:
   MaxLevel: 4
   BaseCooldown: 30
   SpellPrefab: {fileID: 4919593617517000783, guid: 121af2b66022c2d44bbc9421e6ff8dff, type: 3}
+  Tags: 130

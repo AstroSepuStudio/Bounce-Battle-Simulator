@@ -55,7 +55,7 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
 
         if (toLevel >= newTargetBonusUnlockLevel)
             text += $"\n\n<b>- Precise Strike -</b>\n" +
-                $"Deals {100 * newTargetBonusMultiplier}% extra damage to every new target.";
+                $"Melee attacks deal {100 * newTargetBonusMultiplier}% extra damage to every new target.";
 
         return text;
     }
@@ -75,7 +75,7 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
 
     public float GetDamageMultiplier(BallRig target, HitSourceType sourceType)
     {
-        if (sourceType != HitSourceType.Weapon)
+        if (sourceType != HitSourceType.Melee)
             return 1f;
 
         if (CurrentLevel >= newTargetBonusUnlockLevel && !hitTargetsThisRound.Contains(target))

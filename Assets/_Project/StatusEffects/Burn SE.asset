@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Burn SE
   m_EditorClassIdentifier: Assembly-CSharp::BurnStatusEffectSO
   EffectName: Burn
-  Description: Deal 10% of Attack Damage per second. Collision with allies has a
-    50% chance of lighting them on fire.
+  Description: Deal 10% of Attack Damage as Fire Damage per second. Collision with
+    allies has a 50% chance of lighting them on fire.
   Icon: {fileID: -6847123348642159669, guid: 146e3495ebe836e4ebb8a15c02446174, type: 3}
   IconColor: {r: 1, g: 0.39215687, b: 0.39215687, a: 1}
   Category: 2

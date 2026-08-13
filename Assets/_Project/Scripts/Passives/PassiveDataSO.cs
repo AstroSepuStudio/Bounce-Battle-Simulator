@@ -10,6 +10,7 @@ public class PassiveDataSO : ScriptableObject, ICostItem
     public int PassiveCost = 8;
     public int MaxLevel = 10;
     public PassiveSkill PassivePrefab;
+    public ItemTag Tags = ItemTag.None;
 
     public int Cost => PassiveCost;
 }

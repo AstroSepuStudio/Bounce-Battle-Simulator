@@ -38,8 +38,6 @@ public class EnemyLoadout : MonoBehaviour
         runtimeStats.MaxHPMultiplier *= hpMultiplier;
         ball.Health.InitializeFromWeaponData(runtimeStats);
 
-        Debug.Log($"[EnemyLoadout] {gameObject.name} equipping {weapon.WeaponName} at Lv.{level}, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
-
         if (weapon.WeaponPrefab == null)
         {
             Debug.LogError($"[EnemyLoadout] {weapon.WeaponName} has no weaponPrefab assigned.", this);
@@ -55,7 +53,6 @@ public class EnemyLoadout : MonoBehaviour
         }
 
         weaponInstance.Initialize(weapon, runtimeStats, ball, level);
-        Debug.Log($"[EnemyLoadout] {gameObject.name} weapon initialized — actual CurrentLevel={weaponInstance.CurrentLevel}", this);
     }
 
     public void UnequipToBase(CharacterStats fallbackStats, float hpMultiplier)
@@ -69,7 +66,5 @@ public class EnemyLoadout : MonoBehaviour
         CharacterStats runtimeStats = fallbackStats.Clone();
         runtimeStats.MaxHPMultiplier *= hpMultiplier;
         ball.Health.InitializeFromWeaponData(runtimeStats);
-
-        Debug.Log($"[EnemyLoadout] {gameObject.name} unequipped to base, HP x{hpMultiplier:0.00} -> EffectiveMaxHP={runtimeStats.EffectiveMaxHP:0}", this);
     }
 }

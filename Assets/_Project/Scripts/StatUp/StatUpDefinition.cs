@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum StatUpType { AttackDamage, AttackSpeed, MaxHP, CruiseSpeed }
+public enum StatUpType { AttackDamage, AttackSpeed, MaxHP, CruiseSpeed, Haste }
 
 [Serializable]
 public class StatUpDefinition

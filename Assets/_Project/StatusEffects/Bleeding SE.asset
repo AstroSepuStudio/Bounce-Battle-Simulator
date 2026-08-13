@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Bleeding SE
   m_EditorClassIdentifier: Assembly-CSharp::BleedingStatusEffectSO
   EffectName: Bleeding
-  Description: 'Deal 1% of target current HP per second. Reaching 10 stacks produces
-    Exsanguination.
+  Description: 'Deal 1% of target current HP as Physical Damage per second. Reaching
+    10 stacks produces Exsanguination.
 
     - Exsanguination -
 
-    Upon activation deals 20% of the
-    target Max HP and resets its bleeding stacks to 1.'
+    Upon activation
+    deals 20% of the target Max HP and resets its bleeding stacks to 1.'
   Icon: {fileID: 3241754381429186777, guid: d89de949786fda94190376460f876fcb, type: 3}
   IconColor: {r: 0.5882353, g: 0, b: 0, a: 1}
   Category: 2

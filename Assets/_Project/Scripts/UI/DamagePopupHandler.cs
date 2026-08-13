@@ -40,11 +40,19 @@ public class DamagePopupHandler : MonoBehaviour
         return popup;
     }
 
-    public void ShowDamage(Vector3 worldPosition, float damage, bool isCrit = false)
+    public void ShowDamage(Vector3 worldPosition, float damage, DamageElement element, bool isCrit = false)
     {
         DamagePopup popup = pool.Get();
         Vector2 jitter = Random.insideUnitCircle * randomOffsetRadius;
-        popup.Play(worldPosition + spawnOffset + (Vector3)jitter, damage, isCrit, ReturnToPool);
+        Color clr = element switch { 
+            DamageElement.Fire => Color.red,
+            DamageElement.Ice => Color.cyan,
+            DamageElement.Physical => Color.white,
+            DamageElement.Electric => Color.yellow,
+            DamageElement.Water => Color.blue,
+            _ => Color.white };
+
+        popup.Play(worldPosition + spawnOffset + (Vector3)jitter, damage, clr, isCrit, ReturnToPool);
     }
 
     public void ShowCustomMessage(Vector3 worldPosition, string message)

@@ -66,7 +66,7 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         float finalDamage = stats.EffectiveAttackDamage * multiplier;
         float knockback = stats.EffectiveKnockbackForce * stats.EffectiveAttackSpeed;
 
-        var hit = new HitInfo(owner, ball, finalDamage, direction * knockback, sourceType);
+        var hit = new HitInfo(owner, ball, finalDamage, direction * knockback, sourceType, data.Element);
 
         hittable.ReceiveHit(hit);
         OnHitDealt?.Invoke(hit);

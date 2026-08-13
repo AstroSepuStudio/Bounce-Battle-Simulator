@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class StatUpDraftOption : IDraftOption
@@ -42,6 +41,9 @@ public class StatUpDraftOption : IDraftOption
                 break;
             case StatUpType.CruiseSpeed:
                 stats.CruiseSpeedMultiplier += definition.percent;
+                break;
+            case StatUpType.Haste:
+                stats.Haste += definition.percent;
                 break;
         }
     }

@@ -65,10 +65,16 @@ public class EnemySpawner : MonoBehaviour
     {
         GameObject e = Instantiate(prefab);
         BallRig ball = e.GetComponent<BallRig>();
-        ball.StatusEffects.OnStatusEffectModified -= OnAnyEnemyStatusEffectModified;
-        ball.StatusEffects.OnStatusEffectModified += OnAnyEnemyStatusEffectModified;
+        ball.StatusEffects.OnStatusEffectModified -= OnEnemyStatusEffectModified;
+        ball.StatusEffects.OnStatusEffectModified += OnEnemyStatusEffectModified;
 
         return ball;
+    }
+
+    void OnEnemyStatusEffectModified(StatusEffectSO data)
+    {
+        //Debug.Log("[EnemySpawner] Enemy status effect modified.");
+        OnAnyEnemyStatusEffectModified?.Invoke(data);
     }
 
     void HandleRoundStarted(int round, RoundType type)

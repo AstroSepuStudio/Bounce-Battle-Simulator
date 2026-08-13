@@ -3,21 +3,30 @@ using UnityEngine;
 
 public class CombustionEngineSkill : PassiveSkill
 {
+    [SerializeField] FireTrailManager trailManager;
     [SerializeField] BurnStatusEffectSO burnSO;
     [SerializeField] float speedPercentPerBurningEnemyPerLevel = 0.02f;
     [SerializeField] int trailUnlockLevel = 10;
-    [SerializeField] Transform fireTrailPrefab;
+
+    [Header("Fire Trail")]
     [SerializeField] float trailSpawnInterval = 0.1f;
+    [SerializeField] float trailRadius = 0.75f;
+    [SerializeField] float trailDamagePerSecond = 2f;
+    [SerializeField] float trailTickInterval = 0.25f;
+    [SerializeField] float trailPieceLifetime = 2f;
 
     float appliedBonus;
     float speedPercentPerBurningEnemy;
     Coroutine trailRoutine;
+    WaitForSeconds trailDelay;
 
     protected override void OnEquip(int level)
     {
+        EnemySpawner.Instance.OnAnyEnemyStatusEffectModified -= Refresh;
         EnemySpawner.Instance.OnAnyEnemyStatusEffectModified += Refresh;
 
         ApplyBonusForLevel(level);
+        trailDelay = new WaitForSeconds(trailSpawnInterval);
     }
 
     protected override void OnLevelUp(int previousLevel, int newLevel)
@@ -48,7 +57,8 @@ public class CombustionEngineSkill : PassiveSkill
 
         CharacterStats stats = Context.Health.Stats;
 
-        float newBonus = speedPercentPerBurningEnemy * EnemySpawner.Instance.GetStatusEffectInstances(burnSO);
+        int q = EnemySpawner.Instance.GetStatusEffectInstances(burnSO);
+        float newBonus = speedPercentPerBurningEnemy * q;
         stats.CruiseSpeedMultiplier += newBonus - appliedBonus;
         appliedBonus = newBonus;
     }
@@ -57,13 +67,15 @@ public class CombustionEngineSkill : PassiveSkill
     {
         while (true)
         {
-            if (fireTrailPrefab != null)
-            {
-                Transform trailPiece = Instantiate(fireTrailPrefab, Context.Owner.transform.position, Quaternion.identity);
-                Destroy(trailPiece.gameObject, 2f); // matches the trail piece's own fade/lifetime
-            }
+            trailManager.SpawnTrailPiece(
+                Context.Owner.transform.position + Vector3.forward,
+                trailRadius,
+                trailDamagePerSecond,
+                trailTickInterval,
+                trailPieceLifetime,
+                Context);
 
-            yield return new WaitForSeconds(trailSpawnInterval);
+            yield return trailDelay;
         }
     }
 

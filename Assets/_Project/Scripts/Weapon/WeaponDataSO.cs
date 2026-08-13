@@ -17,5 +17,8 @@ public class WeaponDataSO : ScriptableObject, ICostItem
     public float KnockbackForcePerLevel = 0f;
     public float AttackSpeedPerLevel = 0f;
 
+    public ItemTag Tags = ItemTag.Physical | ItemTag.Melee;
+    public DamageElement Element = DamageElement.Physical;
+
     public int Cost => WeaponCost;
 }

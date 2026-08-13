@@ -10,4 +10,5 @@ public class SpellDataSO : ScriptableObject
     public int MaxLevel = 10;
     public float BaseCooldown = 20f;
     public SpellSkill SpellPrefab;
+    public ItemTag Tags = ItemTag.None;
 }

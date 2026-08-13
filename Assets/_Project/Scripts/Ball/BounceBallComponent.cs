@@ -129,7 +129,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         if (collision.gameObject.CompareTag("Wall") && IsVulnerable)
         {
             float damage = impactSpeed * stats.DamagePerSpeedUnit;
-            var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact);
+            var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact, DamageElement.Physical);
             ball.Health.ApplyDamage(hit);
         }
 

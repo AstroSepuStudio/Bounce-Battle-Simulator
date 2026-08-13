@@ -11,7 +11,7 @@ public class PoisonStatusEffectSO : StatusEffectSO
     {
         float damagePercent = DamagePercentPerStackPerSecond * instance.Stacks;
         float damage = instance.Source.Health.Stats.EffectiveAttackDamage * damagePercent * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.Poison);
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.DOT, DamageElement.Physical);
         manager.Ball.Health.ApplyDamage(hit);
     }
 

@@ -8,11 +8,20 @@ public class CharacterStats
     public float MaxHP = 100f;
     public float Armor = 0f;
     public float BlockChance = 0f;
+    public float FireResistance = 0f;
+    public float IceResistance = 0f;
+    public float ElectricResistance = 0f;
+    public float WaterResistance = 0f;
 
     [Header("Attack")]
     public float AttackDamage = 0f;
     public float KnockbackForce = 5f;
     public float AttackSpeed = 1f;
+    public float DOTMultiplier = 1f;
+    public float MeleeDmgMultiplier = 1f;
+    public float RangedDmgMultiplier = 1f;
+    public float SpellDmgMultiplier = 1f;
+    public float WallDmgMultiplier = 1f;
 
     [Header("Utility")]
     public float Haste = 0f;
@@ -49,9 +58,33 @@ public class CharacterStats
     public float EffectiveCruiseSpeed => CruiseSpeed * CruiseSpeedMultiplier;
     public float CooldownReductionPercent => Haste / (100f + Haste);
 
-    public float MitigateDamage(float rawDamage)
+    public float MitigateDamage(DamageElement element, float rawDamage)
     {
-        return rawDamage * (100f / (100f + Armor));
+        float resistance = element switch
+        {
+            DamageElement.Fire => FireResistance,
+            DamageElement.Ice => IceResistance,
+            DamageElement.Electric => ElectricResistance,
+            DamageElement.Water => WaterResistance,
+            DamageElement.Physical => Armor,
+            _ => 0f
+        };
+
+        return rawDamage * (100f / (100f + resistance));
+    }
+
+    public float GetEffectiveDamage(HitSourceType type, float rawDamage)
+    {
+        float multiplier = type switch
+        {
+            HitSourceType.Melee => MeleeDmgMultiplier,
+            HitSourceType.Ranged => RangedDmgMultiplier,
+            HitSourceType.WallImpact => WallDmgMultiplier,
+            HitSourceType.Spell => SpellDmgMultiplier,
+            HitSourceType.DOT => DOTMultiplier,
+            _ => 1f
+        };
+        return rawDamage * multiplier;
     }
 
     public CharacterStats Clone() => (CharacterStats)MemberwiseClone();

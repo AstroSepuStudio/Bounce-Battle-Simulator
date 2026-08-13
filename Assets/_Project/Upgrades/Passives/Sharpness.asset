@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Sharpness
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
   PassiveName: Sharpness
-  Description: 
+  Description: 'Increases attack damage.
+
+    Max. Increases the damage dealt by
+    50% to each new enemy.'
   Icon: {fileID: 21300000, guid: 45e3be7d635be0742b3a233816b8867d, type: 3}
   Tier: 0
   PassiveCost: 2
   MaxLevel: 10
   PassivePrefab: {fileID: -6286363113586158415, guid: 191a2d8665f8d9f4b88872ea971f5bc2, type: 3}
+  Tags: 97
