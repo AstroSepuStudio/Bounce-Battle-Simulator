@@ -8,12 +8,17 @@ public class W_Hammer : WeaponBase
 
     void Update()
     {
+        if (StopWeapon) return;
         transform.Rotate(new Vector3(0, 0, EffectiveRotationSpeed * Time.deltaTime));
     }
 
     protected override void HandleValidHit(IHittable hittable)
     {
+        if (StopWeapon) return;
         Vector2 dir = (hittable.GetBall().transform.position - transform.position).normalized;
-        ExecuteHit(hittable.GetBall(), hittable, dir, HitSourceType.Weapon);
+        ExecuteHit(hittable.GetBall(), hittable, dir, HitSourceType.Melee);
     }
+
+    protected override void OnStopWeapon() { }
+    protected override void OnResumeWeapon() { }
 }

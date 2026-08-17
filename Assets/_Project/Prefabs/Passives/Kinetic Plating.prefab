@@ -44,4 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f2d1606b9e1e4648abfdb3dc6111ab4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KineticPlatingSkill
+  Data: {fileID: 11400000, guid: 326f325eae0c915489f32df32f6d34b0, type: 2}
   maxHpPercentPerLevel: 0.05
+  massPercentPerLevel: 0.02
+  superArmorUnlockLevel: 10

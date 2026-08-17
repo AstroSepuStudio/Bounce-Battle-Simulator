@@ -106,6 +106,12 @@ public class BounceBallComponent : MonoBehaviour, IHittable
     {
         preCollisionVelocity = rb.linearVelocity;
 
+        if (ball.StunLock.IsStunned)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (vulnerableTimer > 0f)
             vulnerableTimer -= Time.fixedDeltaTime;
 
@@ -129,7 +135,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         if (collision.gameObject.CompareTag("Wall") && IsVulnerable)
         {
             float damage = impactSpeed * stats.DamagePerSpeedUnit;
-            var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact, DamageElement.Physical);
+            var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact, DamageElement.Physical, "Wall");
             ball.Health.ApplyDamage(hit);
         }
 

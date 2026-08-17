@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ac9737dd335db44ca411f164db1c639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightnessSkill
+  Data: {fileID: 11400000, guid: db3cb8d9270a553468924d12758097d8, type: 2}
   attackSpeedPercentPerLevel: 0.05
   doubleHitUnlockLevel: 10
   doubleHitChance: 0.1

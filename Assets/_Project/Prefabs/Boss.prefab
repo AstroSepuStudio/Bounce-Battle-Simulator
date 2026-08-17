@@ -469,6 +469,7 @@ GameObject:
   - component: {fileID: 1554592866073628596}
   - component: {fileID: 6148100176389790311}
   - component: {fileID: 1338726676551832890}
+  - component: {fileID: 2656106207562361024}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Enemy
@@ -593,9 +594,20 @@ MonoBehaviour:
     MaxHP: 100
     Armor: 0
     BlockChance: 0
+    FireResistance: 0
+    IceResistance: 0
+    ElectricResistance: 0
+    WaterResistance: 0
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
+    DOTMultiplier: 1
+    MeleeDmgMultiplier: 1
+    RangedDmgMultiplier: 1
+    SpellDmgMultiplier: 1
+    WallDmgMultiplier: 1
+    CritChance: 0
+    CritDamageMultiplier: 1.5
     Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
@@ -615,6 +627,7 @@ MonoBehaviour:
     VulnerabilityReferenceSpeed: 15
     RelaxSpeedTolerance: 1.05
   healthTxt: {fileID: 8011200331376341426}
+  coldnessSE: {fileID: 11400000, guid: 9d9eb0f95791c0144ae54495bac0a8ac, type: 2}
   IsBoss: 1
 --- !u!114 &564946990290214499
 MonoBehaviour:
@@ -715,12 +728,27 @@ MonoBehaviour:
   health: {fileID: 1646601901080950388}
   bounce: {fileID: 582972947203460008}
   statusEffects: {fileID: 1554592866073628596}
+  stunLock: {fileID: 2656106207562361024}
   weaponEvents: {fileID: 4249783696320721713}
   passives: {fileID: -7631300694962034638}
   spells: {fileID: 0}
   roundSystem: {fileID: 0}
+  playerLoadout: {fileID: 0}
   enemyLoadout: {fileID: 564946990290214499}
   pooledEnemyTag: {fileID: -2521171458840329205}
+--- !u!114 &2656106207562361024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6966071164923961832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8edf85da2b6fd7429faaa8d2fe47880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StunLock
+  ball: {fileID: 1338726676551832890}
 --- !u!1 &8208678321094046969
 GameObject:
   m_ObjectHideFlags: 0

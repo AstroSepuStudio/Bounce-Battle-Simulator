@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506d26efd46921a4aa001d190bf23611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveSkillTest
+  Data: {fileID: 11400000, guid: 21569f4589c5451458e809468eee3a56, type: 2}

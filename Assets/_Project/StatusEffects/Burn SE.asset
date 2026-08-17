@@ -22,7 +22,7 @@ MonoBehaviour:
   Stackable: 0
   MaxStacks: 1
   RefreshDurationOnApply: 1
-  Duration: 5
+  Duration: 4
   TicksPerSecond: 2
   DamagePercentOfAttackPerSecond: 0.1
   IgniteChanceOnCollision: 0.5

@@ -134,7 +134,7 @@ public class FireTrailManager : MonoBehaviour
 
             hitThisFrame.Add(enemy);
 
-            var hitInfo = new HitInfo(trail.Owner, enemy, trail.DamagePerTick, Vector2.zero, HitSourceType.DOT, DamageElement.Fire);
+            var hitInfo = new HitInfo(trail.Owner, enemy, trail.DamagePerTick, Vector2.zero, HitSourceType.DOT, DamageElement.Fire, "FireTrail");
             enemy.Health.ApplyDamage(hitInfo);
             enemy.StatusEffects.ApplyEffect(burnSO, trail.Owner);
         }

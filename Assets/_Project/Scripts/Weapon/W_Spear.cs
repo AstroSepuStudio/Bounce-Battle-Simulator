@@ -54,6 +54,7 @@ public class W_Spear : WeaponBase
 
     void Update()
     {
+        if (StopWeapon) return;
         stateTimer -= Time.deltaTime;
 
         switch (state)
@@ -174,9 +175,13 @@ public class W_Spear : WeaponBase
 
     protected override void HandleValidHit(IHittable hittable)
     {
+        if (StopWeapon) return;
         if (state != SpearState.Lunging)
             return;
 
-        ExecuteHit(hittable.GetBall(), hittable, lungeDirection, HitSourceType.Weapon);
+        ExecuteHit(hittable.GetBall(), hittable, lungeDirection, HitSourceType.Melee);
     }
+
+    protected override void OnStopWeapon() { }
+    protected override void OnResumeWeapon() { }
 }

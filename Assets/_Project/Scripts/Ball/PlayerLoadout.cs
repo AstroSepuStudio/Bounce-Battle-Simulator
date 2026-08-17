@@ -8,6 +8,8 @@ public class PlayerLoadout : MonoBehaviour
 
     [SerializeField] WeaponDataSO defaultWeapon;
 
+    public IWeapon CurrentWeapon { get; private set; }
+
     void Start()
     {
         WeaponDataSO weapon = GameSession.SelectedWeapon != null ?
@@ -33,5 +35,7 @@ public class PlayerLoadout : MonoBehaviour
 
         weaponInstance.Initialize(weapon, runtimeStats, ball, startLevel);
         upgradeManager.SetWeapon(weaponInstance, weapon);
+
+        CurrentWeapon = weaponInstance;
     }
 }

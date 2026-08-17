@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 614d1ad66e8854348be88a6e424a83bf, type: 3}
+  m_Name: Slowness SE
+  m_EditorClassIdentifier: Assembly-CSharp::SlownessStatusEffectSO
+  EffectName: Slowness
+  Description: Reduces 5% of the target movement speed per stack (stacks up to 10)
+    for 5 seconds.
+  Icon: {fileID: 21300000, guid: d851be8e16a97194e9a52018dee36083, type: 3}
+  IconColor: {r: 1, g: 1, b: 1, a: 1}
+  Category: 1
+  VisualEffectPrefab: {fileID: 0}
+  Stackable: 1
+  MaxStacks: 10
+  RefreshDurationOnApply: 1
+  Duration: 5
+  TicksPerSecond: 1
+  SlowPercentPerStack: 0.05

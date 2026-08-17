@@ -22,6 +22,9 @@ public class CharacterStats
     public float RangedDmgMultiplier = 1f;
     public float SpellDmgMultiplier = 1f;
     public float WallDmgMultiplier = 1f;
+    public float CritChance = 0f;
+    public float CritDamageMultiplier = 1.5f;
+    public float LifeSteal = 0f;
 
     [Header("Utility")]
     public float Haste = 0f;

@@ -21,9 +21,21 @@ MonoBehaviour:
     MaxHP: 75
     Armor: 0
     BlockChance: 0
+    FireResistance: 0
+    IceResistance: 0
+    ElectricResistance: 0
+    WaterResistance: 0
     AttackDamage: 3
     KnockbackForce: 5
     AttackSpeed: 0.8
+    DOTMultiplier: 1
+    MeleeDmgMultiplier: 1
+    RangedDmgMultiplier: 1
+    SpellDmgMultiplier: 1
+    WallDmgMultiplier: 1
+    CritChance: 0
+    CritDamageMultiplier: 1.5
+    Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
     MassMultiplier: 2
@@ -43,6 +55,8 @@ MonoBehaviour:
     RelaxSpeedTolerance: 1.05
   WeaponCost: 5
   MaxLevel: 9999
-  AttackDamagePerLevel: 0.1
-  KnockbackForcePerLevel: 0.1
-  AttackSpeedPerLevel: 0
+  AttackDamagePerLevel: 0.5
+  KnockbackForcePerLevel: 0.05
+  AttackSpeedPerLevel: 0.05
+  Tags: 33
+  Element: 0

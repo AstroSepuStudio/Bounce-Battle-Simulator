@@ -8,6 +8,7 @@ public class EnemyLoadout : MonoBehaviour
     [SerializeField] WeaponDataSO defaultWeapon;
 
     GameObject currentWeaponInstance;
+    public IWeapon CurrentWeapon { get; private set; }
 
     void Awake()
     {
@@ -53,6 +54,7 @@ public class EnemyLoadout : MonoBehaviour
         }
 
         weaponInstance.Initialize(weapon, runtimeStats, ball, level);
+        CurrentWeapon = weaponInstance;
     }
 
     public void UnequipToBase(CharacterStats fallbackStats, float hpMultiplier)

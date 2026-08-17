@@ -7,10 +7,21 @@ public enum ModifiableStat
     AttackSpeed,
     CruiseSpeed,
     KnockbackForce,
-    MaxHP
+    MaxHP,
+    FireResistance,
+    IceResistance,
+    ElectricResistance,
+    WaterResistance
 }
 
-public class PercentModifierStat
+public interface IStatModifier
+{
+    float Total { get; }
+    void SetContribution(object source, float amount);
+    void ClearContribution(object source);
+}
+
+public class PercentModifierStat : IStatModifier
 {
     readonly Dictionary<object, float> contributions = new();
     public float BaseMultiplier;
@@ -25,6 +36,23 @@ public class PercentModifierStat
             contributions.Remove(source);
         else
             contributions[source] = percent;
+    }
+
+    public void ClearContribution(object source) => contributions.Remove(source);
+}
+
+public class AdditiveModifierStat : IStatModifier
+{
+    readonly Dictionary<object, float> contributions = new();
+
+    public float Total => contributions.Values.Sum();
+
+    public void SetContribution(object source, float amount)
+    {
+        if (amount == 0f)
+            contributions.Remove(source);
+        else
+            contributions[source] = amount;
     }
 
     public void ClearContribution(object source) => contributions.Remove(source);

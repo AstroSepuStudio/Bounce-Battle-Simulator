@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BallRig : MonoBehaviour
@@ -5,10 +6,14 @@ public class BallRig : MonoBehaviour
     [SerializeField] BallHealth health;
     [SerializeField] BounceBallComponent bounce;
     [SerializeField] StatusEffectManager statusEffects;
+    [SerializeField] StunLock stunLock;
     [SerializeField] WeaponEventHub weaponEvents;
     [SerializeField] PassiveInventory passives;
     [SerializeField] SpellInventory spells;
     [SerializeField] RoundSystem roundSystem;
+
+    [Header("Player")]
+    [SerializeField] PlayerLoadout playerLoadout;
 
     [Header("Enemy")]
     [SerializeField] EnemyLoadout enemyLoadout;
@@ -17,13 +22,17 @@ public class BallRig : MonoBehaviour
     public BallHealth Health => health;
     public BounceBallComponent Bounce => bounce;
     public StatusEffectManager StatusEffects => statusEffects;
+    public StunLock StunLock => stunLock;
     public WeaponEventHub WeaponEvents => weaponEvents;
     public PassiveInventory Passives => passives;
     public SpellInventory Spells => spells;
     public RoundSystem RoundSystem => roundSystem;
     public GameObject Owner => gameObject;
+    public PlayerLoadout PlayerLoadout => playerLoadout;
     public EnemyLoadout EnemyLoadout => enemyLoadout;
     public PooledEnemyTag PooledEnemyTag => pooledEnemyTag;
+
+    public Action<HitInfo> OnDamageDealt;
 
     void Awake()
     {

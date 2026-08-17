@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae286ed6a4ad8442b86a5118e6146b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombustionEngineSkill
+  Data: {fileID: 11400000, guid: b175c6bb3e4ebaa469d03288f264cde3, type: 2}
   trailManager: {fileID: 3576256448891287330}
   burnSO: {fileID: 11400000, guid: 7102a54174d3dde4e87858a3af4e1b59, type: 2}
   speedPercentPerBurningEnemyPerLevel: 0.05

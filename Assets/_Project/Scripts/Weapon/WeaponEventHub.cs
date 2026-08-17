@@ -6,6 +6,7 @@ public class WeaponEventHub : MonoBehaviour
 {
     readonly List<IDamageModifier> damageModifiers = new();
     readonly List<IOnHitTrigger> onHitTriggers = new();
+    readonly List<IExecuteChecker> executeCheckers = new();
 
     public event Action<HitInfo> OnOwnerHitDealt;
 
@@ -14,6 +15,9 @@ public class WeaponEventHub : MonoBehaviour
 
     public void RegisterOnHitTrigger(IOnHitTrigger trigger) => onHitTriggers.Add(trigger);
     public void UnregisterOnHitTrigger(IOnHitTrigger trigger) => onHitTriggers.Remove(trigger);
+
+    public void RegisterExecuteChecker(IExecuteChecker checker) => executeCheckers.Add(checker);
+    public void UnregisterExecuteChecker(IExecuteChecker checker) => executeCheckers.Remove(checker);
 
     public float GetDamageMultiplier(BallRig target, HitSourceType sourceType)
     {
@@ -30,6 +34,14 @@ public class WeaponEventHub : MonoBehaviour
             if (trigger.TryTriggerExtraHit(target, sourceType))
                 triggered = true;
         return triggered;
+    }
+
+    public bool ShouldExecute(BallRig target, HitSourceType sourceType)
+    {
+        foreach (var checker in executeCheckers)
+            if (checker.TryExecute(target, sourceType))
+                return true;
+        return false;
     }
 
     public void ReportHitDealt(HitInfo hit)

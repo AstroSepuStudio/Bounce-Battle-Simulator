@@ -447,9 +447,20 @@ MonoBehaviour:
     MaxHP: 100
     Armor: 0
     BlockChance: 0
+    FireResistance: 0
+    IceResistance: 0
+    ElectricResistance: 0
+    WaterResistance: 0
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
+    DOTMultiplier: 1
+    MeleeDmgMultiplier: 1
+    RangedDmgMultiplier: 1
+    SpellDmgMultiplier: 1
+    WallDmgMultiplier: 1
+    CritChance: 0
+    CritDamageMultiplier: 1.5
     Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
@@ -469,6 +480,7 @@ MonoBehaviour:
     VulnerabilityReferenceSpeed: 15
     RelaxSpeedTolerance: 1.05
   healthTxt: {fileID: 8011200331376341426}
+  coldnessSE: {fileID: 11400000, guid: 9d9eb0f95791c0144ae54495bac0a8ac, type: 2}
   IsBoss: 0
 --- !u!114 &2303938702543193324
 MonoBehaviour:
@@ -572,10 +584,12 @@ MonoBehaviour:
   health: {fileID: 1646601901080950388}
   bounce: {fileID: 582972947203460008}
   statusEffects: {fileID: 2970478334675884452}
+  stunLock: {fileID: 0}
   weaponEvents: {fileID: 639163864520993113}
   passives: {fileID: 3824551390593500500}
   spells: {fileID: 3216896801557034374}
   roundSystem: {fileID: 0}
+  playerLoadout: {fileID: 0}
   enemyLoadout: {fileID: 0}
   pooledEnemyTag: {fileID: 0}
 --- !u!1 &8208678321094046969

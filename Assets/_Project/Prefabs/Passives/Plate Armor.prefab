@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9422e27afea7c254d99811d6898075ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlateArmorSkill
+  Data: {fileID: 11400000, guid: 21569f4589c5451458e809468eee3a56, type: 2}
   armorPerLevel: 10
   blockUnlockLevel: 10
   blockChanceAtMax: 0.1

@@ -2757,9 +2757,20 @@ MonoBehaviour:
     MaxHP: 67
     Armor: 0
     BlockChance: 0
+    FireResistance: 0
+    IceResistance: 0
+    ElectricResistance: 0
+    WaterResistance: 0
     AttackDamage: 0
     KnockbackForce: 5
     AttackSpeed: 1
+    DOTMultiplier: 1
+    MeleeDmgMultiplier: 1
+    RangedDmgMultiplier: 1
+    SpellDmgMultiplier: 1
+    WallDmgMultiplier: 1
+    CritChance: 0
+    CritDamageMultiplier: 1.5
     Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
@@ -15031,7 +15042,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1708365505
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15071,7 +15082,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 999
+  m_text: <sprite name="crit_icon">999
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b7bed989ecfdf6642aec90a3160acda7, type: 2}
   m_sharedMaterial: {fileID: 5641254471164405144, guid: b7bed989ecfdf6642aec90a3160acda7, type: 2}
@@ -15090,7 +15101,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
+  m_spriteAsset: {fileID: 11400000, guid: fb993640d26315247a932cc4a059ec78, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -15208,32 +15219,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePopup
   label: {fileID: 1708365506}
+  critIconTag: <sprite name="crit_icon">
   floatSpeed: 1.5
   lifetime: 0.8
-  alphaCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  launchSpeed: 4.5
+  launchAngleVarianceDegrees: 35
+  gravity: 9
+  minDamageForScale: 1
+  maxDamageForScale: 100
+  minScale: 0.7
+  maxScale: 1.6
   scaleCurve:
     serializedVersion: 2
     m_Curve:
@@ -15258,8 +15253,30 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  critColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  alphaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1718495667
 GameObject:
   m_ObjectHideFlags: 0
@@ -17384,7 +17401,7 @@ PrefabInstance:
     - target: {fileID: 2303938702543193324, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: defaultWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 732b55227306b4f4d8a1dc7f1c73d252, type: 2}
+      objectReference: {fileID: 11400000, guid: b2708e0c7a4453248bfea7cbb765994a, type: 2}
     - target: {fileID: 2303938702543193324, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: upgradeManager
       value: 
@@ -17450,9 +17467,17 @@ PrefabInstance:
       value: Player Ball
       objectReference: {fileID: 0}
     - target: {fileID: 7435794758460818924, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+      propertyPath: stunLock
+      value: 
+      objectReference: {fileID: 6511099828337370610}
+    - target: {fileID: 7435794758460818924, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: roundSystem
       value: 
       objectReference: {fileID: 345522436}
+    - target: {fileID: 7435794758460818924, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+      propertyPath: playerLoadout
+      value: 
+      objectReference: {fileID: 6511099828337370609}
     - target: {fileID: 8011200331376341426, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       propertyPath: m_fontSize
       value: 70.8
@@ -17464,6 +17489,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1268443123}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6966071164923961832, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6511099828337370610}
     - targetCorrespondingSourceObject: {fileID: 6681112630529559526, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -17478,7 +17506,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1646601901080950388, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
   m_PrefabInstance: {fileID: 6511099828337370602}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7b98ca65b89a2c498162146ea316557, type: 3}
@@ -17489,7 +17517,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3216896801557034374, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
   m_PrefabInstance: {fileID: 6511099828337370602}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 440e72cff4d79c0489b96f489158d6fc, type: 3}
@@ -17500,12 +17528,52 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3824551390593500500, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
   m_PrefabInstance: {fileID: 6511099828337370602}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f7e94292ff770484392b21c51179b02f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveInventory
+--- !u!1 &6511099828337370607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6966071164923961832, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+  m_PrefabInstance: {fileID: 6511099828337370602}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6511099828337370608 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7435794758460818924, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+  m_PrefabInstance: {fileID: 6511099828337370602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dafcb13a9360f84da6d267edb4c6ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallRig
+--- !u!114 &6511099828337370609 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2303938702543193324, guid: 4987835ea0384564890322fd22fd8eda, type: 3}
+  m_PrefabInstance: {fileID: 6511099828337370602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf72cae8969b66348a68e49b5e399077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLoadout
+--- !u!114 &6511099828337370610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6511099828337370607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8edf85da2b6fd7429faaa8d2fe47880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StunLock
+  ball: {fileID: 6511099828337370608}
 --- !u!1001 &8438209133819334922
 PrefabInstance:
   m_ObjectHideFlags: 0

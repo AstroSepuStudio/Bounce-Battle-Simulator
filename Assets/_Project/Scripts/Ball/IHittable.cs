@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem.HID;
 
 public interface IHittable
 {
@@ -17,9 +18,11 @@ public readonly struct HitInfo
     public readonly Vector2 KnockbackImpulse;
     public readonly HitSourceType SourceType;
     public readonly DamageElement Element;
+    public readonly bool IsCrit;
+    public readonly string HitID;
 
-    public HitInfo(BallRig attacker, BallRig target, float damage, Vector2 knockbackImpulse, 
-        HitSourceType sourceType, DamageElement element)
+    public HitInfo(BallRig attacker, BallRig target, float damage, Vector2 knockbackImpulse,
+        HitSourceType sourceType, DamageElement element, string hitID, bool isCrit = false)
     {
         Attacker = attacker;
         Target = target;
@@ -27,6 +30,8 @@ public readonly struct HitInfo
         KnockbackImpulse = knockbackImpulse;
         SourceType = sourceType;
         Element = element;
+        IsCrit = isCrit;
+        HitID = hitID;
     }
 }
 
@@ -60,5 +65,6 @@ public enum DamageElement
     Fire,
     Ice,
     Electric,
-    Water
+    Water,
+    True
 }

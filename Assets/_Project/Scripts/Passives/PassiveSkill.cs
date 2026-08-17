@@ -2,8 +2,8 @@ using UnityEngine;
 
 public abstract class PassiveSkill : MonoBehaviour
 {
+    public PassiveDataSO Data;
     protected BallRig Context { get; private set; }
-    public PassiveDataSO Data { get; private set; }
     public int CurrentLevel { get; private set; }
 
     public void Initialize(BallRig context, PassiveDataSO data, int level)

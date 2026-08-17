@@ -137,7 +137,8 @@ public class MeteorStrikeSkill : SpellSkill
                 continue;
 
             Vector2 pushDirection = ((Vector2)hit.transform.position - center).normalized;
-            var hitInfo = new HitInfo(Context, hittable.GetBall(), damage, pushDirection * impactKnockback, HitSourceType.Spell, DamageElement.Fire);
+            var hitInfo = new HitInfo(Context, hittable.GetBall(), 
+                damage, pushDirection * impactKnockback, HitSourceType.Spell, DamageElement.Fire, Data.SpellName);
             hittable.ReceiveHit(hitInfo);
 
             IgniteTarget(hittable.GetBall(), Context);
@@ -173,7 +174,7 @@ public class MeteorStrikeSkill : SpellSkill
                     continue;
 
                 tickedThisFrame.Add(target);
-                var hitInfo = new HitInfo(Context, target, damagePerTick, Vector2.zero, HitSourceType.DOT, DamageElement.Fire);
+                var hitInfo = new HitInfo(Context, target, damagePerTick, Vector2.zero, HitSourceType.DOT, DamageElement.Fire, Data.SpellName);
                 target.Health.ApplyDamage(hitInfo);
 
                 IgniteTarget(target, Context);

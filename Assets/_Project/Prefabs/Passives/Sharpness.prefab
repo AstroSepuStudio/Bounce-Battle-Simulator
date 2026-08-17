@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb9a4f1d6d333445944b85609d73e67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharpnessSkill
+  Data: {fileID: 11400000, guid: aca84dea8a4888046bed3b847f4642ad, type: 2}
   meleeDamagePercentPerLevel: 0.1
   newTargetBonusUnlockLevel: 10
   newTargetBonusMultiplier: 1.5

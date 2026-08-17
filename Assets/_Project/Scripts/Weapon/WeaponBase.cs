@@ -12,6 +12,7 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
 
     public int CurrentLevel { get; private set; } = 1;
     public event Action<HitInfo> OnHitDealt;
+    public bool StopWeapon { get; private set; } = false;
 
     void Awake()
     {
@@ -39,6 +40,17 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         ApplyLevel(level);
     }
 
+    public void SetStopWeapon(bool stop)
+    {
+        if (StopWeapon == stop) return;
+        StopWeapon = stop;
+
+        if (stop)
+            OnStopWeapon();
+        else
+            OnResumeWeapon();
+    }
+
     public void ApplyLevel(int level)
     {
         int maxLevel = data != null ? data.MaxLevel : 10;
@@ -60,20 +72,37 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: false);
     }
 
-    void ExecuteHitInternal(BallRig ball, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
+    void ExecuteHitInternal(BallRig target, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
     {
-        float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(ball, sourceType) : 1f;
+        float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(target, sourceType) : 1f;
         float finalDamage = stats.EffectiveAttackDamage * multiplier;
         float knockback = stats.EffectiveKnockbackForce * stats.EffectiveAttackSpeed;
 
-        var hit = new HitInfo(owner, ball, finalDamage, direction * knockback, sourceType, data.Element);
+        DamageElement element = data.Element;
+        bool isCrit = false;
+
+        if (element == DamageElement.Physical && stats.CritChance > 0f && UnityEngine.Random.Range(0, 100f) < stats.CritChance)
+        {
+            isCrit = true;
+            finalDamage *= stats.CritDamageMultiplier;
+        }
+
+        bool execute = eventHub != null && eventHub.ShouldExecute(target, sourceType);
+        if (execute)
+        {
+            finalDamage = Mathf.Max(finalDamage, target.Health.CurrentHP);
+            element = DamageElement.True;
+            Debug.Log($"{target.gameObject.name} is beign executed");
+        }
+
+        var hit = new HitInfo(owner, target, finalDamage, direction * knockback, sourceType, element, "Weapon", isCrit);
 
         hittable.ReceiveHit(hit);
         OnHitDealt?.Invoke(hit);
         eventHub.ReportHitDealt(hit);
 
-        if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(ball, sourceType))
-            ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: true);
+        if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(target, sourceType))
+            ExecuteHitInternal(target, hittable, direction, sourceType, isExtraHit: true);
     }
 
     void HandleTriggerEnterInternal(Collider2D other)
@@ -84,6 +113,8 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
     }
 
     protected abstract void HandleValidHit(IHittable hittable);
+    protected abstract void OnStopWeapon();
+    protected abstract void OnResumeWeapon();
     protected virtual void OnAwake() { }
     protected virtual void OnInitialize() { }
     protected virtual void OnLevelChanged(int level) { }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Status Effects/Burn")]
+[CreateAssetMenu(menuName = "BBS/Status Effects/Burn")]
 public class BurnStatusEffectSO : StatusEffectSO, ICollisionReactiveEffect
 {
     [Header("Burn")]
@@ -13,7 +13,7 @@ public class BurnStatusEffectSO : StatusEffectSO, ICollisionReactiveEffect
             return;
 
         float damage = instance.Source.Health.Stats.EffectiveAttackDamage * DamagePercentOfAttackPerSecond * TickDeltaTime;
-        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.DOT, DamageElement.Fire);
+        var hit = new HitInfo(instance.Source, manager.Ball, damage, Vector2.zero, HitSourceType.DOT, DamageElement.Fire, "Burn");
         manager.Ball.Health.ApplyDamage(hit);
     }
 

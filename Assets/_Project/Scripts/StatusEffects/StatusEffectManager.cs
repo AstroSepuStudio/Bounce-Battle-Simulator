@@ -10,7 +10,7 @@ public class StatusEffectManager : MonoBehaviour
     readonly Dictionary<StatusEffectSO, ActiveStatusEffect> activeEffects = new();
     readonly List<StatusEffectSO> keysBuffer = new();
     readonly List<StatusEffectSO> expiredBuffer = new();
-    readonly Dictionary<ModifiableStat, PercentModifierStat> statModifiers = new();
+    readonly Dictionary<ModifiableStat, IStatModifier> statModifiers = new();
 
     public GameObject Owner => gameObject;
     public BallRig Ball => ball;
@@ -22,6 +22,8 @@ public class StatusEffectManager : MonoBehaviour
     public event Action<ActiveStatusEffect> OnMaxStacksReached;
     public event Action<ActiveStatusEffect> OnStackRemoved;
     public event Action<StatusEffectSO> OnEffectRemoved;
+
+    float baseFireResistance, baseIceResistance, baseElectricResistance, baseWaterResistance;
 
     void Awake()
     {
@@ -39,27 +41,37 @@ public class StatusEffectManager : MonoBehaviour
         if (ball == null)
             ball = GetComponent<BallRig>();
 
+        baseFireResistance = Stats.FireResistance;
+        baseIceResistance = Stats.IceResistance;
+        baseElectricResistance = Stats.ElectricResistance;
+        baseWaterResistance = Stats.WaterResistance;
+
         statModifiers[ModifiableStat.AttackDamage] = new PercentModifierStat(Stats.AttackDamageMultiplier);
         statModifiers[ModifiableStat.AttackSpeed] = new PercentModifierStat(Stats.AttackSpeedMultiplier);
         statModifiers[ModifiableStat.CruiseSpeed] = new PercentModifierStat(Stats.CruiseSpeedMultiplier);
         statModifiers[ModifiableStat.KnockbackForce] = new PercentModifierStat(Stats.KnockbackForceMultiplier);
         statModifiers[ModifiableStat.MaxHP] = new PercentModifierStat(Stats.MaxHPMultiplier);
+
+        statModifiers[ModifiableStat.FireResistance] = new AdditiveModifierStat();
+        statModifiers[ModifiableStat.IceResistance] = new AdditiveModifierStat();
+        statModifiers[ModifiableStat.ElectricResistance] = new AdditiveModifierStat();
+        statModifiers[ModifiableStat.WaterResistance] = new AdditiveModifierStat();
     }
 
     void Update()
     {
         if (activeEffects.Count == 0) return;
- 
+
         float dt = Time.deltaTime;
         keysBuffer.Clear();
         keysBuffer.AddRange(activeEffects.Keys);
         expiredBuffer.Clear();
- 
+
         foreach (var data in keysBuffer)
         {
             if (ball.Health.IsDead) break;
             if (!activeEffects.TryGetValue(data, out var instance)) continue;
- 
+
             if (data.TicksPerSecond > 0)
             {
                 instance.TickTimer -= dt;
@@ -69,7 +81,7 @@ public class StatusEffectManager : MonoBehaviour
                     data.OnTick(this, instance);
                 }
             }
- 
+
             if (data.Duration > 0f)
             {
                 instance.RemainingDuration -= dt;
@@ -77,7 +89,7 @@ public class StatusEffectManager : MonoBehaviour
                     expiredBuffer.Add(data);
             }
         }
- 
+
         foreach (var data in expiredBuffer)
             ExpireEffect(data);
     }
@@ -180,7 +192,7 @@ public class StatusEffectManager : MonoBehaviour
         ApplyStatModifier(stat, modifier);
     }
 
-    void ApplyStatModifier(ModifiableStat stat, PercentModifierStat modifier)
+    void ApplyStatModifier(ModifiableStat stat, IStatModifier modifier)
     {
         switch (stat)
         {
@@ -189,6 +201,10 @@ public class StatusEffectManager : MonoBehaviour
             case ModifiableStat.CruiseSpeed: Stats.CruiseSpeedMultiplier = modifier.Total; break;
             case ModifiableStat.KnockbackForce: Stats.KnockbackForceMultiplier = modifier.Total; break;
             case ModifiableStat.MaxHP: Stats.MaxHPMultiplier = modifier.Total; break;
+            case ModifiableStat.FireResistance: Stats.FireResistance = baseFireResistance + modifier.Total; break;
+            case ModifiableStat.IceResistance: Stats.IceResistance = baseIceResistance + modifier.Total; break;
+            case ModifiableStat.ElectricResistance: Stats.ElectricResistance = baseElectricResistance + modifier.Total; break;
+            case ModifiableStat.WaterResistance: Stats.WaterResistance = baseWaterResistance + modifier.Total; break;
         }
     }
 

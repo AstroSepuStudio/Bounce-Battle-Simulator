@@ -7,6 +7,7 @@ public class BallHealth : MonoBehaviour
     [SerializeField] BallRig ball;
     [SerializeField] CharacterStats baseStats = new();
     [SerializeField] TextMeshPro healthTxt;
+    [SerializeField] ColdnessStatusEffectSO coldnessSE;
 
     float currentHP;
 
@@ -26,7 +27,7 @@ public class BallHealth : MonoBehaviour
         Stats = baseStats.Clone();
         currentHP = Stats.EffectiveMaxHP;
         UpdateHealthText();
-        OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage, hit.Element);
+        OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage, hit.Element, hit.IsCrit);
         OnBlocked += hit => DamagePopupHandler.Instance.ShowCustomMessage(transform.position, "Blocked");
     }
 
@@ -61,11 +62,39 @@ public class BallHealth : MonoBehaviour
 
         float mitigatedDmg = Stats.MitigateDamage(hit.Element, effectiveDmg);
 
+        switch (hit.Element)
+        {
+            case DamageElement.Physical:
+                if (hit.SourceType != HitSourceType.DOT && 
+                    hit.SourceType != HitSourceType.WallImpact &&
+                    hit.SourceType != HitSourceType.Spell)
+                {
+                    float lifeSteal = mitigatedDmg * hit.Attacker.Health.Stats.LifeSteal;
+                    hit.Attacker.Health.Heal(lifeSteal);
+                }
+
+                break;
+            case DamageElement.Fire:
+                break;
+            case DamageElement.Ice:
+                ball.StatusEffects.ApplyEffect(coldnessSE, hit.Attacker);
+                break;
+            case DamageElement.Electric:
+                break;
+            case DamageElement.Water:
+                break;
+            case DamageElement.True:
+                break;
+            default:
+                break;
+        }
+
         currentHP = Mathf.Clamp(currentHP - mitigatedDmg, 0, Stats.EffectiveMaxHP);
         UpdateHealthText();
 
-        var mitigatedHit = new HitInfo(hit.Attacker, hit.Target, mitigatedDmg, hit.KnockbackImpulse, hit.SourceType, hit.Element);
+        var mitigatedHit = new HitInfo(hit.Attacker, hit.Target, mitigatedDmg, hit.KnockbackImpulse, hit.SourceType, hit.Element, hit.HitID, hit.IsCrit);
         OnDamageTaken?.Invoke(mitigatedHit);
+        hit.Attacker.OnDamageDealt?.Invoke(mitigatedHit);
 
         if (IsDead)
             OnDeath?.Invoke(mitigatedHit);
