@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class BloodlustSkill : PassiveSkill
 {
-    [SerializeField] BleedingStatusEffectSO bleedingSE;
 
     [Header("Life-steal")]
     [SerializeField] float lifeStealPercentAtLevel1 = 0.03f;
     [SerializeField] float lifeStealPercentAtMaxLevel = 0.18f;
 
-    [Header("Bleeding Bonus (Max Level)")]
-    [SerializeField] BleedingStatusEffectSO bleedingSO;
+    [Header("Bleeding")]
+    [SerializeField] BleedingStatusEffectSO bleedingSE;
     [SerializeField] float bleedDamageHealPercent = 0.20f;
 
     float appliedLifeSteal;

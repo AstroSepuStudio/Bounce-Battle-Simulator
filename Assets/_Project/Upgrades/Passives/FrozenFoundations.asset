@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: FrozenFoundations
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
   PassiveName: Frozen Foundations
-  Description: Cast an ice aura that deals 2 Ice Damage to surrounding enemies and
-    applies 1 slowness stacks to them (10s Cooldown)
+  Description: '(Max)
+
+    Cast an ice area that deals 6 Ice Damage per second for
+    2 seconds and applies 1 slowness stacks to them (10s Cooldown)
+
+    Hit enemies
+    receive Ice Vulnerability for 3 seconds.'
   Icon: {fileID: 1293864212175827458, guid: f38b91e5aa6410e4a99ddc71617dd88e, type: 3}
   Tier: 1
   PassiveCost: 8

@@ -13,11 +13,15 @@ public class FrozenFoundationsSkill : PassiveSkill
     [SerializeField] float cooldown = 10f;
     [SerializeField] LayerMask targetLayers;
     [SerializeField] int vulnLvlUnlock = 6;
+    [SerializeField] float radiusPercentPerLevel = 0.15f;
 
     [SerializeField] SlownessStatusEffectSO slownessSO;
     [SerializeField] IceVulnerabilityStatusEffectSO iceVulnerabilitySO;
 
     [SerializeField] Transform pulseIndicator;
+    [SerializeField] SpriteRenderer circleRenderer;
+    [SerializeField] ParticleSystem pulseParticles;
+    [SerializeField] Color circleClr;
 
     float cooldownTimer;
     Coroutine zoneRoutine;
@@ -27,11 +31,19 @@ public class FrozenFoundationsSkill : PassiveSkill
     float EffectiveDamagePerSecond =>
         Mathf.Lerp(damagePerSecondBase, damagePerSecondAtMax, (float)(CurrentLevel - 1) / Mathf.Max(1, Data.MaxLevel - 1));
 
+    float EffectiveRadius => radius * (1f + radiusPercentPerLevel * (CurrentLevel - 1));
+    float EffectiveCooldownReduction => Context.Health != null ? Context.Health.Stats.CooldownReductionPercent : 0f;
+    public float CooldownDuration => cooldown * (1f - EffectiveCooldownReduction);
+
+    public override bool ShowHudProgress => cooldownTimer > 0f;
+    public override float HudProgressNormalized => cooldown > 0f ? Mathf.Clamp01(cooldownTimer / cooldown) : 0f;
+    public override string HudValueText => cooldownTimer > 0f ? $"{cooldownTimer:0.0}s" : "";
+
     protected override void OnEquip(int level)
     {
         pulseIndicator.SetParent(null);
         pulseIndicator.gameObject.SetActive(false);
-        cooldownTimer = cooldown;
+        cooldownTimer = CooldownDuration;
     }
 
     protected override void OnLevelUp(int previousLevel, int newLevel) { }
@@ -41,7 +53,7 @@ public class FrozenFoundationsSkill : PassiveSkill
         cooldownTimer -= Time.deltaTime;
         if (cooldownTimer <= 0f)
         {
-            cooldownTimer += cooldown;
+            cooldownTimer += CooldownDuration;
             TriggerZone();
         }
     }
@@ -91,17 +103,58 @@ public class FrozenFoundationsSkill : PassiveSkill
             }
         }
 
-        if (pulseIndicator != null)
-            pulseIndicator.gameObject.SetActive(false);
-
         zoneRoutine = null;
     }
 
     void ShowIndicator(Vector2 center)
     {
+        StartCoroutine(IndicatorRoutine(center));
+    }
+
+    IEnumerator IndicatorRoutine(Vector2 center)
+    {
         pulseIndicator.gameObject.SetActive(true);
         pulseIndicator.position = center;
-        pulseIndicator.localScale = new Vector3(radius, radius, 1f);
+        pulseIndicator.localScale = new Vector3(EffectiveRadius, EffectiveRadius, 1f);
+
+        pulseParticles.Play();
+
+        Color transparent = new(circleClr.r, circleClr.g, circleClr.b, 0);
+        circleRenderer.color = transparent;
+
+        float timer = 0;
+        float quarter = zoneDuration / 4;
+
+        while (timer < quarter)
+        {
+            float t = timer / quarter;
+            circleRenderer.color = Color.Lerp(transparent, circleClr, t);
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        circleRenderer.color = circleClr;
+
+        while (timer < quarter * 3)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        pulseParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+
+        timer = 0;
+        while (timer < quarter)
+        {
+            float t = timer / quarter;
+            circleRenderer.color = Color.Lerp(circleClr, transparent, t);
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        pulseIndicator.gameObject.SetActive(false);
     }
 
     public override string BuildDescription(int fromLevel, int toLevel)
@@ -109,7 +162,7 @@ public class FrozenFoundationsSkill : PassiveSkill
         float dpsFrom = fromLevel <= 0 ? 0 : Mathf.Lerp(damagePerSecondBase, damagePerSecondAtMax, (float)(fromLevel - 1) / Mathf.Max(1, Data.MaxLevel - 1));
         float dpsTo = Mathf.Lerp(damagePerSecondBase, damagePerSecondAtMax, (float)(toLevel - 1) / Mathf.Max(1, Data.MaxLevel - 1));
 
-        string text = $"Every {cooldown:0.#}s, casts an ice area dealing {DescriptionFormat.ValueRange(dpsFrom, dpsTo)} Ice damage/s " +
+        string text = $"Every {CooldownDuration:0.#}s, casts an ice area dealing {DescriptionFormat.ValueRange(fromLevel <= 0 ? 0 : dpsFrom, dpsTo)} Ice damage/s " +
             $"for {zoneDuration:0.#}s and applies {slowStacks} slow stack{(slowStacks == 1 ? "" : "s")} to enemies inside.";
 
         if (toLevel >= Data.MaxLevel)

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 
 public interface IHittable
 {
@@ -57,6 +56,7 @@ public enum ItemTag
     Healing = 1 << 11,
     Economy = 1 << 12,
     Setup = 1 << 13,
+    DOT = 1 << 14,
 }
 
 public enum DamageElement

@@ -161,10 +161,15 @@ public class UpgradeSelectionManager : MonoBehaviour
     List<IDraftOption> BuildDraftPool()
     {
         List<IDraftOption> pool = new();
+        bool invFull = !passInventory.HasFreeSlot;
 
         foreach (var passive in passiveDB.AvailablePassives)
-            if (passInventory.GetLevel(passive) < passive.MaxLevel)
+        {
+            int passLvl = passInventory.GetLevel(passive);
+            if (invFull && passLvl == 0) continue;
+            if (passLvl < passive.MaxLevel)
                 pool.Add(new PassiveDraftOption(passive, passInventory));
+        }
 
         foreach (var spell in spellDB.AvailableSpells)
             if (spellInventory.IsEquipped(spell) && spellInventory.GetLevel(spell) < spell.MaxLevel)

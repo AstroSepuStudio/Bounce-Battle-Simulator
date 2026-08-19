@@ -17,8 +17,9 @@ public class BallHealth : MonoBehaviour
 
     public event Action<HitInfo> OnDamageTaken;
     public event Action<HitInfo> OnDeath;
-    public event Action<CharacterStats> OnStatsInitialized;
     public event Action<HitInfo> OnBlocked;
+    public event Action<float> OnHeal;
+    public event Action<CharacterStats> OnStatsInitialized;
 
     public bool IsBoss = false;
 
@@ -29,6 +30,7 @@ public class BallHealth : MonoBehaviour
         UpdateHealthText();
         OnDamageTaken += hit => DamagePopupHandler.Instance.ShowDamage(transform.position, hit.Damage, hit.Element, hit.IsCrit);
         OnBlocked += hit => DamagePopupHandler.Instance.ShowCustomMessage(transform.position, "Blocked");
+        OnHeal += amount => DamagePopupHandler.Instance.ShowHeal(transform.position, amount);
     }
 
     public void ResetHealth()
@@ -107,6 +109,7 @@ public class BallHealth : MonoBehaviour
 
         currentHP = Mathf.Clamp(currentHP + amount, 0, Stats.EffectiveMaxHP);
         UpdateHealthText();
+        OnHeal?.Invoke(amount);
     }
 
     void UpdateHealthText()

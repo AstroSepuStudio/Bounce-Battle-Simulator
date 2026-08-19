@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac96e71de4b1a5d4fb80258ba20bb90a, type: 3}
   m_Name: Shatterpoint
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
-  PassiveName: Sharpness
-  Description: Deal 5% bonus damage to slowed enemies.
+  PassiveName: Shatterpoint
+  Description: '(Max)
+
+    Deal 50% bonus damage to slowed enemies.
+
+    Melee hits
+    instantly kill any non-boss enemy under 30% HP if they are Frozen.'
   Icon: {fileID: 5273787785614505392, guid: 5de64ed0f46e65945bb4b3315187d1ba, type: 3}
   Tier: 1
   PassiveCost: 2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Kinetic Plating
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
   PassiveName: Kinetic Plating
-  Description: 
+  Description: "(Max)\n+50% max HP. \nGrants super armor (immune to knockback)."
   Icon: {fileID: 21300000, guid: feee329351545164aa8c4f194150b5f1, type: 3}
   Tier: 0
   PassiveCost: 2

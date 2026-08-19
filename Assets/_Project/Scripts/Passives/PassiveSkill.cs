@@ -6,6 +6,10 @@ public abstract class PassiveSkill : MonoBehaviour
     protected BallRig Context { get; private set; }
     public int CurrentLevel { get; private set; }
 
+    public virtual bool ShowHudProgress => false;
+    public virtual float HudProgressNormalized => 0f;
+    public virtual string HudValueText => string.Empty;
+
     public void Initialize(BallRig context, PassiveDataSO data, int level)
     {
         Context = context;

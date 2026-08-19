@@ -26,7 +26,7 @@ public class WeaponWindowSlot : MonoBehaviour
         gameObject.SetActive(true);
         weaponNameTxt.SetText(weapon.WeaponName);
         weaponTierTxt.SetText(weapon.WeaponTier.ToString());
-        weaponTierTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
+        //weaponTierTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
         // Level
         weaponIconImg.sprite = weapon.WeaponIcon;
     }

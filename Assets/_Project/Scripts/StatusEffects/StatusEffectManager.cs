@@ -11,6 +11,7 @@ public class StatusEffectManager : MonoBehaviour
     readonly List<StatusEffectSO> keysBuffer = new();
     readonly List<StatusEffectSO> expiredBuffer = new();
     readonly Dictionary<ModifiableStat, IStatModifier> statModifiers = new();
+    public readonly List<IExsanguinationModifier> exsanguinationModifiers = new();
 
     public GameObject Owner => gameObject;
     public BallRig Ball => ball;
@@ -56,6 +57,18 @@ public class StatusEffectManager : MonoBehaviour
         statModifiers[ModifiableStat.IceResistance] = new AdditiveModifierStat();
         statModifiers[ModifiableStat.ElectricResistance] = new AdditiveModifierStat();
         statModifiers[ModifiableStat.WaterResistance] = new AdditiveModifierStat();
+    }
+
+    public void AddExsanguinationModifier(IExsanguinationModifier modifier)
+    {
+        if (exsanguinationModifiers.Contains(modifier)) return;
+        exsanguinationModifiers.Add(modifier);
+    }
+
+    public void RemoveExsanguinationModifier(IExsanguinationModifier modifier)
+    {
+        if (exsanguinationModifiers.Contains(modifier))
+            exsanguinationModifiers.Remove(modifier);
     }
 
     void Update()
@@ -221,6 +234,10 @@ public class StatusEffectManager : MonoBehaviour
                 reactive.OnOwnerCollision(this, instance, collision);
         }
     }
+
+    public void NotifyStackAddition(ActiveStatusEffect statusEffect) => OnStackAdded?.Invoke(statusEffect);
+
+    public void NotifyStackRemoval(ActiveStatusEffect statusEffect) => OnStackRemoved?.Invoke(statusEffect);
 
     public bool HasEffect(StatusEffectSO data) => activeEffects.ContainsKey(data);
 

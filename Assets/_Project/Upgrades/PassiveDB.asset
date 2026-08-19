@@ -13,5 +13,12 @@ MonoBehaviour:
   m_Name: PassiveDB
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDB
   AvailablePassives:
-  - {fileID: 11400000, guid: db9f0ad82c4383b4d83af404189d6089, type: 2}
+  - {fileID: 11400000, guid: 7badbad4a12903149a766b77f4fa0d6a, type: 2}
+  - {fileID: 11400000, guid: b175c6bb3e4ebaa469d03288f264cde3, type: 2}
   - {fileID: 11400000, guid: 93611bd820e37054e8766276791300a2, type: 2}
+  - {fileID: 11400000, guid: ebe7d30ae46474b4686d52e9939770ee, type: 2}
+  - {fileID: 11400000, guid: 326f325eae0c915489f32df32f6d34b0, type: 2}
+  - {fileID: 11400000, guid: db3cb8d9270a553468924d12758097d8, type: 2}
+  - {fileID: 11400000, guid: 21569f4589c5451458e809468eee3a56, type: 2}
+  - {fileID: 11400000, guid: aca84dea8a4888046bed3b847f4642ad, type: 2}
+  - {fileID: 11400000, guid: db9f0ad82c4383b4d83af404189d6089, type: 2}

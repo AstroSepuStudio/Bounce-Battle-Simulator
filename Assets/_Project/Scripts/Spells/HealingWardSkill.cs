@@ -16,6 +16,8 @@ public class HealingWardSkill : SpellSkill
     [SerializeField] ParticleSystem[] particles;
     [SerializeField] AnimationCurve pullForceByDistance = AnimationCurve.EaseInOut(0f, 0.25f, 1f, 1f);
 
+    [SerializeField] float tickInterval = 0.5f;
+
     Coroutine zoneRoutine;
 
     float EffectiveHealPercentPerSecond =>
@@ -80,32 +82,37 @@ public class HealingWardSkill : SpellSkill
             p.Play();
 
         float elapsed = 0f;
+        float tickTimer = 0f;
         BallHealth ownerHealth = Context.Health;
         BounceBallComponent ownerBounce = Context.Bounce;
 
         while (elapsed < zoneDuration)
         {
-            elapsed += Time.deltaTime;
+            float dt = Time.deltaTime;
+            elapsed += dt;
+            tickTimer += dt;
 
             float distance = Vector2.Distance(Context.Owner.transform.position, center);
             bool insideRadius = distance <= EffectiveRadius;
+            bool heal = tickTimer >= tickInterval;
+            if (heal) tickTimer -= tickInterval;
 
-            if (!insideRadius)
+            if (insideRadius)
             {
-                yield return null;
-                continue;
-            }
+                if (heal)
+                {
+                    float healAmount = ownerHealth.Stats.EffectiveMaxHP * EffectiveHealPercentPerSecond * tickInterval;
+                    ownerHealth.Heal(healAmount);
+                }
 
-            float healAmount = ownerHealth.Stats.EffectiveMaxHP * EffectiveHealPercentPerSecond * Time.deltaTime;
-            ownerHealth.Heal(healAmount);
+                if (PullsPlayer && ownerBounce != null)
+                {
+                    Vector2 pullDirection = (center - (Vector2)Context.Owner.transform.position).normalized;
+                    float normalizedDistance = Mathf.Clamp01(distance / Mathf.Max(EffectiveRadius, 0.0001f));
+                    float forceMultiplier = pullForceByDistance.Evaluate(normalizedDistance);
 
-            if (PullsPlayer && ownerBounce != null)
-            {
-                Vector2 pullDirection = (center - (Vector2)Context.Owner.transform.position).normalized;
-                float normalizedDistance = Mathf.Clamp01(distance / Mathf.Max(EffectiveRadius, 0.0001f));
-                float forceMultiplier = pullForceByDistance.Evaluate(normalizedDistance);
-
-                ownerBounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
+                    ownerBounce.ApplyPullForce(pullDirection, pullForce * forceMultiplier);
+                }
             }
 
             yield return null;

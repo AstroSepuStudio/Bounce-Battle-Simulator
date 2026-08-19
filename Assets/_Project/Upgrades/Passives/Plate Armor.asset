@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Plate Armor
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
   PassiveName: Plate Armor
-  Description: 'Increase armor.
+  Description: '(Max)
 
-    Max. Has a 10% to block incoming attacks.'
+    +100 armor
+
+    10% to block an attack'
   Icon: {fileID: 21300000, guid: 26c726e54f43cb54dac247e061531eb0, type: 3}
   Tier: 0
   PassiveCost: 2

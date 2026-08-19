@@ -13,7 +13,7 @@ public class MainWindowManager : MonoBehaviour
     {
         weaponNameTxt.SetText(weapon.WeaponName);
         weaponRarityTxt.SetText(weapon.WeaponTier.ToString());
-        weaponRarityTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
+        //weaponRarityTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
         // Level
         weaponIconImg.sprite = weapon.WeaponIcon;
     }

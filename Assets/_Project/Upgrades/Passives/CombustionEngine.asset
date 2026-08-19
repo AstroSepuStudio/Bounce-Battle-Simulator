@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: CombustionEngine
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
   PassiveName: Combustion Engine
-  Description: 'Increases movement speed based on how many enemies are on burning.
+  Description: '(Max)
 
-    Max.
-    Leave a fire trail that burns the enemies.'
+    Gain +50% movement speed for every enemy currently burning.
+
+    Leave
+    a trail of fire behind the player''s ball.'
   Icon: {fileID: 21300000, guid: fcdfb2a29c93b474e9454089beb2ec1a, type: 3}
   Tier: 0
   PassiveCost: 2
