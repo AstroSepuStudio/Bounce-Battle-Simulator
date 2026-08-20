@@ -10,9 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2e70c126a5faa54cb96e890ba120a33, type: 3}
-  m_Name: UpgradeDB
+  m_Name: StoreUpgradeDB
   m_EditorClassIdentifier: Assembly-CSharp::StoreUpgradeDBSO
   Upgrades:
+  - {fileID: 11400000, guid: 60f9d564f3e6d4240a1486093468ced0, type: 2}
   - {fileID: 11400000, guid: ac8098e53a48e5d449c582a96373ff47, type: 2}
+  - {fileID: 11400000, guid: 5276f2d20c90daf4d901d32d00f3c8b7, type: 2}
   - {fileID: 11400000, guid: 5c81e7292dc178842899cd3aafd98ef7, type: 2}
+  - {fileID: 11400000, guid: acb3ca062ac9df94b86e928f3d13684c, type: 2}
+  - {fileID: 11400000, guid: 9b07beff06c776d4ba3238605a523ce6, type: 2}
+  - {fileID: 11400000, guid: b262dbfbf94f98d458d64c1b3024fb48, type: 2}
   - {fileID: 11400000, guid: 3910e049422511648ba61c8e22978aa1, type: 2}
+  - {fileID: 11400000, guid: 8e26ff75f13f2c3409ca5d0adf3c36f7, type: 2}

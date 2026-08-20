@@ -17,7 +17,7 @@ MonoBehaviour:
   Description: Increases Critical Rate by 1% per level.
   Icon: {fileID: 21300000, guid: 66f27391e4d970d4aac8b952c34b4646, type: 3}
   Field: 15
-  AmountPerLevel: 1
+  AmountPerLevel: 3
   MaxLevel: 10
   BaseCost: 100
   CostGrowthPerLevel: 1.15

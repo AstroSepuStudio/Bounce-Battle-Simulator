@@ -32,12 +32,7 @@ public class StatusEffectManager : MonoBehaviour
             ball = GetComponent<BallRig>();
     }
 
-    private void Start()
-    {
-        BuildStatModifiers();
-    }
-
-    void BuildStatModifiers()
+    public void BuildStatModifiers()
     {
         if (ball == null)
             ball = GetComponent<BallRig>();

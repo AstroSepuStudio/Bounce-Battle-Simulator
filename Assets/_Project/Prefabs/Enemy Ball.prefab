@@ -608,6 +608,7 @@ MonoBehaviour:
     WallDmgMultiplier: 1
     CritChance: 0
     CritDamageMultiplier: 1.5
+    LifeSteal: 0
     Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
@@ -725,6 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dafcb13a9360f84da6d267edb4c6ca1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallRig
+  rb: {fileID: 4907442994039373206}
   health: {fileID: 1646601901080950388}
   bounce: {fileID: 582972947203460008}
   statusEffects: {fileID: 5755011413318459192}

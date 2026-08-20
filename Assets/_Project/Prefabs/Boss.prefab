@@ -608,6 +608,7 @@ MonoBehaviour:
     WallDmgMultiplier: 1
     CritChance: 0
     CritDamageMultiplier: 1.5
+    LifeSteal: 0
     Haste: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
@@ -643,7 +644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLoadout
   weaponAnchor: {fileID: 3139821779905174376}
   ball: {fileID: 1338726676551832890}
-  defaultWeapon: {fileID: 11400000, guid: 61fff9eaab7062a438186e58035a968f, type: 2}
+  defaultWeapon: {fileID: 11400000, guid: 457f630ea288cd742a6c539f7ab0c12d, type: 2}
 --- !u!114 &4249783696320721713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -725,6 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dafcb13a9360f84da6d267edb4c6ca1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallRig
+  rb: {fileID: 4907442994039373206}
   health: {fileID: 1646601901080950388}
   bounce: {fileID: 582972947203460008}
   statusEffects: {fileID: 1554592866073628596}

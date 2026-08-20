@@ -14,14 +14,13 @@ public class BounceBallComponent : MonoBehaviour, IHittable
     [SerializeField] string normalLayerName = "Ball";
     [SerializeField] string knockedLayerName = "BallKnocked";
 
-    Rigidbody2D rb;
-    CharacterStats stats;
+    CharacterStats Stats => ball.Health.Stats;
+
     Vector2 preCollisionVelocity;
     float vulnerableTimer;
     int normalLayer;
     int knockedLayer;
     bool isKnockedLayer;
-    bool hasLaunched;
     float baseMass;
     bool initialized;
 
@@ -29,22 +28,23 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     public bool IsVulnerable => vulnerableTimer > 0f;
 
-    public BallRig GetBall() => ball;
+    Rigidbody2D Rb => ball.RigidBody;
 
-    void Awake() => InitializeBall();
+    public BallRig GetBall() => ball;
 
     public void InitializeBall()
     {
-        if (initialized) return;
-        initialized = true;
+        if (!initialized)
+        {
+            initialized = true;
+            normalLayer = LayerMask.NameToLayer(normalLayerName);
+            knockedLayer = LayerMask.NameToLayer(knockedLayerName);
+        }
 
-        rb = GetComponent<Rigidbody2D>();
-        stats = ball.Health.Stats;
-        baseMass = rb.mass;
+        baseMass = Rb.mass;
+        Rb.linearVelocity = Vector3.zero;
 
-        normalLayer = LayerMask.NameToLayer(normalLayerName);
-        knockedLayer = LayerMask.NameToLayer(knockedLayerName);
-        ball.Health.OnStatsInitialized += HandleStatsInitialized;
+        Launch();
     }
 
     public void SetTemporaryIgnoreCollisions(bool ignore)
@@ -52,42 +52,30 @@ public class BounceBallComponent : MonoBehaviour, IHittable
         SetKnockedLayer(ignore);
     }
 
-    void OnDestroy()
-    {
-        ball.Health.OnStatsInitialized -= HandleStatsInitialized;
-    }
-
     void Start()
     {
-        if (!hasLaunched)
-            Launch();
-
         if (debugSpeed)
             StartCoroutine(SpeedDebugCoroutine());
     }
 
-    public void RefreshMass()
+    public void ResetMass()
     {
-        rb.mass = baseMass * stats.MassMultiplier;
+        Rb.mass = baseMass;
     }
 
-    void HandleStatsInitialized(CharacterStats newStats)
+    public void RefreshMass()
     {
-        stats = newStats;
-        baseMass = rb.mass;
-        rb.linearVelocity = Vector3.zero;
-        Launch();
+        Rb.mass = baseMass * Stats.MassMultiplier;
     }
 
     void Launch()
     {
-        if (rb == null) InitializeBall();
+        if (Rb == null) InitializeBall();
 
-        hasLaunched = true;
-        rb.linearVelocity = Vector2.zero;
+        Rb.linearVelocity = Vector2.zero;
         RefreshMass();
         Vector2 rand = UnityEngine.Random.insideUnitCircle.normalized;
-        rb.AddForce(rand * stats.EffectiveCruiseSpeed, ForceMode2D.Impulse);
+        Rb.AddForce(rand * Stats.EffectiveCruiseSpeed, ForceMode2D.Impulse);
         vulnerableTimer = 0f;
         SetKnockedLayer(false);
     }
@@ -96,7 +84,7 @@ public class BounceBallComponent : MonoBehaviour, IHittable
     {
         while (true)
         {
-            float speed = Mathf.Round(rb.linearVelocity.magnitude * 10) / 10;
+            float speed = Mathf.Round(Rb.linearVelocity.magnitude * 10) / 10;
             speedTxt.text = speed.ToString();
             yield return null;
         }
@@ -104,25 +92,25 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     void FixedUpdate()
     {
-        preCollisionVelocity = rb.linearVelocity;
+        preCollisionVelocity = Rb.linearVelocity;
 
         if (ball.StunLock.IsStunned)
         {
-            rb.linearVelocity = Vector2.zero;
+            Rb.linearVelocity = Vector2.zero;
             return;
         }
 
         if (vulnerableTimer > 0f)
             vulnerableTimer -= Time.fixedDeltaTime;
 
-        float currentSpeed = rb.linearVelocity.magnitude;
-        if (currentSpeed > 0.01f && currentSpeed < stats.EffectiveCruiseSpeed)
+        float currentSpeed = Rb.linearVelocity.magnitude;
+        if (currentSpeed > 0.01f && currentSpeed < Stats.EffectiveCruiseSpeed)
         {
-            float recoveredSpeed = Mathf.MoveTowards(currentSpeed, stats.EffectiveCruiseSpeed, stats.SpeedRecoveryRate * Time.fixedDeltaTime);
-            rb.linearVelocity = rb.linearVelocity.normalized * recoveredSpeed;
+            float recoveredSpeed = Mathf.MoveTowards(currentSpeed, Stats.EffectiveCruiseSpeed, Stats.SpeedRecoveryRate * Time.fixedDeltaTime);
+            Rb.linearVelocity = Rb.linearVelocity.normalized * recoveredSpeed;
         }
 
-        if (isKnockedLayer && currentSpeed <= stats.EffectiveCruiseSpeed * stats.RelaxSpeedTolerance)
+        if (isKnockedLayer && currentSpeed <= Stats.EffectiveCruiseSpeed * Stats.RelaxSpeedTolerance)
             SetKnockedLayer(false);
     }
 
@@ -134,18 +122,18 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
         if (collision.gameObject.CompareTag("Wall") && IsVulnerable)
         {
-            float damage = impactSpeed * stats.DamagePerSpeedUnit;
+            float damage = impactSpeed * Stats.DamagePerSpeedUnit;
             var hit = new HitInfo(ball, ball, damage, Vector2.zero, HitSourceType.WallImpact, DamageElement.Physical, "Wall");
             ball.Health.ApplyDamage(hit);
         }
 
-        if (rb.linearVelocity.magnitude >= stats.EffectiveCruiseSpeed * (1 + stats.BounceSpeedLoss))
-            rb.linearVelocity *= 1f - stats.BounceSpeedLoss;
+        if (Rb.linearVelocity.magnitude >= Stats.EffectiveCruiseSpeed * (1 + Stats.BounceSpeedLoss))
+            Rb.linearVelocity *= 1f - Stats.BounceSpeedLoss;
     }
 
     public void ReceiveHit(HitInfo hit)
     {
-        if (stats.KnockbackImmune)
+        if (Stats.KnockbackImmune)
         {
             OnHitReceived?.Invoke(hit);
             if (hit.Damage > 0)
@@ -153,11 +141,11 @@ public class BounceBallComponent : MonoBehaviour, IHittable
             return;
         }
 
-        rb.linearVelocity = Vector2.zero;
-        rb.AddForce(hit.KnockbackImpulse, ForceMode2D.Impulse);
+        Rb.linearVelocity = Vector2.zero;
+        Rb.AddForce(hit.KnockbackImpulse, ForceMode2D.Impulse);
 
-        float knockRatio = Mathf.Clamp01(hit.KnockbackImpulse.magnitude / stats.VulnerabilityReferenceSpeed);
-        vulnerableTimer = Mathf.Lerp(stats.MinVulnerabilityDuration, stats.MaxVulnerabilityDuration, knockRatio);
+        float knockRatio = Mathf.Clamp01(hit.KnockbackImpulse.magnitude / Stats.VulnerabilityReferenceSpeed);
+        vulnerableTimer = Mathf.Lerp(Stats.MinVulnerabilityDuration, Stats.MaxVulnerabilityDuration, knockRatio);
 
         SetKnockedLayer(true);
 
@@ -175,9 +163,9 @@ public class BounceBallComponent : MonoBehaviour, IHittable
 
     public void ApplyPullForce(Vector2 direction, float force)
     {
-        if (stats.KnockbackImmune)
+        if (Stats.KnockbackImmune)
             return;
 
-        rb.AddForce(direction * force, ForceMode2D.Force);
+        Rb.AddForce(direction * force, ForceMode2D.Force);
     }
 }

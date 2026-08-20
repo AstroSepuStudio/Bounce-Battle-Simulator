@@ -162,7 +162,7 @@ public class FrozenFoundationsSkill : PassiveSkill
         float dpsFrom = fromLevel <= 0 ? 0 : Mathf.Lerp(damagePerSecondBase, damagePerSecondAtMax, (float)(fromLevel - 1) / Mathf.Max(1, Data.MaxLevel - 1));
         float dpsTo = Mathf.Lerp(damagePerSecondBase, damagePerSecondAtMax, (float)(toLevel - 1) / Mathf.Max(1, Data.MaxLevel - 1));
 
-        string text = $"Every {CooldownDuration:0.#}s, casts an ice area dealing {DescriptionFormat.ValueRange(fromLevel <= 0 ? 0 : dpsFrom, dpsTo)} Ice damage/s " +
+        string text = $"Every {cooldown:0.#}s, casts an ice area dealing {DescriptionFormat.ValueRange(fromLevel <= 0 ? 0 : dpsFrom, dpsTo)} Ice damage/s " +
             $"for {zoneDuration:0.#}s and applies {slowStacks} slow stack{(slowStacks == 1 ? "" : "s")} to enemies inside.";
 
         if (toLevel >= Data.MaxLevel)

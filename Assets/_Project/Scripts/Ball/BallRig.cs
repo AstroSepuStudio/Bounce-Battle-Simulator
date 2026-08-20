@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class BallRig : MonoBehaviour
 {
+    [SerializeField] Rigidbody2D rb;
     [SerializeField] BallHealth health;
     [SerializeField] BounceBallComponent bounce;
     [SerializeField] StatusEffectManager statusEffects;
@@ -19,6 +20,7 @@ public class BallRig : MonoBehaviour
     [SerializeField] EnemyLoadout enemyLoadout;
     [SerializeField] PooledEnemyTag pooledEnemyTag;
 
+    public Rigidbody2D RigidBody => rb;
     public BallHealth Health => health;
     public BounceBallComponent Bounce => bounce;
     public StatusEffectManager StatusEffects => statusEffects;

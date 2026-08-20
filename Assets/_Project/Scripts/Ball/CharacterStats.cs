@@ -5,7 +5,7 @@ using UnityEngine;
 public class CharacterStats
 {
     [Header("Survivability")]
-    public float MaxHP = 100f;
+    public float MaxHP = 0;
     public float Armor = 0f;
     public float BlockChance = 0f;
     public float FireResistance = 0f;
@@ -15,44 +15,44 @@ public class CharacterStats
 
     [Header("Attack")]
     public float AttackDamage = 0f;
-    public float KnockbackForce = 5f;
-    public float AttackSpeed = 1f;
-    public float DOTMultiplier = 1f;
-    public float MeleeDmgMultiplier = 1f;
-    public float RangedDmgMultiplier = 1f;
-    public float SpellDmgMultiplier = 1f;
-    public float WallDmgMultiplier = 1f;
+    public float KnockbackForce = 0f;
+    public float AttackSpeed = 0f;
+    public float DOTMultiplier = 0f;
+    public float MeleeDmgMultiplier = 0f;
+    public float RangedDmgMultiplier = 0f;
+    public float SpellDmgMultiplier = 0f;
+    public float WallDmgMultiplier = 0f;
     public float CritChance = 0f;
-    public float CritDamageMultiplier = 1.5f;
+    public float CritDamageMultiplier = 0f;
     public float LifeSteal = 0f;
 
     [Header("Utility")]
     public float Haste = 0f;
 
     [Header("Recovery")]
-    public float HealPercentOnMobClear = 0.10f;
-    public float HealPercentOnBossClear = 0.20f;
+    public float HealPercentOnMobClear = 0f;
+    public float HealPercentOnBossClear = 0f;
 
     [Header("Physical")]
-    public float MassMultiplier = 1f;
+    public float MassMultiplier = 0f;
     public bool KnockbackImmune = false;
 
     [Header("Stat Up")]
-    public float AttackDamageMultiplier = 1f;
-    public float AttackSpeedMultiplier = 1f;
-    public float KnockbackForceMultiplier = 1f;
-    public float MaxHPMultiplier = 1f;
-    public float CruiseSpeedMultiplier = 1f;
+    public float AttackDamageMultiplier = 0f;
+    public float AttackSpeedMultiplier = 0f;
+    public float KnockbackForceMultiplier = 0f;
+    public float MaxHPMultiplier = 0f;
+    public float CruiseSpeedMultiplier = 0f;
 
     [Header("Movement")]
-    public float CruiseSpeed = 5f;
-    public float DamagePerSpeedUnit = 2f;
-    public float BounceSpeedLoss = 0.15f;
-    public float SpeedRecoveryRate = 2f;
-    public float MinVulnerabilityDuration = 0.15f;
-    public float MaxVulnerabilityDuration = 1f;
-    public float VulnerabilityReferenceSpeed = 15f;
-    public float RelaxSpeedTolerance = 1.05f;
+    public float CruiseSpeed = 0f;
+    public float DamagePerSpeedUnit = 0f;
+    public float BounceSpeedLoss = 0f;
+    public float SpeedRecoveryRate = 0f;
+    public float MinVulnerabilityDuration = 0f;
+    public float MaxVulnerabilityDuration = 0f;
+    public float VulnerabilityReferenceSpeed = 0f;
+    public float RelaxSpeedTolerance = 0f;
 
     public float EffectiveAttackDamage => AttackDamage * AttackDamageMultiplier;
     public float EffectiveAttackSpeed => AttackSpeed * AttackSpeedMultiplier;
@@ -91,4 +91,47 @@ public class CharacterStats
     }
 
     public CharacterStats Clone() => (CharacterStats)MemberwiseClone();
+
+    public void AddFrom(CharacterStats other)
+    {
+        if (other == null) return;
+
+        MaxHP += other.MaxHP;
+        Armor += other.Armor;
+        BlockChance += other.BlockChance;
+        FireResistance += other.FireResistance;
+        IceResistance += other.IceResistance;
+        ElectricResistance += other.ElectricResistance;
+        WaterResistance += other.WaterResistance;
+
+        AttackDamage += other.AttackDamage;
+        KnockbackForce += other.KnockbackForce;
+        AttackSpeed += other.AttackSpeed;
+        DOTMultiplier += other.DOTMultiplier;
+        MeleeDmgMultiplier += other.MeleeDmgMultiplier;
+        RangedDmgMultiplier += other.RangedDmgMultiplier;
+        SpellDmgMultiplier += other.SpellDmgMultiplier;
+        WallDmgMultiplier += other.WallDmgMultiplier;
+        CritChance += other.CritChance;
+        CritDamageMultiplier += other.CritDamageMultiplier;
+        LifeSteal += other.LifeSteal;
+
+        Haste += other.Haste;
+
+        HealPercentOnMobClear += other.HealPercentOnMobClear;
+        HealPercentOnBossClear += other.HealPercentOnBossClear;
+
+        MassMultiplier += other.MassMultiplier;
+
+        AttackDamageMultiplier += other.AttackDamageMultiplier;
+        AttackSpeedMultiplier += other.AttackSpeedMultiplier;
+        KnockbackForceMultiplier += other.KnockbackForceMultiplier;
+        MaxHPMultiplier += other.MaxHPMultiplier;
+        CruiseSpeedMultiplier += other.CruiseSpeedMultiplier;
+
+        CruiseSpeed += other.CruiseSpeed;
+        DamagePerSpeedUnit += other.DamagePerSpeedUnit;
+        BounceSpeedLoss += other.BounceSpeedLoss;
+        SpeedRecoveryRate += other.SpeedRecoveryRate;
+    }
 }

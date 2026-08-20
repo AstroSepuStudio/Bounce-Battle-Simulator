@@ -8,6 +8,8 @@ public class SaveData
 {
     public int Version = 1;
     public int Gold;
+    public int Level = 1;
+    public float CurrentXP;
     public List<UpgradeLevelEntry> UpgradeLevels = new List<UpgradeLevelEntry>();
 }
 
@@ -28,6 +30,8 @@ public class SaveDataManager : MonoBehaviour
     public event Action OnDataSaved;
     public event Action<int> OnGoldChanged;
     public event Action OnAdditionalStatsChanged;
+    public event Action<int> OnLevelUp;
+    public event Action<int, float, float> OnExperienceChanged;
 
     SaveData data;
     CharacterStats additionalStats = new CharacterStats();
@@ -35,7 +39,10 @@ public class SaveDataManager : MonoBehaviour
     string SavePath => Path.Combine(Application.persistentDataPath, "save.json");
 
     public int Gold => data.Gold;
+    public int Level => data.Level;
+    public float CurrentXP => data.CurrentXP;
     public CharacterStats AdditionalStats => additionalStats;
+    public float RequiredXPForLevel(int level) => 1000f * Mathf.Pow(level, 1.5f);
 
     void Awake()
     {
@@ -192,6 +199,23 @@ public class SaveDataManager : MonoBehaviour
 
         Save();
         return "";
+    }
+
+    public void AddExperience(float amount)
+    {
+        if (amount <= 0f) return;
+
+        data.CurrentXP += amount;
+
+        while (data.CurrentXP >= RequiredXPForLevel(data.Level + 1))
+        {
+            data.CurrentXP -= RequiredXPForLevel(data.Level + 1);
+            data.Level++;
+            OnLevelUp?.Invoke(data.Level);
+        }
+
+        OnExperienceChanged?.Invoke(data.Level, data.CurrentXP, RequiredXPForLevel(data.Level + 1));
+        Save();
     }
 
     public void AddGold(int amount)

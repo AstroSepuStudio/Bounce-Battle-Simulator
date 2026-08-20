@@ -24,7 +24,10 @@ public class PlayerLoadout : MonoBehaviour
         int startLevel = Mathf.Max(1, WeaponOwnershipService.GetLevel(weapon));
 
         CharacterStats runtimeStats = weapon.BaseStats.Clone();
+        runtimeStats.AddFrom(SaveDataManager.Instance.AdditionalStats);
+
         ball.Health.InitializeFromWeaponData(runtimeStats);
+        ball.Health.OnDeath += OnPlayerDeath;
 
         GameObject instance = Instantiate(weapon.WeaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);
         if (!instance.TryGetComponent(out IWeapon weaponInstance))
@@ -37,5 +40,15 @@ public class PlayerLoadout : MonoBehaviour
         upgradeManager.SetWeapon(weaponInstance, weapon);
 
         CurrentWeapon = weaponInstance;
+    }
+
+    void OnPlayerDeath(HitInfo hit)
+    {
+        GameManager.Instance.TriggerGameOver();
+    }
+
+    void OnDestroy()
+    {
+        ball.Health.OnDeath -= OnPlayerDeath;
     }
 }

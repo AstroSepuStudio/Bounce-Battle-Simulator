@@ -68,6 +68,8 @@ public class RoundSystem : MonoBehaviour
             OnBossRoundStarted?.Invoke(CurrentRound);
 
         roundTxt.SetText($"Round {CurrentRound}");
+
+        GameManager.Instance.Resume();
     }
 
     public void EndCurrentRound(RoundOutcome outcome)
@@ -81,6 +83,8 @@ public class RoundSystem : MonoBehaviour
 
         if (outcome == RoundOutcome.Cleared && type == RoundType.Boss)
             OnCycleCompleted?.Invoke(CurrentRound / bossInterval);
+
+        GameManager.Instance.Pause();
     }
 
     RoundType GetRoundType(int round)

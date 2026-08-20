@@ -32,6 +32,8 @@ public class EnemySpawner : MonoBehaviour
     readonly Dictionary<GameObject, ObjectPool<BallRig>> pools = new();
     public readonly HashSet<BallRig> aliveEnemies = new();
 
+    public event System.Action<BallRig> OnEnemyKilled;
+
     void Awake()
     {
         if (Instance != null) Destroy(Instance);
@@ -255,8 +257,6 @@ public class EnemySpawner : MonoBehaviour
         BallRig instance = pool.Get();
         instance.transform.SetPositionAndRotation(point.position, point.rotation);
 
-        instance.Health.ResetHealth();
-
         if (instance.PooledEnemyTag)
             instance.PooledEnemyTag.SetSourcePrefab(prefab);
 
@@ -278,6 +278,9 @@ public class EnemySpawner : MonoBehaviour
     {
         aliveEnemies.Remove(tag.Ball);
 
+        OnEnemyKilled?.Invoke(tag.Ball);
+
+        tag.Ball.Bounce.ResetMass();
         tag.Ball.StatusEffects.ClearAllEffects();
 
         if (tag.SourcePrefab != null && pools.TryGetValue(tag.SourcePrefab, out var pool))
