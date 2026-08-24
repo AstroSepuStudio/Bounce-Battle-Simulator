@@ -25,6 +25,7 @@ MonoBehaviour:
     IceResistance: 0
     ElectricResistance: 0
     WaterResistance: 0
+    DamageTakenMultiplier: 1
     AttackDamage: 10
     KnockbackForce: 2
     AttackSpeed: 0.6
@@ -37,6 +38,7 @@ MonoBehaviour:
     CritDamageMultiplier: 1.5
     LifeSteal: 0
     Haste: 0
+    GoldGainMultiplier: 0
     HealPercentOnMobClear: 0.1
     HealPercentOnBossClear: 0.2
     MassMultiplier: 1

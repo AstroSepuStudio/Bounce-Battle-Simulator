@@ -141,8 +141,9 @@ public class BounceBallComponent : MonoBehaviour, IHittable
             return;
         }
 
+        Vector2 preV = Rb.linearVelocity * hit.KnockbackImpulse.normalized;
         Rb.linearVelocity = Vector2.zero;
-        Rb.AddForce(hit.KnockbackImpulse, ForceMode2D.Impulse);
+        Rb.AddForce(hit.KnockbackImpulse + preV, ForceMode2D.Impulse);
 
         float knockRatio = Mathf.Clamp01(hit.KnockbackImpulse.magnitude / Stats.VulnerabilityReferenceSpeed);
         vulnerableTimer = Mathf.Lerp(Stats.MinVulnerabilityDuration, Stats.MaxVulnerabilityDuration, knockRatio);

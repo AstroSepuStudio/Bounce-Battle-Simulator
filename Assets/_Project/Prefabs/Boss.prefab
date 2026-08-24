@@ -590,43 +590,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallHealth
   ball: {fileID: 1338726676551832890}
-  baseStats:
-    MaxHP: 100
-    Armor: 0
-    BlockChance: 0
-    FireResistance: 0
-    IceResistance: 0
-    ElectricResistance: 0
-    WaterResistance: 0
-    AttackDamage: 0
-    KnockbackForce: 5
-    AttackSpeed: 1
-    DOTMultiplier: 1
-    MeleeDmgMultiplier: 1
-    RangedDmgMultiplier: 1
-    SpellDmgMultiplier: 1
-    WallDmgMultiplier: 1
-    CritChance: 0
-    CritDamageMultiplier: 1.5
-    LifeSteal: 0
-    Haste: 0
-    HealPercentOnMobClear: 0.1
-    HealPercentOnBossClear: 0.2
-    MassMultiplier: 1
-    KnockbackImmune: 0
-    AttackDamageMultiplier: 1
-    AttackSpeedMultiplier: 1
-    KnockbackForceMultiplier: 1
-    MaxHPMultiplier: 1
-    CruiseSpeedMultiplier: 1
-    CruiseSpeed: 5
-    DamagePerSpeedUnit: 1
-    BounceSpeedLoss: 0.15
-    SpeedRecoveryRate: 2
-    MinVulnerabilityDuration: 0.15
-    MaxVulnerabilityDuration: 1
-    VulnerabilityReferenceSpeed: 15
-    RelaxSpeedTolerance: 1.05
   healthTxt: {fileID: 8011200331376341426}
   coldnessSE: {fileID: 11400000, guid: 9d9eb0f95791c0144ae54495bac0a8ac, type: 2}
   IsBoss: 1
@@ -644,7 +607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLoadout
   weaponAnchor: {fileID: 3139821779905174376}
   ball: {fileID: 1338726676551832890}
-  defaultWeapon: {fileID: 11400000, guid: 457f630ea288cd742a6c539f7ab0c12d, type: 2}
+  defaultWeapon: {fileID: 11400000, guid: 61fff9eaab7062a438186e58035a968f, type: 2}
 --- !u!114 &4249783696320721713
 MonoBehaviour:
   m_ObjectHideFlags: 0

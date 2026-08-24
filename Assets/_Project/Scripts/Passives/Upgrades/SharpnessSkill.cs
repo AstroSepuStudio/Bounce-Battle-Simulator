@@ -8,22 +8,13 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
     [SerializeField] float newTargetBonusMultiplier = 1.5f;
 
     float appliedBonus;
-    WeaponEventHub eventHub;
-    RoundSystem roundSystem;
     readonly HashSet<BallRig> hitTargetsThisRound = new();
 
     protected override void OnEquip(int level)
     {
-        eventHub = Context.Owner.GetComponent<WeaponEventHub>();
-        if (eventHub != null)
-        {
-            eventHub.RegisterDamageModifier(this);
-            eventHub.OnOwnerHitDealt += HandleOwnerHitDealt;
-        }
-
-        roundSystem = Context.RoundSystem;
-        if (roundSystem != null)
-            roundSystem.OnRoundStarted += HandleRoundStarted;
+        Context.WeaponEvents.RegisterDamageModifier(this);
+        Context.WeaponEvents.OnOwnerHitDealt += HandleOwnerHitDealt;
+        Context.RoundSystem.OnRoundStarted += HandleRoundStarted;
 
         ApplyBonusForLevel(level);
     }
@@ -62,13 +53,9 @@ public class SharpnessSkill : PassiveSkill, IDamageModifier
 
     public override void OnRemove()
     {
-        if (eventHub != null)
-        {
-            eventHub.UnregisterDamageModifier(this);
-            eventHub.OnOwnerHitDealt -= HandleOwnerHitDealt;
-        }
-        if (roundSystem != null)
-            roundSystem.OnRoundStarted -= HandleRoundStarted;
+        Context.WeaponEvents.UnregisterDamageModifier(this);
+        Context.WeaponEvents.OnOwnerHitDealt -= HandleOwnerHitDealt;
+        Context.RoundSystem.OnRoundStarted -= HandleRoundStarted;
 
         RemoveAppliedBonus();
     }

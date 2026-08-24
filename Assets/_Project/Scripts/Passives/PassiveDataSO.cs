@@ -4,7 +4,7 @@ using UnityEngine;
 public class PassiveDataSO : ScriptableObject, ICostItem
 {
     public string PassiveName = "Passive";
-    [TextArea] public string Description;
+    [TextArea(5, 10)] public string Description;
     public Sprite Icon;
     public Tier Tier = Tier.Copper;
     public int PassiveCost = 8;

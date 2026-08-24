@@ -12,6 +12,7 @@ public class CharacterStats
     public float IceResistance = 0f;
     public float ElectricResistance = 0f;
     public float WaterResistance = 0f;
+    public float DamageTakenMultiplier = 0f;
 
     [Header("Attack")]
     public float AttackDamage = 0f;
@@ -28,6 +29,7 @@ public class CharacterStats
 
     [Header("Utility")]
     public float Haste = 0f;
+    public float GoldGainMultiplier = 0f;
 
     [Header("Recovery")]
     public float HealPercentOnMobClear = 0f;
@@ -73,7 +75,8 @@ public class CharacterStats
             _ => 0f
         };
 
-        return rawDamage * (100f / (100f + resistance));
+        float resDmg = rawDamage * (100f / (100f + resistance));
+        return resDmg * DamageTakenMultiplier;
     }
 
     public float GetEffectiveDamage(HitSourceType type, float rawDamage)

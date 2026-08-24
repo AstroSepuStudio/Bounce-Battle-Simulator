@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinitionSO
   enemyName: Enemy
   enemyPrefab: {fileID: 6966071164923961832, guid: ab44813019dddd145800dffb7d1de4cd, type: 3}
-  baseCost: 25
+  baseCost: 20

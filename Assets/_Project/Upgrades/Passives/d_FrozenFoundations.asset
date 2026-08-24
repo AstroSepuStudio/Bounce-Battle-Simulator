@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac96e71de4b1a5d4fb80258ba20bb90a, type: 3}
+  m_Name: d_FrozenFoundations
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
+  PassiveName: Frozen Foundations
+  Description: '(Max)
+
+    Cast an ice area that deals 6 Ice Damage per second for
+    2 seconds and applies 1 slowness stacks to them (10s Cooldown)
+
+    Hit enemies
+    receive Ice Vulnerability for 3 seconds.'
+  Icon: {fileID: 1293864212175827458, guid: f38b91e5aa6410e4a99ddc71617dd88e, type: 3}
+  Tier: 1
+  PassiveCost: 8
+  MaxLevel: 6
+  PassivePrefab: {fileID: -8126486788005363647, guid: 2dd4b53396e1e354fae8b1d5badef25d, type: 3}
+  Tags: 132

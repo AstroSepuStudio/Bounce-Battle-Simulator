@@ -4,70 +4,86 @@ public class ShatterpointSkill : PassiveSkill, IDamageModifier, IExecuteChecker
 {
     [SerializeField] StatusEffectSO slownessSE;
     [SerializeField] StatusEffectSO frozenSE;
-    [SerializeField] float slowedDamagePercentPerLevel = 0.05f;
-    [SerializeField] int executeUnlockLevel = 10;
+
+    [Header("Bonus Damage per Slow Stack")]
+    [SerializeField] float dmgPerStackBase = 0.05f;
+    [SerializeField] float dmgPerStackAtMax = 0.10f;
+
+    [Header("Max Level Bonus")]
     [SerializeField] float executeHpThreshold = 0.30f;
 
-    WeaponEventHub eventHub;
+    float dmgPerStack;
+    bool isMaxLevel;
 
     protected override void OnEquip(int level)
     {
-        eventHub = Context.WeaponEvents;
-        eventHub.RegisterDamageModifier(this);
-        eventHub.RegisterExecuteChecker(this);
+        Context.WeaponEvents.RegisterDamageModifier(this);
+        Context.WeaponEvents.RegisterExecuteChecker(this);
+
+        ApplyForLevel(level);
     }
 
-    protected override void OnLevelUp(int previousLevel, int newLevel) { }
+    protected override void OnLevelUp(int previousLevel, int newLevel)
+    {
+        ApplyForLevel(newLevel);
+    }
+
+    void ApplyForLevel(int level)
+    {
+        isMaxLevel = level >= Data.MaxLevel;
+
+        float t = (float)(level - 1) / Mathf.Max(1, Data.MaxLevel - 1);
+        dmgPerStack = Mathf.Lerp(dmgPerStackBase, dmgPerStackAtMax, t);
+    }
 
     public float GetDamageMultiplier(BallRig target, HitSourceType sourceType)
     {
         if (sourceType != HitSourceType.Melee)
             return 1f;
-
-        if (target == null || !target.StatusEffects.HasEffect(slownessSE))
+        if (target == null)
             return 1f;
 
-        float multiplier = 1f + slowedDamagePercentPerLevel * CurrentLevel;
+        int stacks = target.StatusEffects.GetStackCount(slownessSE);
+        if (stacks <= 0)
+            return 1f;
 
-        return multiplier;
+        return 1f + dmgPerStack * stacks;
     }
 
     public bool TryExecute(BallRig target, HitSourceType sourceType)
     {
         if (sourceType != HitSourceType.Melee)
             return false;
-
-        if (CurrentLevel < executeUnlockLevel)
+        if (!isMaxLevel)
             return false;
-
         if (target == null || target.Health.IsBoss)
             return false;
-
         if (!target.StatusEffects.HasEffect(frozenSE))
             return false;
 
         float hpPercent = target.Health.CurrentHP / target.Health.Stats.EffectiveMaxHP;
-        bool underThreshold = hpPercent < executeHpThreshold;
-
-        return underThreshold;
+        return hpPercent < executeHpThreshold;
     }
 
     public override string BuildDescription(int fromLevel, int toLevel)
     {
-        float dmgFrom = slowedDamagePercentPerLevel * fromLevel * 100f;
-        float dmgTo = slowedDamagePercentPerLevel * toLevel * 100f;
+        int maxLevel = Data != null ? Data.MaxLevel : toLevel;
 
-        string text = $"Deal {DescriptionFormat.PercentRange(dmgFrom, dmgTo)} bonus damage to slowed enemies.";
+        float dmgFrom = fromLevel <= 0 ? 0 : Mathf.Lerp(dmgPerStackBase, dmgPerStackAtMax, (float)(fromLevel - 1) / Mathf.Max(1, maxLevel - 1)) * 100f;
+        float dmgTo = Mathf.Lerp(dmgPerStackBase, dmgPerStackAtMax, (float)(toLevel - 1) / Mathf.Max(1, maxLevel - 1)) * 100f;
 
-        if (toLevel >= executeUnlockLevel)
-            text += $"\n\n<b>- Max Level -</b>\nMelee hits instantly kill non-boss enemies under {executeHpThreshold * 100f:0}% HP if they are Frozen.";
+        string text = $"Deal {DescriptionFormat.PercentRange(dmgFrom, dmgTo)} bonus damage to slowed enemies per stack.";
+
+        if (toLevel >= maxLevel)
+            text += $"\n\n<b>- Max Level -</b>\n" +
+                $"Melee hits instantly kill any non-boss enemy under {executeHpThreshold * 100f:0}% HP if they are Frozen.";
 
         return text;
     }
 
     public override void OnRemove()
     {
-        eventHub.UnregisterDamageModifier(this);
-        eventHub.UnregisterExecuteChecker(this);
+        Context.WeaponEvents.UnregisterDamageModifier(this);
+        Context.WeaponEvents.UnregisterExecuteChecker(this);
     }
 }

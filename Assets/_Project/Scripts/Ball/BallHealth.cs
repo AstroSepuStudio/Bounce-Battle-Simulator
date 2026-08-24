@@ -5,7 +5,6 @@ using UnityEngine;
 public class BallHealth : MonoBehaviour
 {
     [SerializeField] BallRig ball;
-    [SerializeField] CharacterStats baseStats = new();
     [SerializeField] TextMeshPro healthTxt;
     [SerializeField] ColdnessStatusEffectSO coldnessSE;
 

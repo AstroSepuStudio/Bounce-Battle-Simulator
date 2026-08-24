@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac96e71de4b1a5d4fb80258ba20bb90a, type: 3}
+  m_Name: d_DeepWounds
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDataSO
+  PassiveName: Deep Wounds
+  Description: "(Max)\nConsecutive attacks against the same target increases damage
+    dealt to it by 10% (up to 100%). \r\nNow hitting another target removes 1 stack."
+  Icon: {fileID: 21300000, guid: d915fc6a7bbbab540ab7f6eb4bfaf2c3, type: 3}
+  Tier: 1
+  PassiveCost: 2
+  MaxLevel: 6
+  PassivePrefab: {fileID: 2170963155562637993, guid: d69aed92c542380438e41abedfa0b90c, type: 3}
+  Tags: 353

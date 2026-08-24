@@ -67,18 +67,18 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         OnLevelChanged(CurrentLevel);
     }
 
-    protected void ExecuteHit(BallRig ball, IHittable hittable, Vector2 direction, HitSourceType sourceType)
+    protected void ExecuteHit(BallRig ball, IHittable hittable, Vector2 direction, HitSourceType sourceType, DamageElement? elementOverride = null)
     {
-        ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: false);
+        ExecuteHitInternal(ball, hittable, direction, sourceType, isExtraHit: false, elementOverride);
     }
 
-    void ExecuteHitInternal(BallRig target, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit)
+    void ExecuteHitInternal(BallRig target, IHittable hittable, Vector2 direction, HitSourceType sourceType, bool isExtraHit, DamageElement? elementOverride = null)
     {
         float multiplier = eventHub != null ? eventHub.GetDamageMultiplier(target, sourceType) : 1f;
         float finalDamage = stats.EffectiveAttackDamage * multiplier;
         float knockback = stats.EffectiveKnockbackForce * stats.EffectiveAttackSpeed;
 
-        DamageElement element = data.Element;
+        DamageElement element = elementOverride ?? data.Element;
         bool isCrit = false;
 
         if (element == DamageElement.Physical && stats.CritChance > 0f && UnityEngine.Random.Range(0, 100f) < stats.CritChance)
@@ -102,7 +102,7 @@ public abstract class WeaponBase : MonoBehaviour, IWeapon
         eventHub.ReportHitDealt(hit);
 
         if (!isExtraHit && eventHub != null && eventHub.AnyExtraHitTriggered(target, sourceType))
-            ExecuteHitInternal(target, hittable, direction, sourceType, isExtraHit: true);
+            ExecuteHitInternal(target, hittable, direction, sourceType, isExtraHit: true, elementOverride);
     }
 
     void HandleTriggerEnterInternal(Collider2D other)

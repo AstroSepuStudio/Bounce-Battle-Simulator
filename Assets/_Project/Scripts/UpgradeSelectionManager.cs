@@ -30,6 +30,7 @@ public class UpgradeSelectionManager : MonoBehaviour
     [Header("Config")]
     [SerializeField] float nextRoundDelay = 2f;
     [SerializeField] int passiveDraftQuantity = 3;
+    [SerializeField] float ownedOptionWeightMultiplier = 3f;
 
     IDraftOption[] currentDraft;
     IWeapon equippedWeapon;
@@ -138,11 +139,7 @@ public class UpgradeSelectionManager : MonoBehaviour
             if (UnityEngine.Random.value < statUpChance)
                 chosen = CreateRandomStatUp();
             else if (pool.Count > 0)
-            {
-                int pick = UnityEngine.Random.Range(0, pool.Count);
-                chosen = pool[pick];
-                pool.RemoveAt(pick);
-            }
+                chosen = PickWeightedAndRemove(pool);
             else
                 chosen = CreateRandomStatUp();
 
@@ -150,6 +147,34 @@ public class UpgradeSelectionManager : MonoBehaviour
         }
 
         PopulateSlots(chosenOptions);
+    }
+
+    IDraftOption PickWeightedAndRemove(List<IDraftOption> pool)
+    {
+        if (pool.Count == 0)
+            return null;
+
+        float totalWeight = 0f;
+        for (int i = 0; i < pool.Count; i++)
+            totalWeight += pool[i].CurrentLevel > 0 ? ownedOptionWeightMultiplier : 1f;
+
+        float roll = UnityEngine.Random.Range(0f, totalWeight);
+        float cumulative = 0f;
+
+        for (int i = 0; i < pool.Count; i++)
+        {
+            cumulative += pool[i].CurrentLevel > 0 ? ownedOptionWeightMultiplier : 1f;
+            if (roll <= cumulative)
+            {
+                IDraftOption chosen = pool[i];
+                pool.RemoveAt(i);
+                return chosen;
+            }
+        }
+
+        IDraftOption last = pool[^1];
+        pool.RemoveAt(pool.Count - 1);
+        return last;
     }
 
     IDraftOption CreateRandomStatUp()

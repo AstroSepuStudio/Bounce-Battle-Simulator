@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [SerializeField] BallRig playerBall;
     [SerializeField] GameObject gameOverCanvas;
     [SerializeField] TextMeshProUGUI xpTxt;
     [SerializeField] TextMeshProUGUI goldTxt;
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
 
     public bool IsPaused { get; private set; }
     public bool IsGameOver { get; private set; }
+    float GoldGainMultiplier => playerBall.Health.Stats.GoldGainMultiplier;
 
     int runGold;
     float runXP;
@@ -68,7 +70,9 @@ public class GameManager : MonoBehaviour
     void HandleEnemyKilled(BallRig enemy)
     {
         bool isBoss = enemy.Health.IsBoss;
-        int gold = isBoss ? bossKillGold : mobKillGold;
+        int baseGold = isBoss ? bossKillGold : mobKillGold;
+        int gold = Mathf.RoundToInt(baseGold * GoldGainMultiplier);
+        Debug.Log($"Base Gold Gain: {baseGold}, Total Gold Gain: {gold}");
 
         runGold += gold;
         totalGoldEarned += gold;
@@ -79,7 +83,9 @@ public class GameManager : MonoBehaviour
         if (outcome == RoundOutcome.Cleared)
         {
             float xp = type == RoundType.Boss ? bossClearedXP : mobWaveClearedXP;
-            int gold = waveCompletionGoldPerWave * round;
+            int baseGold = waveCompletionGoldPerWave * round;
+            int gold = Mathf.RoundToInt(baseGold * GoldGainMultiplier);
+            Debug.Log($"Base Gold Gain: {baseGold}, Total Gold Gain: {gold}");
 
             runXP += xp;
             runGold += gold;
@@ -90,7 +96,7 @@ public class GameManager : MonoBehaviour
         {
             float elapsed = roundSystem.RoundElapsedTime;
             float xp = failedXPPerSecond * elapsed;
-            int gold = Mathf.RoundToInt(failedGoldPerSecond * elapsed);
+            int gold = Mathf.RoundToInt(failedGoldPerSecond * elapsed * GoldGainMultiplier);
 
             runXP += xp;
             runGold += gold;

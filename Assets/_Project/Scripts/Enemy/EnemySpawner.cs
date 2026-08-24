@@ -23,7 +23,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] EnemyDefinitionSO[] enemyPool;
     [SerializeField] WeaponDataSO[] weaponPool;
     [SerializeField] GameObject[] bossPrefabsByCycle;
-    [SerializeField] PassiveDataSO[] passivePool;
+    [SerializeField] PassiveDB passivePool;
 
     [SerializeField] bool debug = false;
 
@@ -215,7 +215,7 @@ public class EnemySpawner : MonoBehaviour
             int equippedCount = 0;
             while (remaining > 0 && passiveSafetyLimit-- > 0)
             {
-                PassiveDataSO picked = PickAffordable(passivePool, remaining);
+                PassiveDataSO picked = PickAffordable(passivePool.AvailablePassives, remaining);
                 if (picked == null)
                     break;
 
