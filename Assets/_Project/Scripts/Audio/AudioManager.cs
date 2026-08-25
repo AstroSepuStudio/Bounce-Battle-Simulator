@@ -38,7 +38,7 @@ public class AudioManager : MonoBehaviour
     {
         if (soundData == null || soundData.clip == null)
         {
-            Debug.LogWarning("AudioManager: tried to play a null SoundData or AudioClip.");
+            Debug.LogWarning("[AudioManager] tried to play a null SoundData or AudioClip.");
             return;
         }
 

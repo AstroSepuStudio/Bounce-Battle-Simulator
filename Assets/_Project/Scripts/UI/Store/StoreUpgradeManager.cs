@@ -1,12 +1,28 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class StoreUpgradeManager : MonoBehaviour
 {
     [SerializeField] Transform contentParent;
     [SerializeField] GameObject columnPrefab;
     [SerializeField] StoreUpgradeDBSO upgrades;
+    [SerializeField] SoundPlayer uiClickP;
+    [SerializeField] SoundPlayer uiSelectP;
+    [SerializeField] SoundPlayer uiNegativeP;
 
+    [SerializeField] GameObject upgradeBtn;
+    [SerializeField] GameObject refundBtn;
+    [SerializeField] GameObject detailPanel;
+    [SerializeField] GameObject costPanel;
+    [SerializeField] TextMeshProUGUI detailName;
+    [SerializeField] TextMeshProUGUI detailDescription;
+    [SerializeField] TextMeshProUGUI detailLevel;
+    [SerializeField] TextMeshProUGUI detailCost;
+    [SerializeField] Image detailIcon;
+
+    StoreUpgradeSO currentUpgrade;
     readonly List<StoreUpgradeSlot> upgradeSlots = new();
 
     void Start()
@@ -23,11 +39,14 @@ public class StoreUpgradeManager : MonoBehaviour
         {
             upgradeSlots[i].SetData(this, upgrades.Upgrades[i]);
         }
+
+        detailPanel.SetActive(false);
     }
 
     public void OnSlotSelected(StoreUpgradeSO upgradeSO)
     {
         if (upgradeSO == null) return;
+        uiClickP.Play();
 
         string msg = SaveDataManager.Instance.TryPurchaseUpgrade(upgradeSO);
         if (!msg.Equals(""))
@@ -53,8 +72,61 @@ public class StoreUpgradeManager : MonoBehaviour
     public void OnSlotHold(StoreUpgradeSO upgradeSO)
     {
         if (upgradeSO == null) return;
+        uiNegativeP.Play();
 
-        string msg = SaveDataManager.Instance.TryRefundUpgrade(upgradeSO);
+        currentUpgrade = upgradeSO;
+        int currentLvl = SaveDataManager.Instance.GetUpgradeLevel(upgradeSO);
+        bool maxLvl = currentLvl >= upgradeSO.MaxLevel;
+
+        costPanel.SetActive(!maxLvl);
+        upgradeBtn.SetActive(!maxLvl);
+        refundBtn.SetActive(currentLvl > 0);
+
+        detailPanel.SetActive(true);
+        detailName.SetText(upgradeSO.DisplayName);
+        detailDescription.SetText(upgradeSO.BuildDynamicDescription(currentLvl));
+        detailCost.SetText(maxLvl ? "" : upgradeSO.GetCostForLevel(currentLvl).ToString());
+        detailLevel.SetText($"Level\n{currentLvl}");
+        detailIcon.sprite = upgradeSO.Icon;
+    }
+
+    public void CloseDetails()
+    {
+        detailPanel.SetActive(false);
+        //currentUpgrade = null;
+    }
+
+    public void TryUpgrade()
+    {
+        string msg = SaveDataManager.Instance.TryPurchaseUpgrade(currentUpgrade);
+        if (!msg.Equals(""))
+        {
+            // TODO: feedback for failed purchase (not enough gold / already max level).
+            Debug.Log($"Can't buy upgrade: {msg}");
+            return;
+        }
+
+        StoreUpgradeSlot slot = FindSlot(currentUpgrade);
+        if (slot == null)
+            Debug.LogWarning("Slot seems to be null");
+        else
+            slot.RefreshLevelDisplay();
+
+        int currentLvl = SaveDataManager.Instance.GetUpgradeLevel(currentUpgrade);
+        bool maxLvl = currentLvl >= currentUpgrade.MaxLevel;
+
+        costPanel.SetActive(!maxLvl);
+        upgradeBtn.SetActive(!maxLvl);
+        refundBtn.SetActive(currentLvl > 0);
+
+        detailDescription.SetText(currentUpgrade.BuildDynamicDescription(currentLvl));
+        detailCost.SetText(maxLvl ? "" : currentUpgrade.GetCostForLevel(currentLvl).ToString());
+        detailLevel.SetText($"Level\n{currentLvl}");
+    }
+
+    public void TryRefundUpgrade()
+    {
+        string msg = SaveDataManager.Instance.TryRefundUpgrade(currentUpgrade);
         if (!msg.Equals(""))
         {
             // TODO: feedback for failed refund (nothing to refund).
@@ -62,8 +134,12 @@ public class StoreUpgradeManager : MonoBehaviour
             return;
         }
 
-        StoreUpgradeSlot slot = FindSlot(upgradeSO);
-        if (slot != null)
+        CloseDetails();
+
+        StoreUpgradeSlot slot = FindSlot(currentUpgrade);
+        if (slot == null)
+            Debug.LogWarning("Slot seems to be null");
+        else
             slot.RefreshLevelDisplay();
     }
 }

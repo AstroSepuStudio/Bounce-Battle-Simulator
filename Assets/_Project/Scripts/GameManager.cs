@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject gameOverCanvas;
     [SerializeField] TextMeshProUGUI xpTxt;
     [SerializeField] TextMeshProUGUI goldTxt;
+    [SerializeField] TextMeshProUGUI currentGoldTxt;
     [SerializeField] RoundSystem roundSystem;
 
     [Header("XP Rewards")]
@@ -26,8 +27,8 @@ public class GameManager : MonoBehaviour
     public bool IsGameOver { get; private set; }
     float GoldGainMultiplier => playerBall.Health.Stats.GoldGainMultiplier;
 
-    int runGold;
-    float runXP;
+    int roundGold;
+    float roundXP;
     int totalGoldEarned;
     float totalXPEarned;
 
@@ -43,6 +44,8 @@ public class GameManager : MonoBehaviour
 
         if (gameOverCanvas != null)
             gameOverCanvas.SetActive(false);
+
+        currentGoldTxt.SetText("0");
     }
 
     void Start()
@@ -74,8 +77,9 @@ public class GameManager : MonoBehaviour
         int gold = Mathf.RoundToInt(baseGold * GoldGainMultiplier);
         Debug.Log($"Base Gold Gain: {baseGold}, Total Gold Gain: {gold}");
 
-        runGold += gold;
+        roundGold += gold;
         totalGoldEarned += gold;
+        currentGoldTxt.SetText(totalGoldEarned.ToString());
     }
 
     void HandleRoundEnded(int round, RoundType type, RoundOutcome outcome)
@@ -87,8 +91,8 @@ public class GameManager : MonoBehaviour
             int gold = Mathf.RoundToInt(baseGold * GoldGainMultiplier);
             Debug.Log($"Base Gold Gain: {baseGold}, Total Gold Gain: {gold}");
 
-            runXP += xp;
-            runGold += gold;
+            roundXP += xp;
+            roundGold += gold;
             totalXPEarned += xp;
             totalGoldEarned += gold;
         }
@@ -98,27 +102,28 @@ public class GameManager : MonoBehaviour
             float xp = failedXPPerSecond * elapsed;
             int gold = Mathf.RoundToInt(failedGoldPerSecond * elapsed * GoldGainMultiplier);
 
-            runXP += xp;
-            runGold += gold;
+            roundXP += xp;
+            roundGold += gold;
             totalXPEarned += xp;
             totalGoldEarned += gold;
         }
 
         FlushPendingRewards();
+        currentGoldTxt.SetText(totalGoldEarned.ToString());
     }
 
     void FlushPendingRewards()
     {
-        if (runGold > 0)
+        if (roundGold > 0)
         {
-            SaveDataManager.Instance.AddGold(runGold);
-            runGold = 0;
+            SaveDataManager.Instance.AddGold(roundGold);
+            roundGold = 0;
         }
 
-        if (runXP > 0f)
+        if (roundXP > 0f)
         {
-            SaveDataManager.Instance.AddExperience(runXP);
-            runXP = 0f;
+            SaveDataManager.Instance.AddExperience(roundXP);
+            roundXP = 0f;
         }
     }
 
@@ -135,7 +140,7 @@ public class GameManager : MonoBehaviour
 
         if (roundSystem != null && roundSystem.IsRoundActive)
             roundSystem.EndCurrentRound(RoundOutcome.Failed);
-        else if (runGold > 0 || runXP > 0f)
+        else if (roundGold > 0 || roundXP > 0f)
             FlushPendingRewards();
 
         ShowRunTotals();

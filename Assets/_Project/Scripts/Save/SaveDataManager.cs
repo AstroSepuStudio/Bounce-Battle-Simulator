@@ -9,6 +9,7 @@ public class SaveData
     public int Version = 1;
     public int Gold;
     public int Level = 1;
+    public string SelectedWeapon = "";
     public float CurrentXP;
     public List<UpgradeLevelEntry> UpgradeLevels = new List<UpgradeLevelEntry>();
 }
@@ -41,6 +42,7 @@ public class SaveDataManager : MonoBehaviour
     public int Gold => data.Gold;
     public int Level => data.Level;
     public float CurrentXP => data.CurrentXP;
+    public string SelectedWeapon => data.SelectedWeapon;
     public CharacterStats AdditionalStats => additionalStats;
     public float RequiredXPForLevel(int level) => 1000f * Mathf.Pow(level, 1.5f);
 
@@ -107,9 +109,6 @@ public class SaveDataManager : MonoBehaviour
     void RebuildAdditionalStats()
     {
         additionalStats = new CharacterStats();
-
-        // Zero out defaults that aren't meant to accumulate (e.g. AttackSpeed base is 1f)
-        // AdditionalStats is treated as a pure delta, so start every field at 0.
         ZeroOutDeltaBase(additionalStats);
 
         foreach (var entry in data.UpgradeLevels)
@@ -236,6 +235,15 @@ public class SaveDataManager : MonoBehaviour
         OnGoldChanged?.Invoke(data.Gold);
         Save();
         return true;
+    }
+
+    public void ChangeSelectedWeapon(string weapon)
+    {
+        if (weapon == null) return;
+        if (data.SelectedWeapon.Equals(weapon)) return;
+
+        data.SelectedWeapon = weapon;
+        Save();
     }
 
     public void ResetSave()

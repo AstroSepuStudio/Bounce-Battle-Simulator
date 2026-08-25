@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoreUpgradeSO
   UpgradeID: healingbmrup
   DisplayName: Boss Round Heal UP
-  Description: Increases max hp healing on boss round clear by 1% per level.
+  Description: Increases max hp healing on boss round clear by [1]%.
   Icon: {fileID: 21300000, guid: 66f27391e4d970d4aac8b952c34b4646, type: 3}
   Field: 20
   AmountPerLevel: 0.01
   MaxLevel: 10
+  percentage: 1
   BaseCost: 100
   CostGrowthPerLevel: 1.15

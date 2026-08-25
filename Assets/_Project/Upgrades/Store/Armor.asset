@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoreUpgradeSO
   UpgradeID: armorup
   DisplayName: Armor UP
-  Description: Increases armor by 10 per level.
+  Description: Increases armor by [10].
   Icon: {fileID: 21300000, guid: 66f27391e4d970d4aac8b952c34b4646, type: 3}
   Field: 1
   AmountPerLevel: 10
   MaxLevel: 10
+  ValueSuffix: 
   BaseCost: 100
   CostGrowthPerLevel: 1.15

@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoreUpgradeSO
   UpgradeID: atkdmgup
   DisplayName: Attack Damage UP
-  Description: Increases Attack Damage by 10% per level.
+  Description: Increases Attack Damage by [10]%.
   Icon: {fileID: 21300000, guid: 66f27391e4d970d4aac8b952c34b4646, type: 3}
   Field: 22
   AmountPerLevel: 0.1
   MaxLevel: 10
+  percentage: 1
   BaseCost: 100
   CostGrowthPerLevel: 1.15

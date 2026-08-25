@@ -27,10 +27,12 @@ public class WeaponWindowManager : MonoBehaviour
             slots[i].WWManager = this;
         }
 
-        SelectSlot(slots[0]);
+        SelectSlot(slots[GetWeaponIndex(SaveDataManager.Instance.SelectedWeapon)], false);
     }
 
-    public void SelectSlot(WeaponWindowSlot slot)
+    public void SelectSlot(WeaponWindowSlot slot) => SelectSlot(slot, true);
+
+    public void SelectSlot(WeaponWindowSlot slot, bool save = true)
     {
         if (currentSelection != null)
             currentSelection.DeselectSlot();
@@ -39,12 +41,26 @@ public class WeaponWindowManager : MonoBehaviour
         currentSelection = slot;
 
         OnSelectedWeaponChange?.Invoke(slot.Weapon);
+
+        if (save)
+            SaveDataManager.Instance.ChangeSelectedWeapon(slot.Weapon.WeaponName);
     }
 
     public void OpenWeaponDetails(WeaponDataSO weapon)
     {
         Debug.Log($"*Displays {weapon.WeaponName} details*");
         menuWS.OpenWindow(weaponDetailWindow);
+    }
+
+    private int GetWeaponIndex(string weapon)
+    {
+        for (int i = 0; i < weaponDatas.Length; i++)
+        {
+            if (weaponDatas[i].WeaponName.Equals(weapon))
+                return i;
+        }
+
+        return 0;
     }
 
 #if UNITY_EDITOR
