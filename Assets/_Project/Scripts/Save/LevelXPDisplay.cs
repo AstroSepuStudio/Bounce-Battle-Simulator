@@ -8,8 +8,8 @@ public class LevelXPDisplay : MonoBehaviour
 
     void OnEnable()
     {
-        SaveDataManager.Instance.OnExperienceChanged += HandleExperienceChanged;
-        SaveDataManager.Instance.OnLevelUp += HandleLevelUp;
+        SaveDataManager.Instance.Experience.OnExperienceChanged += HandleExperienceChanged;
+        SaveDataManager.Instance.Experience.OnLevelUp += HandleLevelUp;
 
         Refresh();
     }
@@ -18,15 +18,15 @@ public class LevelXPDisplay : MonoBehaviour
     {
         if (SaveDataManager.Instance == null) return;
 
-        SaveDataManager.Instance.OnExperienceChanged -= HandleExperienceChanged;
-        SaveDataManager.Instance.OnLevelUp -= HandleLevelUp;
+        SaveDataManager.Instance.Experience.OnExperienceChanged -= HandleExperienceChanged;
+        SaveDataManager.Instance.Experience.OnLevelUp -= HandleLevelUp;
     }
 
     void Refresh()
     {
-        int level = SaveDataManager.Instance.Level;
-        float currentXP = SaveDataManager.Instance.CurrentXP;
-        float requiredXP = SaveDataManager.Instance.RequiredXPForLevel(level + 1);
+        int level = SaveDataManager.Instance.Experience.Level;
+        float currentXP = SaveDataManager.Instance.Experience.CurrentXP;
+        float requiredXP = SaveDataManager.Instance.Experience.RequiredXPForLevel(level + 1);
 
         SetLevelText(level);
         SetXPText(currentXP, requiredXP);

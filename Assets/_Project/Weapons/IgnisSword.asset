@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 753ba8ccbd2ba24498a3bc320f2669d6, type: 3}
   m_Name: IgnisSword
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  WeaponID: ignissword
   WeaponName: Ignis Sword
   Description: Swings to nearby enemies.
   WeaponIcon: {fileID: 1206161759, guid: dce804fd6859c7d40ab2149fb8463da3, type: 3}

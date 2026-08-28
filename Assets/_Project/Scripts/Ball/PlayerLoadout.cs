@@ -21,12 +21,18 @@ public class PlayerLoadout : MonoBehaviour
             return;
         }
 
-        int startLevel = Mathf.Max(1, WeaponOwnershipService.GetLevel(weapon));
+        if (!SaveDataManager.Instance.Weapons.IsUnlocked(weapon))
+        {
+            Debug.LogWarning($"Weapon '{weapon.WeaponName}' is not unlocked, falling back to default.", this);
+            weapon = defaultWeapon;
+        }
 
+        int startLevel = Mathf.Max(1, SaveDataManager.Instance.Weapons.GetLevel(weapon));
+    
         CharacterStats runtimeStats = weapon.BaseStats.Clone();
-        runtimeStats.AddFrom(SaveDataManager.Instance.AdditionalStats);
+        runtimeStats.AddFrom(SaveDataManager.Instance.Upgrades.AdditionalStats);
 
-        ball.Health.InitializeFromWeaponData(runtimeStats);
+        ball.Health.InitializeFromWeaponData(runtimeStats); 
         ball.Health.OnDeath += OnPlayerDeath;
 
         GameObject instance = Instantiate(weapon.WeaponPrefab, weaponAnchor.position, weaponAnchor.rotation, weaponAnchor);

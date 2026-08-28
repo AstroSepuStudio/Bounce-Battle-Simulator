@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BBS/Weapon Data", fileName = "Weapon")]
 public class WeaponDataSO : ScriptableObject, ICostItem
 {
+    public string WeaponID;
     public string WeaponName = "Weapon";
     [TextArea] public string Description = "Weapon description";
     public Sprite WeaponIcon;

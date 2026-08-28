@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b056780b7634dff4ba26e8f7dd7d3c31, type: 3}
+  m_Name: WeaponDB
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDBSO
+  Weapons:
+  - {fileID: 11400000, guid: b2708e0c7a4453248bfea7cbb765994a, type: 2}
+  - {fileID: 11400000, guid: 634e8f50907f6c74da9f479b10bd3322, type: 2}
+  - {fileID: 11400000, guid: 457f630ea288cd742a6c539f7ab0c12d, type: 2}
+  - {fileID: 11400000, guid: c87216d781eb53a46b24a2a7a09099ff, type: 2}
+  - {fileID: 11400000, guid: 732b55227306b4f4d8a1dc7f1c73d252, type: 2}

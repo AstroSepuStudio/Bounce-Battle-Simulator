@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
+    [SerializeField] Button[] constantBtns;
+
     [SerializeField] RectTransform mainWindow;
     [SerializeField] float slideDuration = 0.3f;
     [SerializeField] AnimationCurve easeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -49,6 +52,14 @@ public class MainMenuManager : MonoBehaviour
     public void StartGame()
     {
         SceneManager.LoadScene("GameScene");
+    }
+
+    public void SetInteractableConstantButtons(bool enabled)
+    {
+        foreach (var btn in constantBtns)
+        {
+            btn.interactable = enabled;
+        }
     }
 
     IEnumerator RunTransition(IEnumerator routine)

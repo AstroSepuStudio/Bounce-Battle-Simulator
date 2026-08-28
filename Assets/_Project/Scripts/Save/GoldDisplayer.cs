@@ -7,23 +7,23 @@ public class GoldDisplayer : MonoBehaviour
 
     private void Start()
     {
-        SaveDataManager.Instance.OnGoldChanged -= UpdateGold;
-        SaveDataManager.Instance.OnGoldChanged += UpdateGold;
-        UpdateGold(SaveDataManager.Instance.Gold);
+        SaveDataManager.Instance.Currency.OnGoldChanged -= UpdateGold;
+        SaveDataManager.Instance.Currency.OnGoldChanged += UpdateGold;
+        UpdateGold(SaveDataManager.Instance.Currency.Gold);
     }
 
     private void OnDestroy()
     {
-        SaveDataManager.Instance.OnGoldChanged -= UpdateGold;
+        SaveDataManager.Instance.Currency.OnGoldChanged -= UpdateGold;
     }
 
     void UpdateGold(int gold)
     {
-        goldTxt.text = gold.ToString();
+        goldTxt.text = $"<sprite name=\"coin\">{gold}";
     }
 
     public void MagicMoneyMaker()
     {
-        SaveDataManager.Instance.AddGold(100);
+        SaveDataManager.Instance.Currency.AddGold(100);
     }
 }

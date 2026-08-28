@@ -116,13 +116,13 @@ public class GameManager : MonoBehaviour
     {
         if (roundGold > 0)
         {
-            SaveDataManager.Instance.AddGold(roundGold);
+            SaveDataManager.Instance.Currency.AddGold(roundGold);
             roundGold = 0;
         }
 
         if (roundXP > 0f)
         {
-            SaveDataManager.Instance.AddExperience(roundXP);
+            SaveDataManager.Instance.Experience.AddExperience(roundXP);
             roundXP = 0f;
         }
     }

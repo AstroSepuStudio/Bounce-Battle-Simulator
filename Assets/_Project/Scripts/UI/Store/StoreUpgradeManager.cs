@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class StoreUpgradeManager : MonoBehaviour
 {
+    [SerializeField] MainMenuManager menuManager;
+
     [SerializeField] Transform contentParent;
     [SerializeField] GameObject columnPrefab;
     [SerializeField] StoreUpgradeDBSO upgrades;
@@ -24,6 +26,8 @@ public class StoreUpgradeManager : MonoBehaviour
 
     StoreUpgradeSO currentUpgrade;
     readonly List<StoreUpgradeSlot> upgradeSlots = new();
+
+    SaveDataManager Manager => SaveDataManager.Instance;
 
     void Start()
     {
@@ -48,7 +52,7 @@ public class StoreUpgradeManager : MonoBehaviour
         if (upgradeSO == null) return;
         uiClickP.Play();
 
-        string msg = SaveDataManager.Instance.TryPurchaseUpgrade(upgradeSO);
+        string msg = Manager.Upgrades.TryPurchase(upgradeSO, Manager.Currency);
         if (!msg.Equals(""))
         {
             // TODO: feedback for failed purchase (not enough gold / already max level).
@@ -73,9 +77,10 @@ public class StoreUpgradeManager : MonoBehaviour
     {
         if (upgradeSO == null) return;
         uiNegativeP.Play();
+        menuManager.SetInteractableConstantButtons(false);
 
         currentUpgrade = upgradeSO;
-        int currentLvl = SaveDataManager.Instance.GetUpgradeLevel(upgradeSO);
+        int currentLvl = Manager.Upgrades.GetUpgradeLevel(upgradeSO);
         bool maxLvl = currentLvl >= upgradeSO.MaxLevel;
 
         costPanel.SetActive(!maxLvl);
@@ -92,13 +97,14 @@ public class StoreUpgradeManager : MonoBehaviour
 
     public void CloseDetails()
     {
+        menuManager.SetInteractableConstantButtons(true);
         detailPanel.SetActive(false);
         //currentUpgrade = null;
     }
 
     public void TryUpgrade()
     {
-        string msg = SaveDataManager.Instance.TryPurchaseUpgrade(currentUpgrade);
+        string msg = Manager.Upgrades.TryPurchase(currentUpgrade, Manager.Currency);
         if (!msg.Equals(""))
         {
             // TODO: feedback for failed purchase (not enough gold / already max level).
@@ -112,7 +118,7 @@ public class StoreUpgradeManager : MonoBehaviour
         else
             slot.RefreshLevelDisplay();
 
-        int currentLvl = SaveDataManager.Instance.GetUpgradeLevel(currentUpgrade);
+        int currentLvl = Manager.Upgrades.GetUpgradeLevel(currentUpgrade);
         bool maxLvl = currentLvl >= currentUpgrade.MaxLevel;
 
         costPanel.SetActive(!maxLvl);
@@ -126,7 +132,7 @@ public class StoreUpgradeManager : MonoBehaviour
 
     public void TryRefundUpgrade()
     {
-        string msg = SaveDataManager.Instance.TryRefundUpgrade(currentUpgrade);
+        string msg = Manager.Upgrades.TryRefund(currentUpgrade, Manager.Currency);
         if (!msg.Equals(""))
         {
             // TODO: feedback for failed refund (nothing to refund).

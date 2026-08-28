@@ -45,7 +45,7 @@ public class StoreUpgradeSlot : MonoBehaviour
 
     public void RefreshLevelDisplay()
     {
-        int lv = SaveDataManager.Instance.GetUpgradeLevel(upgradeSO);
+        int lv = SaveDataManager.Instance.Upgrades.GetUpgradeLevel(upgradeSO);
 
         for (int i = 0; i < upgradeSO.MaxLevel; i++)
         {

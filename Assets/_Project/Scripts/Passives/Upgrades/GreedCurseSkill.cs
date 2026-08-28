@@ -50,7 +50,7 @@ public class GreedCurseSkill : PassiveSkill, IDamageModifier
     {
         if (!isMaxLevel) return 1f;
 
-        int stacks = SaveDataManager.Instance.Gold / goldPerStack;
+        int stacks = SaveDataManager.Instance.Currency.Gold / goldPerStack;
         return 1f + stacks * damagePerGoldHeld;
     }
 

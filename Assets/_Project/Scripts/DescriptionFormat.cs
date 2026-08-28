@@ -2,7 +2,7 @@ using UnityEngine;
 
 public static class DescriptionFormat
 {
-    const string ArrowTag = "<sprite name=\"PixelArrowE\">";
+    const string ArrowTag = "<sprite name=\"arrowl2\">";
 
     public static string PercentRange(float fromPercent, float toPercent)
     {

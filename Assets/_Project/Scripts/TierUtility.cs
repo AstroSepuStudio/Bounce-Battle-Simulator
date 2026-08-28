@@ -19,9 +19,9 @@ public static class TierUtility
     {
         return tier switch
         {
-            Tier.Copper => 75,
-            Tier.Diamond => 20,
-            Tier.Cosmic => 5,
+            Tier.Copper => 80,
+            Tier.Diamond => 19,
+            Tier.Cosmic => 1,
             _ => 0
         };
     }
