@@ -13,6 +13,27 @@ public class PullManager : MonoBehaviour
     private void Start()
     {
         bannerData.SetActive(false);
+
+        SaveDataManager.Instance.Gacha.OnFreePull -= OnFreePull;
+        SaveDataManager.Instance.Gacha.OnFreePull += OnFreePull;
+    }
+
+    private void OnDestroy()
+    {
+        SaveDataManager.Instance.Gacha.OnFreePull -= OnFreePull;
+    }
+
+    void OnFreePull()
+    {
+        string error = SaveDataManager.Instance.Gacha.TryPull(out GachaPullResult result, true);
+
+        if (!error.Equals(""))
+        {
+            Debug.Log($"Can't pull: {error}");
+            return;
+        }
+
+        resultsPanel.Show(new List<GachaPullResult> { result });
     }
 
     public void PullSingle()

@@ -29,7 +29,7 @@ MonoBehaviour:
     DamageTakenMultiplier: 1
     AttackDamage: 6
     KnockbackForce: 1
-    AttackSpeed: 1
+    AttackSpeed: 0.5
     DOTMultiplier: 1
     MeleeDmgMultiplier: 1
     RangedDmgMultiplier: 1

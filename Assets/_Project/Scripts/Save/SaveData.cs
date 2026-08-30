@@ -14,6 +14,7 @@ public class SaveData
     public float CurrentXP;
     public List<UpgradeLevelEntry> UpgradeLevels = new();
     public List<WeaponLevelEntry> WeaponLevels = new();
+    public List<AdWatchEntry> AdWatchCounts = new();
 }
 
 [Serializable]
@@ -28,4 +29,12 @@ public class WeaponLevelEntry
 {
     public string WeaponID;
     public int Level;
+}
+
+[Serializable]
+public class AdWatchEntry
+{
+    public string Key;
+    public int Count;
+    public string Date;
 }

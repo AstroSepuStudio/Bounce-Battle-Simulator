@@ -16,6 +16,7 @@ public class GachaModule
     readonly int cosmicEssenceValue;
 
     public event Action<int> OnPityChanged;
+    public event Action OnFreePull;
 
     public int Pity => data.PullPityCounter;
     public int PityThreshold => pityThreshold;
@@ -37,17 +38,19 @@ public class GachaModule
         this.cosmicEssenceValue = cosmicEssenceValue;
     }
 
-    public string TryPull(out GachaPullResult result)
+    public void GrantFreePull() => OnFreePull?.Invoke();
+
+    public string TryPull(out GachaPullResult result, bool ignorePrice = false)
     {
         result = default;
 
         if (weaponDB == null || weaponDB.Weapons == null || weaponDB.Weapons.Length == 0)
             return "No weapons configured in the gacha pool.";
 
-        if (currency.Diamonds < pullCostDiamonds)
+        if (!ignorePrice && currency.Diamonds < pullCostDiamonds)
             return "Not enough Diamonds.";
 
-        currency.ApplyDiamondsDelta(-pullCostDiamonds);
+        if (!ignorePrice) currency.ApplyDiamondsDelta(-pullCostDiamonds);
 
         bool pityGuaranteed = data.PullPityCounter >= pityThreshold - 1;
         Tier rolledTier = pityGuaranteed ? Tier.Cosmic : RollWeightedTier();
@@ -93,7 +96,7 @@ public class GachaModule
         else
             data.PullPityCounter++;
 
-        currency.RaiseDiamondsChanged();
+        if (!ignorePrice) currency.RaiseDiamondsChanged();
         currency.RaiseEssenceChanged();
         weapons.RaiseWeaponsChanged();
         OnPityChanged?.Invoke(data.PullPityCounter);

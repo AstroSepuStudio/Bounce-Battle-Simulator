@@ -27,6 +27,7 @@ public class SaveDataManager : MonoBehaviour
     public UpgradeModule Upgrades { get; private set; }
     public WeaponModule Weapons { get; private set; }
     public GachaModule Gacha { get; private set; }
+    public AdWatchModule AdWatches { get; private set; }
 
     string SavePath => Path.Combine(Application.persistentDataPath, "save.json");
 
@@ -79,6 +80,7 @@ public class SaveDataManager : MonoBehaviour
         Weapons = new WeaponModule(data, Save, defaultUnlockedWeapons);
         Gacha = new GachaModule(data, Save, weaponDB, Currency, Weapons,
             pullCostDiamonds, pityThreshold, copperEssenceValue, diamondEssenceValue, cosmicEssenceValue);
+        AdWatches = new AdWatchModule(data, Save);
     }
 
     public void Save()
