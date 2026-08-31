@@ -4,7 +4,7 @@ using UnityEngine.Events;
 public class WeaponWindowManager : MonoBehaviour
 {
     [SerializeField] MainMenuManager menuWS;
-    [SerializeField] RectTransform weaponDetailWindow;
+    [SerializeField] UIWindow weaponDetailWindow;
  
     [SerializeField] WeaponWindowSlot[] slots;
     [SerializeField] WeaponDataSO[] weaponDatas;
@@ -27,19 +27,57 @@ public class WeaponWindowManager : MonoBehaviour
             slots[i].WWManager = this;
         }
 
+        int savedIndex = GetWeaponIndex(SaveDataManager.Instance.SelectedWeapon);
+        WeaponWindowSlot initialSlot = slots[savedIndex];
+
+        if (initialSlot.IsLocked)
+        {
+            WeaponWindowSlot fallback = FindFirstUnlockedSlot();
+            if (fallback != null)
+                initialSlot = fallback;
+        }
+
         SelectSlot(slots[GetWeaponIndex(SaveDataManager.Instance.SelectedWeapon)], false);
+    }
+
+    void OnEnable()
+    {
+        if (SaveDataManager.Instance != null)
+            SaveDataManager.Instance.Weapons.OnWeaponsChanged += HandleWeaponsChanged;
+    }
+
+    void OnDisable()
+    {
+        if (SaveDataManager.Instance != null)
+            SaveDataManager.Instance.Weapons.OnWeaponsChanged -= HandleWeaponsChanged;
+    }
+
+    void HandleWeaponsChanged()
+    {
+        foreach (var slot in slots)
+            if (slot.Weapon != null)
+                slot.RefreshLockAndLevel();
+    }
+
+    WeaponWindowSlot FindFirstUnlockedSlot()
+    {
+        foreach (var slot in slots)
+            if (slot.Weapon != null && !slot.IsLocked)
+                return slot;
+        return null;
     }
 
     public void SelectSlot(WeaponWindowSlot slot) => SelectSlot(slot, true);
 
     public void SelectSlot(WeaponWindowSlot slot, bool save = true)
     {
+        if (slot.IsLocked) return;
+
         if (currentSelection != null)
             currentSelection.DeselectSlot();
 
         slot.SelectSlot();
         currentSelection = slot;
-
         OnSelectedWeaponChange?.Invoke(slot.Weapon);
 
         if (save)

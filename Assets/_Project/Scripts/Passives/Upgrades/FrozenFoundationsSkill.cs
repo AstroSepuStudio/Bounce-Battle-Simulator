@@ -15,7 +15,7 @@ public class FrozenFoundationsSkill : PassiveSkill
     [SerializeField] int vulnLvlUnlock = 6;
     [SerializeField] float radiusPercentPerLevel = 0.15f;
 
-    [SerializeField] SlownessStatusEffectSO slownessSO;
+    //[SerializeField] SlownessStatusEffectSO slownessSO;
     [SerializeField] IceVulnerabilityStatusEffectSO iceVulnerabilitySO;
 
     [SerializeField] Transform pulseIndicator;
@@ -95,8 +95,8 @@ public class FrozenFoundationsSkill : PassiveSkill
                 var hitInfo = new HitInfo(Context, targetRig, damagePerTick, Vector2.zero, HitSourceType.Spell, DamageElement.Ice, Data.PassiveName);
                 targetRig.Health.ApplyDamage(hitInfo);
 
-                if (slownessSO != null)
-                    targetRig.StatusEffects.ApplyEffect(slownessSO, Context, slowStacks);
+                //if (slownessSO != null)
+                //    targetRig.StatusEffects.ApplyEffect(slownessSO, Context, slowStacks);
 
                 if (AppliesVulnerability && iceVulnerabilitySO != null && vulnerabilityAppliedThisCast.Add(targetRig))
                     targetRig.StatusEffects.ApplyEffect(iceVulnerabilitySO, Context);

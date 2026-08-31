@@ -13,22 +13,42 @@ public class WeaponWindowSlot : MonoBehaviour
     [SerializeField] Image weaponIconImg;
     [SerializeField] Image borderImg;
     [SerializeField] WeaponDataSO weapon;
+    [SerializeField] GameObject lockOverlay;
 
     [Header("Selection options")]
     [SerializeField] float rotation = 3;
     [SerializeField] Vector3 scale = new(1.1f, 1.1f, 1);
 
     public WeaponDataSO Weapon => weapon;
+    public bool IsLocked { get; private set; }
 
     public void DisplayWeapon(WeaponDataSO weapon)
     {
         this.weapon = weapon;
         gameObject.SetActive(true);
+
         weaponNameTxt.SetText(weapon.WeaponName);
         weaponTierTxt.SetText(weapon.WeaponTier.ToString());
-        //weaponTierTxt.color = TierUtility.GetTierColor(weapon.WeaponTier);
-        // Level
         weaponIconImg.sprite = weapon.WeaponIcon;
+
+        RefreshLockAndLevel();
+    }
+
+    public void RefreshLockAndLevel()
+    {
+        if (weapon == null) return;
+
+        IsLocked = !SaveDataManager.Instance.Weapons.IsUnlocked(weapon);
+
+        if (lockOverlay != null)
+            lockOverlay.SetActive(IsLocked);
+
+        weaponIconImg.color = IsLocked ? Color.gray : Color.white;
+
+        if (IsLocked)
+            weaponLvlTxt.SetText("Locked");
+        else
+            weaponLvlTxt.SetText($"Lv. {SaveDataManager.Instance.Weapons.GetLevel(weapon)}");
     }
 
     public void HideSlot()
@@ -38,6 +58,12 @@ public class WeaponWindowSlot : MonoBehaviour
 
     public void TrySelectSlot()
     {
+        if (IsLocked)
+        {
+            MessageWindowManager.Instance.Show("Weapon Locked", $"Pull {weapon.WeaponName} from the gacha to unlock it.");
+            return;
+        }
+
         WWManager.SelectSlot(this);
     }
 

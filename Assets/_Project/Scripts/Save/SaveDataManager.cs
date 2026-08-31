@@ -17,6 +17,13 @@ public class SaveDataManager : MonoBehaviour
     [SerializeField] int diamondEssenceValue = 300;
     [SerializeField] int cosmicEssenceValue = 600;
 
+    [Header("IAP")]
+    [SerializeField] WeaponDataSO starterPackWeapon;
+    [SerializeField] int starterPackGold = 5000;
+    [SerializeField] int monthlySubUpfrontDiamonds = 300;
+    [SerializeField] int monthlySubDailyDiamonds = 60;
+    [SerializeField] int monthlySubDurationDays = 30;
+
     public event Action OnDataLoaded;
     public event Action OnDataSaved;
 
@@ -28,6 +35,7 @@ public class SaveDataManager : MonoBehaviour
     public WeaponModule Weapons { get; private set; }
     public GachaModule Gacha { get; private set; }
     public AdWatchModule AdWatches { get; private set; }
+    public IAPModule IAP { get; private set; }
 
     string SavePath => Path.Combine(Application.persistentDataPath, "save.json");
 
@@ -81,6 +89,8 @@ public class SaveDataManager : MonoBehaviour
         Gacha = new GachaModule(data, Save, weaponDB, Currency, Weapons,
             pullCostDiamonds, pityThreshold, copperEssenceValue, diamondEssenceValue, cosmicEssenceValue);
         AdWatches = new AdWatchModule(data, Save);
+        IAP = new IAPModule(data, Save, Currency, Weapons, starterPackWeapon, starterPackGold,
+            monthlySubUpfrontDiamonds, monthlySubDailyDiamonds, monthlySubDurationDays);
     }
 
     public void Save()

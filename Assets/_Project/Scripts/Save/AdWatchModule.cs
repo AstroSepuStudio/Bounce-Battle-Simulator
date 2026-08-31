@@ -74,4 +74,15 @@ public class AdWatchModule
                 return e;
         return null;
     }
+
+    public void Debug_ResetWatchesToday(string key)
+    {
+        var entry = FindEntry(key);
+        if (entry == null) return;
+
+        entry.Count = 0;
+        entry.Date = Today;
+        OnWatchCountChanged?.Invoke(key, 0);
+        save();
+    }
 }

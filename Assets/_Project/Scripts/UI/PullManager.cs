@@ -7,6 +7,7 @@ public class PullManager : MonoBehaviour
     [SerializeField] GameObject bannerData;
     [SerializeField] GachaResultsPanel resultsPanel;
     [SerializeField] int multiPullCount = 10;
+    [SerializeField] GameObject dailyPullReady;
 
     readonly List<GachaPullResult> multiPullBuffer = new();
 
@@ -16,6 +17,8 @@ public class PullManager : MonoBehaviour
 
         SaveDataManager.Instance.Gacha.OnFreePull -= OnFreePull;
         SaveDataManager.Instance.Gacha.OnFreePull += OnFreePull;
+
+        dailyPullReady.SetActive(RewardedAdManager.Instance.IsAdReady("free_pull"));
     }
 
     private void OnDestroy()
@@ -34,6 +37,7 @@ public class PullManager : MonoBehaviour
         }
 
         resultsPanel.Show(new List<GachaPullResult> { result });
+        dailyPullReady.SetActive(RewardedAdManager.Instance.IsAdReady("free_pull"));
     }
 
     public void PullSingle()

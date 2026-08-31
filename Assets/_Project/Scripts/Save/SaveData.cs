@@ -15,6 +15,11 @@ public class SaveData
     public List<UpgradeLevelEntry> UpgradeLevels = new();
     public List<WeaponLevelEntry> WeaponLevels = new();
     public List<AdWatchEntry> AdWatchCounts = new();
+
+    public bool StarterPackClaimed;
+    public bool AdFreeActive;
+    public string MonthlySubExpiryDate = "";
+    public string MonthlySubLastClaimDate = "";
 }
 
 [Serializable]

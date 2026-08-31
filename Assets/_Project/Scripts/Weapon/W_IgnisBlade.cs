@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum IgnisBladeState { Seeking, Swinging, Cooldown }
+public enum IgnisBladeState { Seeking, WindUp, Swinging, Cooldown }
 
 public class W_IgnisBlade : WeaponBase
 {
@@ -20,6 +20,17 @@ public class W_IgnisBlade : WeaponBase
     [SerializeField] Collider2D fireSwordCollider;
     [SerializeField] TriggerEventCaster fireSwordTriggerCaster;
     [SerializeField] float fireRestAngle = -135f;
+
+    [Header("Centering")]
+    [Tooltip("0 = pivots stay at their original transform position. 1 = pulled all the way to the weapon's origin.")]
+    [SerializeField, Range(0f, 1f)] float centerPull = 0f;
+
+    [Header("Wind Up")]
+    [SerializeField] float windUpDuration = 0.08f;
+    [Tooltip("Added to the rest angle for the anticipation pose. Mirrored (subtracted) for the fire sword, since it swings the opposite direction.")]
+    [SerializeField] float windUpAngleOffset = -25f;
+    [SerializeField] float windUpForwardDistance = 0.25f;
+    [SerializeField] AnimationCurve windUpCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [Header("Swing")]
     [SerializeField] float swingAngle = 180f;
@@ -47,6 +58,15 @@ public class W_IgnisBlade : WeaponBase
     Quaternion mainRestRotation;
     Quaternion fireRestRotation;
 
+    float mainWindUpAngle;
+    float fireWindUpAngle;
+    Vector3 mainRestLocalPosition;
+    Vector3 fireRestLocalPosition;
+    Vector3 mainWindUpLocalPosition;
+    Vector3 fireWindUpLocalPosition;
+    Vector3 mainPositionReturnStart;
+    Vector3 firePositionReturnStart;
+
     protected override void OnAwake()
     {
         mainCollider.enabled = false;
@@ -59,7 +79,28 @@ public class W_IgnisBlade : WeaponBase
 
         mainRestRotation = Quaternion.Euler(0, 0, mainRestAngle);
         fireRestRotation = Quaternion.Euler(0, 0, fireRestAngle);
-    } 
+
+        mainWindUpAngle = mainRestAngle + windUpAngleOffset;
+        fireWindUpAngle = fireRestAngle - windUpAngleOffset;
+
+        ApplyCenterPull();
+
+        mainWindUpLocalPosition = mainRestLocalPosition + Vector3.up * windUpForwardDistance;
+        if (fireSwordPivot != null)
+            fireWindUpLocalPosition = fireRestLocalPosition + Vector3.up * windUpForwardDistance;
+    }
+
+    void ApplyCenterPull()
+    {
+        mainRestLocalPosition = Vector3.Lerp(mainPivot.localPosition, Vector3.zero, centerPull);
+        mainPivot.localPosition = mainRestLocalPosition;
+
+        if (fireSwordPivot != null)
+        {
+            fireRestLocalPosition = Vector3.Lerp(fireSwordPivot.localPosition, Vector3.zero, centerPull);
+            fireSwordPivot.localPosition = fireRestLocalPosition;
+        }
+    }
 
     protected override void OnInitialize()
     {
@@ -84,7 +125,7 @@ public class W_IgnisBlade : WeaponBase
         if (StopWeapon) return;
         stateTimer -= Time.deltaTime;
 
-        if (state != IgnisBladeState.Swinging)
+        if (state != IgnisBladeState.Swinging && state != IgnisBladeState.WindUp)
         {
             target = FindNearestTarget();
             if (target != null && target.gameObject.activeInHierarchy)
@@ -94,6 +135,7 @@ public class W_IgnisBlade : WeaponBase
         switch (state)
         {
             case IgnisBladeState.Seeking: TickSeeking(); break;
+            case IgnisBladeState.WindUp: TickWindUp(); break;
             case IgnisBladeState.Swinging: TickSwinging(); break;
             case IgnisBladeState.Cooldown: TickCooldown(); break;
         }
@@ -106,7 +148,7 @@ public class W_IgnisBlade : WeaponBase
 
         float distance = Vector2.Distance(transform.position, target.position);
         if (distance <= swingRange)
-            ChangeState(IgnisBladeState.Swinging);
+            ChangeState(IgnisBladeState.WindUp);
     }
 
     void RotateTowardsTarget()
@@ -116,16 +158,34 @@ public class W_IgnisBlade : WeaponBase
         transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRotation, rotationSpeedDegrees * Time.deltaTime * stats.EffectiveAttackSpeed);
     }
 
+    void TickWindUp()
+    {
+        float progress = windUpCurve.Evaluate(1f - Mathf.Clamp01(stateTimer / stateDuration));
+
+        float mainAngle = Mathf.Lerp(mainRestAngle, mainWindUpAngle, progress);
+        mainPivot.localRotation = Quaternion.Euler(0, 0, mainAngle);
+        mainPivot.localPosition = Vector3.Lerp(mainRestLocalPosition, mainWindUpLocalPosition, progress);
+
+        if (isMaxLevel && fireSwordPivot != null)
+        {
+            float fireAngle = Mathf.Lerp(fireRestAngle, fireWindUpAngle, progress);
+            fireSwordPivot.localRotation = Quaternion.Euler(0, 0, fireAngle);
+            fireSwordPivot.localPosition = Vector3.Lerp(fireRestLocalPosition, fireWindUpLocalPosition, progress);
+        }
+
+        if (stateTimer <= 0f)
+            ChangeState(IgnisBladeState.Swinging);
+    }
+
     void TickSwinging()
     {
         float progress = swingCurve.Evaluate(1f - Mathf.Clamp01(stateTimer / stateDuration));
-
-        float mainAngle = Mathf.Lerp(mainRestAngle, mainRestAngle + swingAngle, progress);
+        float mainAngle = Mathf.Lerp(mainWindUpAngle, mainRestAngle + swingAngle, progress);
         mainPivot.localRotation = Quaternion.Euler(0, 0, mainAngle);
 
         if (isMaxLevel && fireSwordPivot != null)
         {
-            float fireAngle = Mathf.Lerp(fireRestAngle, fireRestAngle - swingAngle, progress);
+            float fireAngle = Mathf.Lerp(fireWindUpAngle, fireRestAngle - swingAngle, progress);
             fireSwordPivot.localRotation = Quaternion.Euler(0, 0, fireAngle);
         }
 
@@ -138,9 +198,13 @@ public class W_IgnisBlade : WeaponBase
         float progress = returnCurve.Evaluate(1f - Mathf.Clamp01(stateTimer / stateDuration));
 
         mainPivot.localRotation = Quaternion.Slerp(mainReturnStart, mainRestRotation, progress);
+        mainPivot.localPosition = Vector3.Lerp(mainPositionReturnStart, mainRestLocalPosition, progress);
 
         if (isMaxLevel && fireSwordPivot != null)
+        {
             fireSwordPivot.localRotation = Quaternion.Slerp(fireReturnStart, fireRestRotation, progress);
+            fireSwordPivot.localPosition = Vector3.Lerp(firePositionReturnStart, fireRestLocalPosition, progress);
+        }
 
         if (stateTimer <= 0f)
             ChangeState(IgnisBladeState.Seeking);
@@ -153,8 +217,17 @@ public class W_IgnisBlade : WeaponBase
         {
             case IgnisBladeState.Seeking:
                 mainPivot.localRotation = mainRestRotation;
+                mainPivot.localPosition = mainRestLocalPosition;
                 if (fireSwordPivot != null)
+                {
                     fireSwordPivot.localRotation = fireRestRotation;
+                    fireSwordPivot.localPosition = fireRestLocalPosition;
+                }
+                break;
+
+            case IgnisBladeState.WindUp:
+                stateDuration = windUpDuration / stats.EffectiveAttackSpeed;
+                stateTimer = stateDuration;
                 break;
 
             case IgnisBladeState.Swinging:
@@ -171,8 +244,12 @@ public class W_IgnisBlade : WeaponBase
                     fireSwordCollider.enabled = false;
 
                 mainReturnStart = mainPivot.localRotation;
+                mainPositionReturnStart = mainPivot.localPosition;
                 if (fireSwordPivot != null)
+                {
                     fireReturnStart = fireSwordPivot.localRotation;
+                    firePositionReturnStart = fireSwordPivot.localPosition;
+                }
 
                 stateDuration = cooldownDuration / stats.EffectiveAttackSpeed;
                 stateTimer = stateDuration;
